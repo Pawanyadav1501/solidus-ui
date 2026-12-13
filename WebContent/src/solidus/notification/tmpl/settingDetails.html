@@ -1,0 +1,57 @@
+<div class="heading">
+   <h3>Notification Settings</h3>                    
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Notification Settings</li>
+   </ul>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+      <div class="panel panel-default gradient">
+          <div class="panel-heading">
+        	 <h4 class="clearfix">
+          	   <span class="left">Notification Settings</span>
+        	</h4>
+          </div>
+        <div class="panel-body noPad clearfix table-responsive">
+        	<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+        	  <table class="table table-bordered">
+		         <thead>
+		           <tr>
+		          		<th>Events Name</th>
+		          		<th>Send Email</th>
+		          		<th>Send SMS</th>
+		          		<th>Send On UI</th>
+		           </tr>
+		         </thead>
+		          <tbody>
+		           <tr ng-repeat="subscription in notificationSettingDetails.subscriptions track by $index">
+		             <td><i class="fa fa-chevron-right text-green"></i>&nbsp;&nbsp; {{subscription.notification.displayName}}</td>
+		             <td><i class="fa fa-envelope text-orange"></i>&nbsp;&nbsp; {{subscription.emailSubscribed}}</td>
+		             <td><i class="fa fa-mobile text-purple"></i>&nbsp;&nbsp; {{subscription.smsSubscribed}}</td>
+		             <td><i class="fa fa-bell text-red"></i>&nbsp;&nbsp; {{subscription.uiSubscribed}} </td>
+		           </tr>
+		           <tr>
+		           	<td colspan="4">
+		           		<div class="form-group">
+				   			 <div class="col-lg-offset-10 col-lg-2">
+								<a  ng-href="editnotificationsettings" class="btn btn-info" >Edit</a>
+								<button class="btn btn-default" type="button" ng-click="main.homePage()">Cancel</button>
+							</div>
+				 		</div>
+		           	</td>
+		           </tr>
+		           </tbody>
+		         </table>
+        </div>
+
+      </div>
+	</div>
+</div>
+
+
+

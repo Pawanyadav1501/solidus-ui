@@ -1,0 +1,43 @@
+<div class="heading">
+   <h3>Pareto of Defects</h3>                    
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Pareto of Defects</li>
+   </ul>
+</div>
+<div class="row" >
+ <div class="col-lg-12">
+   <div class="panel panel-default gradient invoice">
+	    <div class="panel-heading">
+        	 <h4 class="clearfix"> Pareto of Defects - {{productDefectReport.product.name}}
+          	   <span class="left"></span>
+               <form class="panel-form right">
+                   <button class="btn btn-success btn-xs" type="button" ng-click="productDefectReport.downloadProductDefectReport()"><span class="icomoon-icon-file-download "></span>&nbsp;&nbsp; Download</button>
+               </form>
+        	</h4>
+        </div>
+     <div class="panel-body">
+     <div class="row">
+     	<div class="col-lg-12" id="productDefectReport">
+     		<div class="row chart_img" style="margin:0;">
+		       <canvas id="line" class="chart chart-bar" height="275" chart-series="productDefectReport.series" width="850" chart-data="productDefectReport.data" chart-labels="productDefectReport.labels"  chart-legend="false"  chart-click="productDefectReport.onClick"></canvas>
+		     </div>
+     	</div>
+     </div>
+     <hr>
+ 		  <div  class="row">
+ 		  	<div class="col-lg-12">
+	 		  	<div class="col-lg-6 right">
+	 		  		<a class="btn btn-info" ng-click="productDefectReport.back()">Back</a>
+	 		  	</div>
+			</div>
+ 		  </div>
+      </div>
+                               
+     </div>
+	</div><!-- End .panel -->
+  </div>

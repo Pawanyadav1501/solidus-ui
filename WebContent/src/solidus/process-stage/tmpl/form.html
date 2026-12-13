@@ -1,0 +1,114 @@
+	<div class="mini_sze">
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Process/Stage</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='processStageForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors track by $index">{{error}}</li></ul></div>
+ 		 <form name="form" ng-model="processStageForm.processStage" ng-submit="processStageForm.submit()" novalidate >
+				<div class="alert alert-danger" ng-show="((form.name.$touched || form.name.$dirty) && form.name.$error.required)
+							|| ((form.lowerLimit.$touched || form.lowerLimit.$dirty) && (form.lowerLimit.$error.required || form.lowerLimit.$error.pattern))
+							|| ((form.upperLimit.$touched || form.upperLimit.$dirty) && (form.upperLimit.$error.required || form.upperLimit.$error.pattern))
+							|| ((form.lowerControlLimit.$touched || form.lowerControlLimit.$dirty) && (form.lowerControlLimit.$error.required || form.lowerControlLimit.$error.pattern))
+							|| ((form.upperControlLimit.$touched || form.upperControlLimit.$dirty) && (form.upperControlLimit.$error.required || form.upperControlLimit.$error.pattern))
+							|| ((form.unit.$touched || form.unit.$dirty) && form.unit.$error.required)
+							|| ((form.zTraget.$touched || form.zTraget.$dirty) && (form.zTraget.$error.required || form.zTraget.$error.pattern))" >
+					<ul class="list-unstyled">
+						<li ng-show="(form.name.$touched || form.name.$dirty) && form.name.$error.required">Name is required</li>
+						<li ng-show="(form.lowerLimit.$touched || form.lowerLimit.$dirty) && form.lowerLimit.$error.required">LSL is required</li>
+						<li ng-show="(form.lowerLimit.$touched || form.lowerLimit.$dirty) && form.lowerLimit.$error.pattern">LSL is invalid</li>
+						<li ng-show="(form.upperLimit.$touched || form.upperLimit.$dirty) && form.upperLimit.$error.required">USL is required</li>
+						<li ng-show="(form.upperLimit.$touched || form.upperLimit.$dirty) && form.upperLimit.$error.pattern">USL is invalid</li>
+						<li ng-show="(form.lowerControlLimit.$touched || form.lowerControlLimit.$dirty) && form.lowerControlLimit.$error.required">Lower Control Limit is required</li>
+						<li ng-show="(form.lowerControlLimit.$touched || form.lowerControlLimit.$dirty) && form.lowerControlLimit.$error.pattern">Lower Control Limit is invalid</li>
+						<li ng-show="(form.upperControlLimit.$touched || form.upperControlLimit.$dirty) && form.upperControlLimit.$error.required">Upper Control Limit is required</li>
+						<li ng-show="(form.upperControlLimit.$touched || form.upperControlLimit.$dirty) && form.upperControlLimit.$error.pattern">Upper Control Limit is invalid</li>
+						<li ng-show="(form.unit.$touched || form.unit.$dirty) && form.unit.$error.required">Unit is required</li>
+						<li ng-show="(form.zTraget.$touched || form.zTraget.$dirty) && form.zTraget.$error.required">Z Target is required</li>
+					</ul>
+				</div>
+ 		  <div class="row">
+ 		    <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Name<span class="red">*</span></label>
+				<input type="text" maxlength="100" ng-model="processStageForm.processStage.name" class="form-control" name="name" required >
+			 </div>
+ 		   </div>
+ 		  </div>
+ 		  <div class="row">
+ 		  <div class="col-lg-6 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">LSL<span class="red">*</span></label>
+				<input type="text" maxlength="6" ng-model="processStageForm.processStage.lowerLimit" class="form-control"
+					name="lowerLimit" required ng-pattern="/^(\d|-)?(\d|,)*\.?\d*$/" >
+			 </div>
+ 		   </div>
+ 		    <div class="col-lg-6 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">USL<span class="red">*</span></label>
+				<input type="text" maxlength="6" ng-model="processStageForm.processStage.upperLimit" class="form-control"
+					name="upperLimit" required ng-pattern="/^(\d|-)?(\d|,)*\.?\d*$/" >
+			 </div>
+ 		   </div>
+ 		  </div>
+ 		  <div class="row">
+ 		  	 <div class="col-lg-6 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Lower Control Limit<span class="red">*</span></label>
+				<input type="text" maxlength="6" ng-model="processStageForm.processStage.lowerControlLimit" class="form-control"
+					name="lowerControlLimit" required ng-pattern="/^(\d|-)?(\d|,)*\.?\d*$/" >
+			 </div>
+ 		   </div>
+ 		    <div class="col-lg-6 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Upper Control Limit<span class="red">*</span></label>
+				<input type="text" maxlength="6" ng-model="processStageForm.processStage.upperControlLimit" class="form-control"
+					name="upperControlLimit" required ng-pattern="/^(\d|-)?(\d|,)*\.?\d*$/" >
+			 </div>
+ 		   </div>
+ 		  </div>
+ 		  <div class="row">
+ 		    <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Unit<span class="red">*</span></label>
+				<input type="text" maxlength="100" ng-model="processStageForm.processStage.unit" class="form-control" name="unit" required >
+			 </div>
+ 		   </div>
+ 		  </div>
+ 		   <div class="row">
+ 		    <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Z Target<span class="red">*</span></label>
+				<input type="text" maxlength="6" ng-model="processStageForm.processStage.zTraget"
+						ng-keypress="processStageForm.checkForDecimalValue($event, 2)" class="form-control" name="zTraget" required >
+			 </div>
+ 		   </div>
+ 		  </div>
+ 		   <div class="row" ng-if="main.environment.type === 'VND_LMNS'">
+ 		    <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Parameter Size</label>
+				<select ng-model="processStageForm.processStage.parameterSize" class="form-control" ng-disabled="processStageForm.processStage.id"
+					ng-options="option as option for option in [3, 5]" ></select>
+			 </div>
+ 		   </div>
+ 		  </div>
+       	  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="right">
+					<button class="btn btn-info" type="submit" ng-disabled="!processStageForm.processStage.name.length || !processStageForm.processStage.lowerLimit.length
+					|| !processStageForm.processStage.upperLimit.length || !processStageForm.processStage.lowerControlLimit.length || !processStageForm.processStage.upperControlLimit.length
+					|| !processStageForm.processStage.unit.length || !processStageForm.processStage.zTraget.length" >Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+      </form>
+	</div>
+</div>
+	</div>	

@@ -1,0 +1,141 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Edit Detail</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='detailForm' && errors.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<form ng-submit="detailForm.submit()">
+			
+				<div class="row">
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">PO No.</label>
+							<input type="text" placeholder="PO No." class="form-control"
+								ng-model="detailForm.formData.purchaseOrderNumber" ng-keypress="detailForm.poNumberKeyPress($event)">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Invoice No.</label>
+							<input type="text" placeholder="Invoice No." class="form-control"
+								ng-model="detailForm.formData.invoiceNumber" ng-keypress="detailForm.invoiceNumberKeyPress($event)">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Receipt Date (GRN)</label>
+							<input date-range-picker readonly="readonly" placeholder="Receipt Date (GRN)" class="form-control date-picker" type="text"
+								 ng-model="detailForm.formData.receiptDate" max="detailForm.maxDate" options="{singleDatePicker: true, locale: {format: 'DD-MM-YYYY'}}" />
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">COC</label>
+							<div class="row">
+								<div class="col-xs-4 control-group-left">
+									<select ng-model="detailForm.formData.coc" class="form-control"
+										ng-options="option.value as option.label for option in detailForm.confirmationOptions"></select>
+								</div>
+								<div class="col-xs-8 control-group-right" >
+									<div class="uploader uploader-full" ><input type="file" ng-disabled="!detailForm.formData.coc" accept=".xls, .xlsx, .ppt, .pptx, .doc, .docx, .pdf, image/*" title="{{detailForm.formData.cocPath}}"
+										 file-model="attachment" data-index="1"><span class="filename newfile" style="-moz-user-select: none;">{{detailForm.formData.cocPath}}</span><span
+										 class="action" style="-moz-user-select: none;">Choose File</span></div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Distributor Report</label>
+							<div class="row">
+								<div class="col-xs-4 control-group-left">
+									<select ng-model="detailForm.formData.distributorReport" class="form-control"
+										ng-options="option.value as option.label for option in detailForm.confirmationOptions"></select>
+								</div>
+								<div class="col-xs-8 control-group-right" >
+									<div class="uploader uploader-full" ><input type="file" ng-disabled="!detailForm.formData.distributorReport" accept=".xls, .xlsx, .ppt, .pptx, .doc, .docx, .pdf, image/*" title="{{detailForm.formData.distributorReportPath}}"
+										 file-model="attachment" data-index="2"><span class="filename newfile" style="-moz-user-select: none;">{{detailForm.formData.distributorReportPath}}</span><span
+										 class="action" style="-moz-user-select: none;">Choose File</span></div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">MSL Level</label>
+							<select ng-model="detailForm.formData.mslLevel" class="form-control"
+								ng-options="mslLevel.value as mslLevel.label for mslLevel in detailForm.mslLevels"></select>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Lot Code / Date Code</label>
+							<input type="text" placeholder="Lot Code / Date Code" class="form-control"
+								ng-model="detailForm.formData.lotCode" ng-keypress="detailForm.lotCodeKeyPress($event)">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Lot Code / Date Code - Remarks</label>
+							<input type="text" placeholder="Lot Code / Date Code - Remarks" class="form-control"
+								ng-model="detailForm.formData.lotCodeRemark">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Received Quantity</label>
+							<input type="text" placeholder="Received Quantity" class="form-control"
+								ng-model="detailForm.formData.receivedQuantity">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Quantity Remarks</label>
+							<input type="text" placeholder="Quantity Remarks" class="form-control"
+								ng-model="detailForm.formData.quantityRemark">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Manufacturing Part No. (MPN)</label>
+							<input type="text" placeholder="Manufacturing Part No. (MPN)" class="form-control"
+								ng-model="detailForm.formData.manufacturingPartNumber" ng-keyup="detailForm.onReceivedMpnKeyUp()">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6" ng-if="detailForm.isMpnRemark">
+						<div class="form-group ">
+							<label class="control-label required">Manufacturing Part No. (MPN) - Remarks</label>
+							<input type="text" placeholder="Manufacturing Part No. (MPN) - Remarks" class="form-control"
+								ng-model="detailForm.formData.manufacturingPartRemark">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6" ng-if="detailForm.isMpnRemark">
+						<div class="form-group ">
+							<label class="control-label required">Manufacturing Part No. (MPN) - Attachment</label>
+							<div class="uploader uploader-full" ><input type="file" accept=".xls, .xlsx, .ppt, .pptx, .doc, .docx, .pdf, image/*" title="{{detailForm.formData.mpnPath}}"
+								 file-model="attachment" data-index="3"><span class="filename newfile" style="-moz-user-select: none;">{{detailForm.formData.mpnPath}}</span><span
+								 class="action" style="-moz-user-select: none;">Choose File</span></div>
+						</div>
+					</div>
+				</div>
+			
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-success" type="submit" >Update</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

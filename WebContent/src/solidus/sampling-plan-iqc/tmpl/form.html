@@ -1,0 +1,50 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">Sampling Plan</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='samplingPlanIQCForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors track by $index">{{error}}</li>
+				</ul>
+			</div>
+			<form name="samplingPlanIQCForm.form" ng-model="samplingPlanIQCForm.formData" ng-submit="samplingPlanIQCForm.submit()">
+				<div class="row">
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Lot Range(Lower)</label>
+							<input type="number" ng-model="samplingPlanIQCForm.formData.lotRangeLower" class="form-control" >
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Lot Range(Upper)</label>
+							<input type="number" ng-model="samplingPlanIQCForm.formData.lotRangeUpper" class="form-control" >
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Sample Size</label>
+							<input type="number" ng-model="samplingPlanIQCForm.formData.sampleSize" class="form-control">
+						</div>
+					</div>
+				</div>
+				
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit">Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

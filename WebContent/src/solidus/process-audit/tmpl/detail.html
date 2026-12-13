@@ -1,0 +1,126 @@
+<div class="heading">
+	<h3><span ng-if='processAuditDetail.review.auditType === "PROCESS_AUDIT"'>Process</span>
+		<span ng-if='processAuditDetail.review.auditType === "FIVE_S_AUDIT"'>5S</span> Audit Detail</h3>
+	<div class="resBtnSearch">
+		<a href="javascript:void(0)">
+			<span class="icon16 icomoon-icon-search-3"></span>
+		</a>
+	</div>
+	<div class="search hide">
+		<form id="searchform">
+			<input type="text" id="tipue_search_input" class="top-search" placeholder="Search here ..." />
+			<input type="button" id="tipue_search_button" class="search-btn" value="" />
+		</form>
+	</div>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li>
+			<a href="javascript:void(0)" class="tip" title="back to dashboard">
+				<span class="icon16 icomoon-icon-screen-2"></span>
+			</a>
+			<span class="divider">
+				<span class="icon16 icomoon-icon-arrow-right-3"></span>
+			</span>
+		</li>
+		<li class="active"><span ng-if='processAuditDetail.review.auditType === "PROCESS_AUDIT"'>Process</span>
+			<span ng-if='processAuditDetail.review.auditType === "FIVE_S_AUDIT"'>5S</span> Audit Detail</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4>
+					<span><span ng-if='processAuditDetail.review.auditType === "PROCESS_AUDIT"'>Process</span>
+					<span ng-if='processAuditDetail.review.auditType === "FIVE_S_AUDIT"'>5S</span> Audit Detail</span>
+				</h4>
+			</div>
+			<div class="panel-body">
+				<form name="processAuditDetail.form" ng-model="processAuditDetail.review" ng-submit="processAuditDetail.save()">
+					<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='processAuditDetail' && errors.length ? 'showDiv' : 'hideDiv'">
+						<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+					</div>
+					<div class="row">
+						<div class="col-sm-4">
+							<ul class="list-unstyled">
+								<li><h4>Audit Number : <strong class="blue">{{processAuditDetail.review.number}}</strong></h4></li>
+								<li><h4>Factory : <strong class="blue">{{processAuditDetail.review.factory.name}}</strong></h4></li>
+								<li><h4>Frequency : <strong class="blue">{{processAuditDetail.review.frequency}}</strong></h4></li>
+							</ul>
+						</div>
+						<div class="col-sm-4">
+							<ul class="list-unstyled">
+								<li><h4>Date : <strong class="blue">{{processAuditDetail.review.createdOn | date: 'dd-MM-yyyy h:mm a'}}</strong></h4></li>
+								<li><h4>Sector : <strong class="blue">{{processAuditDetail.review.sector.name}}</strong></h4></li>
+								<li ng-if="processAuditDetail.review.auditType === 'FIVE_S_AUDIT'"><h4>Total Rating : <strong class="blue">{{processAuditDetail.totalRating}}</strong></h4></li>
+							</ul>
+						</div>
+						<div class="col-sm-4">
+							<ul class="list-unstyled">
+								<li><h4>Audit Duration : <strong class="blue">{{processAuditDetail.review.formatedTime}}</strong></h4></li>
+								<li><h4>Audit Area : <strong class="blue">{{processAuditDetail.review.auditArea.name}}</strong></h4></li>
+							</ul>
+						</div>
+					</div>
+					<div class="clear"></div>
+					<div class="row">
+						<div class="scroll-reviwdiv">
+							<div class="col-sm-12">
+								<uib-tabset active="active">
+									<uib-tab index="$index" ng-repeat="tab in tabs" select="currentTabClick(tab.title)" heading="{{tab.title}}" disable="tab.disabled">
+										<table class="table table-responsive table-bordered">
+											<thead>
+												<tr class="table-bordered">
+													<th>S.No</th>
+													<th>Check Point</th>
+													<th>Criteria/Specs Image</th>
+													<th>Observations</th>
+													<th>OK Image</th>
+													<th class="ccmspoll" ng-if="processAuditDetail.review.auditType === 'FIVE_S_AUDIT'">Rating</th>
+													<th>Result</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr ng-repeat="data in tab.content track by $index">
+													<td>{{$index+1}}</td>
+													<td>{{data.question.questionText}}</td>
+													<td>
+														<div class="inptndrem cursor-pointer">
+															<img ng-if="data.question.imgUrl" class="inptndrem" ng-click="processAuditDetail.openLightboxModal(data.question.imgUrl)" ng-src="{{data.question.imgUrl}}"
+																 fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png" src="{{data.question.imgUrl}}" />
+															 <img ng-if="!data.question.imgUrl" alt="No Image Available" src="assets/images/no-image-available.png">
+														</div>
+													</td>
+													<td>{{data.answerText}}</td>
+													<td><img class="inptndrem cursor-pointer" ng-if="data.imgUrl" ng-src="{{data.imgUrl}}"
+															ng-click="processAuditDetail.openLightboxModal(data.imgUrl)" fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png" />
+													</td>
+													<td class="table_no_cont " ng-if="processAuditDetail.review.auditType === 'FIVE_S_AUDIT'">{{data.rating}}</td>
+													<td>
+														<img ng-if="data.result=='OK'" class="pass-img" src="assets/images/passed.png" />
+														<img ng-if="data.result=='Defect'" class="pass-img cursor-pointer" ng-click="processAuditDetail.viewNCDetail(data.nonConformance.id)"
+															 src="assets/images/nc-seal.png " />
+														<img ng-if="data.result=='Resolved'" class="pass-img cursor-pointer" src="assets/images/resolved.png" />
+														<img ng-if="data.result=='NA'" class="pass-img cursor-pointer" src="assets/images/na.png" ng-bootbox-title="Not Applicable Reason" ng-bootbox-custom-dialog="{{data.notApplicableReason}}" ng-bootbox-buttons="{ main: { label: 'OK', className: 'btn-primary', callback: function() }}" />
+														<br>{{data.processAudit.auditBy.firstName}} {{data.processAudit.auditBy.lastName}}
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</uib-tab>
+								</uib-tabset>
+							</div>
+						</div>
+					</div>
+					<div class="row modal-footer">
+						<div class="form-group">
+							<div class="col-lg-12 text-right">
+								<button class="btn btn-success" type="button" ng-click="processAuditDetail.submit()">{{main.environment.type === 'VND_TTN' ? 'Verdict' : 'Submit'}}</button>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>

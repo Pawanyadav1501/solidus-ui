@@ -1,0 +1,1 @@
+var stageCategory = angular.module('Solidus.StageCategory', ['Solidus.Common']);

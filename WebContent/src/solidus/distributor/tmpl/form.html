@@ -1,0 +1,174 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">{{main.environment.type === 'VND_VTV' ?
+					'Supplier' : 'Distributor'}}</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv"
+				ng-class="errorContainer.name=='distributorForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<form name="form" ng-model="distributorForm.formData"
+				ng-submit="distributorForm.submit()" novalidate>
+				<div class="alert alert-danger"
+					ng-show="(form.name.$touched || form.name.$dirty) && form.name.$error.required">
+					<ul class="list-unstyled">
+						<li
+							ng-show="(form.name.$touched || form.name.$dirty) && form.name.$error.required">Name
+							is required</li>
+					</ul>
+				</div>
+				<div class="row">
+					<div ng-class="distributorForm.isVertiv ? 'col-lg-4' : 'col-lg-12'">
+						<div class="form-group ">
+							<label class="control-label required">Name</label> <input
+								type="text" ng-model="distributorForm.formData.name"
+								class="form-control" name="name" required>
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv" class="col-lg-4">
+						<div class="form-group">
+							<label class="control-label required">Supplier Code</label> <input
+								type="text" ng-model="distributorForm.formData.supplierCode"
+								class="form-control">
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv" class="col-lg-4">
+						<div class="form-group">
+							<label class="control-label">Supplier Type</label> <input
+								type="text" ng-model="distributorForm.formData.supplierType"
+								class="form-control">
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv || distributorForm.isLegrand"
+						ng-class="distributorForm.isVertiv ? 'col-lg-4' : 'col-lg-12'">
+						<div class="form-group ">
+							<label class="control-label required">Supervisor</label>
+							<div isteven-multi-select class="max-control-height"
+								input-model="distributorForm.suppliers"
+								output-model="distributorForm.selectedSuppliers"
+								button-label="firstName + + lastName + '-' + email"
+								item-label="firstName + + lastName + '-' + email"
+								max-height="200px" max-labels="1" output-properties="id"
+								tick-property="ticked"
+								on-item-click="distributorForm.supplierClick(data)"
+								on-reset="distributorForm.supplierReset()"
+								selection-mode="single" is-disabled="distributorForm.isUpdate">
+							</div>
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv" class="col-lg-4">
+						<div class="form-group">
+							<label class="control-label">Inactive Date</label> <input
+								date-range-picker readonly="readonly"
+								class="form-control date-picker" type="text"
+								ng-model="distributorForm.formData.disableDate"
+								options="{singleDatePicker: true, locale: {format: 'DD-MM-YYYY'}}" />
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv" class="col-lg-4">
+						<div class="form-group">
+							<label class="control-label required">Site Name</label> <input
+								type="text" ng-model="distributorForm.formData.siteName"
+								class="form-control">
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv" class="col-lg-4">
+						<div class="form-group">
+							<label class="control-label">Voice Area Code</label> <input
+								type="text" ng-model="distributorForm.formData.contactAreaCode"
+								class="form-control">
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv" class="col-lg-4">
+						<div class="form-group">
+							<label class="control-label">Voice Number</label> <input
+								type="text" ng-model="distributorForm.formData.contactNumber"
+								class="form-control">
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv" class="col-lg-4">
+						<div class="form-group">
+							<label class="control-label">First Name</label> <input
+								type="text" ng-model="distributorForm.formData.contactFirstName"
+								class="form-control">
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv" class="col-lg-4">
+						<div class="form-group">
+							<label class="control-label">Last Name</label> <input type="text"
+								ng-model="distributorForm.formData.contactLastName"
+								class="form-control">
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv" class="col-lg-4">
+						<div class="form-group">
+							<label class="control-label">PO Email</label> <input type="text"
+								ng-model="distributorForm.formData.purchaseOrderEmail"
+								class="form-control">
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv" class="col-lg-4">
+						<div class="form-group">
+							<label class="control-label">GAR Email</label> <input type="text"
+								ng-model="distributorForm.formData.garEmail"
+								class="form-control">
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv" class="col-lg-4">
+						<div class="form-group">
+							<label class="control-label">Remittance Email</label> <input
+								type="text" ng-model="distributorForm.formData.remittanceEmail"
+								class="form-control">
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv" class="col-lg-4">
+						<div class="form-group">
+							<label class="control-label">Optional Email 1</label> <input
+								type="text"
+								ng-model="distributorForm.formData.optionalEmailFirst"
+								class="form-control">
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv" class="col-lg-4">
+						<div class="form-group">
+							<label class="control-label">Optional Email 2</label> <input
+								type="text"
+								ng-model="distributorForm.formData.optionalEmailSecond"
+								class="form-control">
+						</div>
+					</div>
+					<div ng-if="distributorForm.isVertiv" class="col-lg-4">
+						<div class="form-group">
+							<label class="control-label">Optional Email 3</label> <input
+								type="text"
+								ng-model="distributorForm.formData.optionalEmailThird"
+								class="form-control">
+						</div>
+					</div>
+				</div>
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit"
+								ng-disabled="!distributorForm.formData.name.length">Submit</button>
+							<button class="btn btn-default" type="button"
+								ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+
+	</div>
+</div>

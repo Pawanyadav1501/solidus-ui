@@ -1,0 +1,26 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Select Shift</span>
+               <!-- <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form> -->
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='selectShiftForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <form name="selectShiftForm.form" ng-model="selectShiftForm.shift" >
+ 		  <div class="row">
+ 		    <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Shifts<span class="red">*</span></label>
+				<select ng-change="selectShiftForm.save()" ng-model="selectShiftForm.shift.id" ng-options="shift.id as shift.name for shift in selectShiftForm.shifts" class="form-control">
+				 </select>
+			 </div>
+ 		   </div>
+ 		  </div>
+       	  <div class="row modal-footer">
+	   	 </div>
+      </form>
+	</div>
+</div>

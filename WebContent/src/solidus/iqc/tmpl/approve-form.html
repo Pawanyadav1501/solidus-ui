@@ -1,0 +1,62 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Approve</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="iqcApproveForm.form">
+			<div class="alert alert-danger hideDiv"
+				ng-class="errorContainer.name=='iqcApproveForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="clear"></div>
+			<div class="row">
+				<div class="col-lg-6 col-sm-6">
+					<div
+						ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'VND_LEG'"
+						class="form-group ">
+						<label class="control-label required">PRB Required</label> <select
+							ng-model="iqcApproveForm.formData.spotBuy.prbRequired"
+							class="form-control"
+							ng-options="option.value as option.label for option in iqcApproveForm.confirmationOptions">
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6"
+					ng-if="iqcApproveForm.formData.spotBuy.prbRequired">
+					<div class="form-group ">
+						<label class="control-label required">PRB Number</label> <input
+							type="text" placeholder="PRB Number" class="form-control"
+							ng-model="iqcApproveForm.formData.spotBuy.prbNumber">
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label for="textarea2" class="control-label">Comment</label>
+						<textarea maxlength="1000" id="textarea2"
+							ng-model="iqcApproveForm.formData.note" rows="5"
+							class="form-control limit uniform"></textarea>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="button"
+							ng-click="iqcApproveForm.submit()">Confirm</button>
+						<button class="btn btn-default" type="button"
+							ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

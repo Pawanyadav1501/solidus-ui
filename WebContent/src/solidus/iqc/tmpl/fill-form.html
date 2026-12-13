@@ -1,0 +1,79 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">{{fillFormForm.data.title}} - {{fillFormForm.data.formRevision.revisionNumber}} ({{fillFormForm.data.formRevision.revisionDate | date : 'dd-MM-yyyy'}})</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='fillFormForm' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors track by $index">{{error}}</li>
+			</ul>
+		</div>
+		<form name="fillFormForm.form" ng-model="fillFormForm.assignAssembly" ng-submit="fillFormForm.save()">
+			<div class="row">
+				<div ng-repeat="fieldSubmission in fillFormForm.formData.fieldSubmissions track by $index">
+					<div class="col-lg-6 col-sm-6" ng-if="fieldSubmission.field.type === 'TEXTBOX'" style="z-index: 9">
+						<div class="form-group ">
+							<label class="control-label" ng-class="{'required': fieldSubmission.formField.mandatory}">
+								{{fieldSubmission.field.label}}</label>
+							<input type="text" placeholder="{{fieldSubmission.field.label}}" ng-model="fieldSubmission.value"
+								 class="form-control">
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12" ng-if="fieldSubmission.field.type === 'TEXTAREA'">
+						<div class="form-group ">
+							<label class="control-label control-label-full-width" ng-class="{'required': fieldSubmission.formField.mandatory}">
+								{{fieldSubmission.field.label}}</label>
+							<textarea rows="2" placeholder="{{fieldSubmission.field.label}}"
+								ng-model="fieldSubmission.valueDescription" class="form-control"></textarea>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6" ng-if="fieldSubmission.field.type === 'NUMERIC'" style="z-index: 9">
+						<div class="form-group ">
+							<label class="control-label" ng-class="{'required': fieldSubmission.formField.mandatory}">
+								{{fieldSubmission.field.label}}</label>
+							<input type="number" placeholder="{{fieldSubmission.field.label}}" ng-model="fieldSubmission.valueNumeric"
+								 class="form-control">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6" ng-if="fieldSubmission.field.type === 'DATE'" style="z-index: 9">
+						<div class="form-group ">
+							<label class="control-label" ng-class="{'required': fieldSubmission.formField.mandatory}">
+								{{fieldSubmission.field.label}}</label>
+							<input type="text" date-range-picker readonly="readonly" placeholder="{{fieldSubmission.field.label}}" min="fillFormForm.minDates[$index]" max="fillFormForm.maxDates[$index]"
+								ng-model="fieldSubmission.valueDate" class="form-control" options="{singleDatePicker: true, locale: {format: 'DD-MM-YYYY'}}">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6" ng-if="fieldSubmission.field.type === 'SELECTOR'" style="z-index: 9">
+						<div class="form-group ">
+							<label class="control-label" ng-class="{'required': fieldSubmission.formField.mandatory}">
+								{{fieldSubmission.field.label}}</label>
+							<select ng-model="fieldSubmission.value" class="form-control"
+								ng-options="option.value as option.value for option in fieldSubmission.field.options"></select>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6" ng-if="fieldSubmission.field.type === 'YES_NO'" style="z-index: 9">
+						<div class="form-group ">
+							<label class="control-label" ng-class="{'required': fieldSubmission.formField.mandatory}">
+								{{fieldSubmission.field.label}}</label>
+							<select ng-model="fieldSubmission.valueBoolean" class="form-control"
+								ng-options="option.value as option.label for option in fillFormForm.confirmationOptions"></select>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="submit">Submit</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

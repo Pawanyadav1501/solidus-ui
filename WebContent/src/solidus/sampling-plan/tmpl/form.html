@@ -1,0 +1,99 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">Sampling Plan</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='samplingPlanForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors track by $index">{{error}}</li>
+				</ul>
+			</div>
+			<form name="samplingPlanForm.form" ng-model="samplingPlanForm.formData" ng-submit="samplingPlanForm.submit()">
+				<div class="row">
+					<div class="col-lg-6 col-sm-6" ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LMNS'">
+						<div class="form-group ">
+							<label class="control-label required">Inspection Level</label>
+							<select ng-model="samplingPlanForm.formData.level" ng-options="level.value as level.label for level in samplingPlanForm.levels"
+							 	class="form-control"></select>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6" ng-if="main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC'">
+						<div class="form-group ">
+							<label class="control-label required">Commodity Category</label>
+								<select ng-model="samplingPlanForm.formData.spotBuySubCategory.id" class="form-control"
+									ng-options="option.id as option.name for option in samplingPlanForm.subCategories" ></select>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Lot Range(Lower)</label>
+							<input type="number" ng-model="samplingPlanForm.formData.lotRangeLower" class="form-control" >
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Lot Range(Upper)</label>
+							<input type="number" ng-model="samplingPlanForm.formData.lotRangeUpper" class="form-control" >
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Sample Size</label>
+							<input type="number" ng-model="samplingPlanForm.formData.sampleSize" class="form-control">
+						</div>
+					</div>
+				</div>
+				<div class="row" ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LMNS'">
+					<div class="col-lg-12 col-sm-12">
+						<h4 class="gray">AQL Limits</h4>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						
+							<div class="table-responsive">
+								<table class="dynamicTable display table table-bordered marginB10">
+									<thead>
+										<tr>
+											<th>Sr.No.</th>
+											<th>AQL <span class="red">*</span></th>
+											<th>Acceptance Number <span class="red">*</span></th>
+											<th>Rejection Number <span class="red">*</span></th>
+											<th class="form-tbl-action-btn"></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr ng-repeat="limit in samplingPlanForm.formData.limits track by $index" >
+											<td>{{$index + 1}}</td>
+											<td><select ng-model="limit.aql" ng-options="aql.value as aql.label for aql in samplingPlanForm.aqls" class="form-control"></select></td>
+											<td><input type="number" ng-model="limit.acceptanceNumber" class="form-control"></td>
+											<td><input type="number" ng-model="limit.rejectionNumber" class="form-control"></td>
+											<td><a ng-if="samplingPlanForm.formData.limits.length > 1" href="javascript:void(0)" ng-click="samplingPlanForm.deleteValue($index)">
+												<span class="icomoon-icon-remove-3 red" aria-hidden="true"></span></a></td>
+										</tr>
+									</tbody>
+								</table>
+								<div class="form-group ">
+									<input type="button" class="btn btn-success btn-xs pull-right" ng-click="samplingPlanForm.addValue()" value="Add More">
+								</div>
+							</div>
+
+					</div>
+				</div>
+				
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit">Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

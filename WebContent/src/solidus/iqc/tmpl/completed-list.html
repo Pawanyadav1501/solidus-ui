@@ -1,0 +1,234 @@
+<div class="heading">
+	<h3>Completed {{completedIQCList.type}}</h3>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li><a href="javascript:void(0)" class="tip"
+			title="back to dashboard"><span
+				class="icon16 icomoon-icon-screen-2"></span></a> <span class="divider"><span
+				class="icon16 icomoon-icon-arrow-right-3"></span></span></li>
+		<li class="active">Completed {{completedIQCList.type}}</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4 class="clearfix">
+					<span class="left">Filters</span>
+				</h4>
+			</div>
+			<div class="panel-body clearfix">
+				<div class="row">
+					<div class="col-sm-4">
+						<div class="form-group">
+							<input date-range-picker type="text" name="daterange6"
+								readonly="readonly" required max="completedIQCList.maxDate"
+								class="form-control date-picker" placeholder="Date Range"
+								ng-model="completedIQCList.date"
+								options="completedIQCList.datePickerOptions" />
+						</div>
+					</div>
+					<div
+						ng-if="!completedIQCList.isItem && !completedIQCList.isMaterialIQC && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND'"
+						class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.partNumberSearchQuery"
+								placeholder="Part Number" class="form-control"
+								ng-change="completedIQCList.searchTable(2, completedIQCList.partNumberSearchQuery)">
+						</div>
+					</div>
+					<div
+						ng-if="!completedIQCList.isItem && !completedIQCList.isMaterialIQC && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND'"
+						class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.partDescriptionSearchQuery"
+								placeholder="Part Description" class="form-control"
+								ng-change="completedIQCList.searchTable(3, completedIQCList.partDescriptionSearchQuery)">
+						</div>
+					</div>
+					<div ng-if="completedIQCList.isItem" class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.itemNumberSearchQuery"
+								placeholder="Item Number" class="form-control"
+								ng-change="completedIQCList.searchTable(4, completedIQCList.itemNumberSearchQuery)">
+						</div>
+					</div>
+					<div ng-if="completedIQCList.isItem" class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.itemDescriptionSearchQuery"
+								placeholder="Item Description" class="form-control"
+								ng-change="completedIQCList.searchTable(5, completedIQCList.itemDescriptionSearchQuery)">
+						</div>
+					</div>
+					<div ng-if="completedIQCList.isItem" class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.distributorSearchQuery"
+								placeholder="Supplier Name" class="form-control"
+								ng-change="completedIQCList.searchTable(6, completedIQCList.distributorSearchQuery)">
+						</div>
+					</div>
+					<div
+						ng-if="!(completedIQCList.isMaterialIQC || completedIQCList.isItem) && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND'"
+						class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.manufactureNameSearchQuery"
+								placeholder="Vendor Name" class="form-control"
+								ng-change="completedIQCList.searchTable(7, completedIQCList.manufactureNameSearchQuery)">
+						</div>
+					</div>
+					<div
+						ng-if="!completedIQCList.isMaterialIQC && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND'"
+						class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.manufacturingPartSearchQuery"
+								placeholder="{{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Preferred Manufacturing Part Number' : 'Manufacturing Part Number'}}"
+								class="form-control"
+								ng-change="completedIQCList.searchTable(8, completedIQCList.manufacturingPartSearchQuery)">
+						</div>
+					</div>
+					<div ng-if="completedIQCList.isMaterialIQC" class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.lotNumberSearchQuery"
+								placeholder="Inspection Lot" class="form-control"
+								ng-change="completedIQCList.searchTable(12, completedIQCList.lotNumberSearchQuery)">
+						</div>
+					</div>
+					<div ng-if="completedIQCList.isMaterialIQC" class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.materialGroupSearchQuery"
+								placeholder="Material Group" class="form-control"
+								ng-change="completedIQCList.searchTable(13, completedIQCList.materialGroupSearchQuery)">
+						</div>
+					</div>
+					<div ng-if="completedIQCList.isMaterialIQC" class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.materialNumberSearchQuery"
+								placeholder="Material Number" class="form-control"
+								ng-change="completedIQCList.searchTable(14, completedIQCList.materialNumberSearchQuery)">
+						</div>
+					</div>
+					<div ng-if="completedIQCList.isMaterialIQC" class="col-sm-4">
+						<div class="form-group">
+							<input type="text" ng-model="completedIQCList.modRuleSearchQuery"
+								placeholder="Dyn Mod ruler" class="form-control"
+								ng-change="completedIQCList.searchTable(17, completedIQCList.modRuleSearchQuery)">
+						</div>
+					</div>
+					<div ng-if="completedIQCList.isMaterialIQC" class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.lotStatusSearchQuery"
+								placeholder="Lot Status" class="form-control"
+								ng-change="completedIQCList.searchTable(18, completedIQCList.lotStatusSearchQuery)">
+						</div>
+					</div>
+					<div
+						ng-if="main.environment.type === 'VND' || main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' || main.environment.type === 'VND_LEG'"
+						class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.spotBuySubCategorySearchQuery"
+								placeholder="{{main.environment.type === 'VND_LEG' ? 'SAC Number' : completedIQCList.isItem ? 'Commodity Category' : 'Part'}}"
+								class="form-control"
+								ng-change="completedIQCList.searchTable(21, completedIQCList.spotBuySubCategorySearchQuery)">
+						</div>
+					</div>
+					<div ng-if="main.environment.type === 'VND'" class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.spotBuySubCategoryModelNumberSearchQuery"
+								placeholder="Part Number" class="form-control"
+								ng-change="completedIQCList.searchTable(22, completedIQCList.spotBuySubCategoryModelNumberSearchQuery)">
+						</div>
+					</div>
+					<div ng-if="main.environment.type === 'VND_LMNS'" class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.modelNumberSearchQuery"
+								placeholder="Model Number" class="form-control"
+								ng-change="completedIQCList.searchTable(23, completedIQCList.modelNumberSearchQuery)">
+						</div>
+					</div>
+					<div ng-if="main.environment.type === 'VND_LMNS'" class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.lotNumberSearchQuery"
+								placeholder="Lot Number" class="form-control"
+								ng-change="completedIQCList.searchTable(26, completedIQCList.lotNumberSearchQuery)">
+						</div>
+					</div>
+					<div
+						ng-if="completedIQCList.type === 'PDI' && main.environment.type === 'VND_LMNS'"
+						class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.sampleInspectionSearchQuery"
+								placeholder="Serial Number" class="form-control"
+								ng-change="completedIQCList.searchTable(27, completedIQCList.sampleInspectionSearchQuery)">
+						</div>
+					</div>
+					<div ng-if="main.environment.type === 'VND_LMNS'" class="col-sm-4">
+						<div class="form-group">
+							<input type="text"
+								ng-model="completedIQCList.firstNameSearchQuery"
+								placeholder="Inspectors" class="form-control"
+								ng-change="completedIQCList.searchTable(25, completedIQCList.firstNameSearchQuery)">
+						</div>
+					</div>
+					<div class="col-sm-4">
+						<div class="form-group">
+							<select
+								ng-if="!completedIQCList.isMaterialIQC && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND' && main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC'"
+								ng-model="completedIQCList.statusSearchQuery"
+								ng-change="completedIQCList.searchTable(29, completedIQCList.statusSearchQuery)"
+								class="form-control"
+								ng-options="status.value as status.label for status in completedIQCList.statuses"></select>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4>
+					<span>Completed {{completedIQCList.type}}</span>
+					<form class="panel-form panel-form-with-button right">
+						<button ng-if="completedIQCList.isMaterialIQC"
+							class="btn btn-success btn-xs" type="button"
+							ng-click="completedIQCList.exportToExcel()">
+							<span class="icomoon-icon-file-excel" aria-hidden="true"></span>
+							Download
+						</button>
+					</form>
+				</h4>
+			</div>
+			<div class="panel-body noPad clearfix table-responsive">
+				<table class="dynamicTable display table table-bordered"
+					datatable="" dt-options="completedIQCList.dtOptions"
+					dt-columns="completedIQCList.dtColumns"
+					dt-instance="completedIQCList.dtInstanceCallback"></table>
+			</div>
+
+		</div>
+	</div>
+</div>

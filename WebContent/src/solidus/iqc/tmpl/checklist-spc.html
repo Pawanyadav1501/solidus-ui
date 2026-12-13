@@ -1,0 +1,64 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Checklist X-Bar</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()" >&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="checklistSpc.form" ng-model="checklistSpc.data" ng-submit="checklistSpc.save()">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='checklistSpc' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+			</div>
+			
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<div class="table-responsive">
+						<table class="dynamicTable display table table-bordered marginB10">
+							<thead>
+								<tr>
+									<th>Selection</th>
+									<th>Sr.No.</th>
+									<th>Checkpoint</th>
+									<th>Expected Value</th>
+									<th ng-repeat="n in [] | range: checklistSpc.observationsLength">{{$index + 1}}</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr ng-repeat="answer in checklistSpc.answers track by $index" >
+									<td>
+										<input type="radio" name="selectedIndex" ng-value="$index"
+											ng-model="checklistSpc.selectedIndex" ng-click="checklistSpc.updateChart($index);" >
+									</td>
+									<td>{{$index + 1}}</td>
+									<td>{{answer.question.sampleAttribute}}</td>
+									<td>{{answer.question.expectedValue}} {{answer.question.unit}}</td>
+									<td ng-repeat="observation in answer.observations">{{observation.observation}}</td>
+									<td ng-if="answer.observations.length < checklistSpc.observationsLength" colspan="{{checklistSpc.observationsLength - answer.observations.length}}"></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="col-lg-12 col-sm-12">
+					<div class="control-limit-chart">
+						<canvas tc-chartjs-line chart-data="checklistSpc.chart.data"
+							chart-options="checklistSpc.chart.options"></canvas>
+					</div>
+				</div>
+			</div>
+			
+			<div class="clear"></div>
+			
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Close</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

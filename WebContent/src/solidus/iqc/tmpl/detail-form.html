@@ -1,0 +1,216 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Edit Detail</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='iqcDetailForm' && errors.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<form ng-submit="iqcDetailForm.submit()">
+				<div ng-if="iqcDetailForm.isItem" class="row">
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Item Number</label>
+							<div isteven-multi-select class="max-control-height" input-model="iqcDetailForm.items" output-model="iqcDetailForm.selectedItems"
+								button-label="number" item-label="number" max-height="200px" max-labels="1" output-properties="id" tick-property="ticked"
+								on-item-click="iqcDetailForm.itemClick(data)" on-reset="iqcDetailForm.itemReset()"
+								on-search-change="iqcDetailForm.itemSearchChange(data)" selection-mode="single" >
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Item Description</label>
+							<input type="text" placeholder="Item Description" class="form-control" title="{{iqcDetailForm.selectedItem.description}}"
+								ng-model="iqcDetailForm.selectedItem.description" ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC'">
+						<div class="form-group ">
+							<label class="control-label required">Product Family</label>
+							<input type="text" placeholder="Product Family" class="form-control"
+								ng-model="iqcDetailForm.formData.spotBuyRequest.partCategory.name" ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC'">
+						<div class="form-group ">
+							<label class="control-label required">Product Rating</label>
+							<input type="text" placeholder="Product Rating" class="form-control"
+								ng-model="iqcDetailForm.formData.spotBuyRequest.productRating.name" ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC'">
+						<div class="form-group ">
+							<label class="control-label required">ERP Commodity</label>
+							<input type="text" placeholder="ERP Commodity" class="form-control"
+								ng-model="iqcDetailForm.formData.spotBuyRequest.commodity.name" ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC'">
+						<div class="form-group ">
+							<label class="control-label required">Product Line</label>
+							<input type="text" placeholder="Product Line" class="form-control"
+								ng-model="iqcDetailForm.formData.spotBuyRequest.productLine.name" ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC'">
+						<div class="form-group ">
+							<label class="control-label required">{{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Preferred Manufacturing Part' : 'Manufacturing Part'}}</label>
+							<input type="text" placeholder="{{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Preferred Manufacturing Part' : 'Manufacturing Part'}}" class="form-control"
+								ng-model="iqcDetailForm.formData.spotBuyRequest.manufacturingPart.number" ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC'">
+						<div class="form-group ">
+							<label class="control-label required">{{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Preferred Manufacturer' : 'Manufacturer'}}</label>
+							<input type="text" placeholder="{{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Preferred Manufacturer' : 'Manufacturer'}}" class="form-control"
+								ng-model="iqcDetailForm.formData.spotBuyRequest.manufacture.name" ng-disabled="true">
+						</div>
+					</div>
+				</div>
+				<div ng-if="!iqcDetailForm.isItem && !iqcDetailForm.isLuminous" class="row">
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Part Number</label>
+							<div isteven-multi-select class="max-control-height" input-model="iqcDetailForm.parts" output-model="iqcDetailForm.selectedParts"
+								button-label="number" item-label="number" max-height="200px" max-labels="1" output-properties="id" tick-property="ticked"
+								on-item-click="iqcDetailForm.partClick(data)" on-reset="iqcDetailForm.partReset()" selection-mode="single" >
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Part Description</label>
+							<input type="text" placeholder="Part Description" class="form-control" title="{{iqcDetailForm.selectedPart.description}}"
+								ng-model="iqcDetailForm.selectedPart.description" ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">Star Category</label>
+							<select ng-model="iqcDetailForm.formData.spotBuyRequest.partCategory.id"
+								ng-options="partCategory.id as partCategory.name for partCategory in iqcDetailForm.partCategories" class="form-control" >
+							</select>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Vendor</label>
+							<select ng-model="iqcDetailForm.formData.spotBuyRequest.manufacture.id" class="form-control"
+								ng-options="manufacture.id as manufacture.name for manufacture in iqcDetailForm.manufactures"></select>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div ng-if="!iqcDetailForm.isItem && !iqcDetailForm.isLuminous" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Manufacturing Part No.(MPN)</label>
+							<div isteven-multi-select class="max-control-height" input-model="iqcDetailForm.manufacturingParts" output-model="iqcDetailForm.selectedManufacturingParts"
+								button-label="number" item-label="number" max-height="200px" max-labels="1" output-properties="id" tick-property="ticked"
+								on-item-click="iqcDetailForm.mpnClick(data)" on-reset="iqcDetailForm.mpnReset()" selection-mode="single">
+							</div>
+						</div>
+					</div>
+					<div ng-if="main.environment.type === 'VND_VTV'" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Revision Number</label>
+							<select ng-model="iqcDetailForm.formData.revisionNumber" class="form-control"
+								ng-options="option + '' as option for option in [] | range: 26"></select>
+						</div>
+					</div>
+					<div ng-if="!iqcDetailForm.isLuminous"  class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label">{{iqcDetailForm.isItem ? 'Supplier' : 'Distributor'}}</label>
+							<div isteven-multi-select class="max-control-height" input-model="iqcDetailForm.distributors" output-model="iqcDetailForm.selectedDistributors"
+								button-label="name" item-label="name" max-height="200px" max-labels="1" output-properties="id" tick-property="ticked"
+								on-item-click="iqcDetailForm.distributorClick(data)" on-reset="iqcDetailForm.distributorReset()" selection-mode="single" >
+							</div>
+						</div>
+					</div>
+					<div ng-if="iqcDetailForm.isItem" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Invoice Number</label>
+							<input type="text" placeholder="Invoice Number" class="form-control"
+								ng-model="iqcDetailForm.formData.invoiceNumber">
+						</div>
+					</div>
+					<div ng-if="iqcDetailForm.isItem" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label" ng-class="iqcDetailForm.formData.type !== 'PDI' ? 'required' : null">GAR Number</label>
+							<input type="text" placeholder="GAR Number" class="form-control"
+								ng-model="iqcDetailForm.formData.garNumber" ng-disabled="iqcDetailForm.formData.type === 'PDI'">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Lot Quantity</label>
+							<input type="number" placeholder="Lot Quantity" class="form-control"
+								ng-model="iqcDetailForm.formData.receivedQuantity" min="0">
+						</div>
+					</div>
+					<div ng-if="iqcDetailForm.isItem && !iqcDetailForm.isLuminous" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Inspection Criteria</label>
+							<select ng-model="iqcDetailForm.formData.inspectionCriteria" class="form-control"
+								ng-options="option.value as option.label for option in iqcDetailForm.inspectionCriterias"></select>
+						</div>
+					</div>
+					<div ng-if="!iqcDetailForm.isLuminous" class="col-lg-6 col-sm-6">
+						<div class="form-group">
+							<label class="control-label required">Sample Quantity</label>
+							<input type="number" placeholder="Sample Quantity" class="form-control"
+								ng-model="iqcDetailForm.formData.sampleQuantity" min="0">
+						</div>
+					</div>
+					<div ng-if="!iqcDetailForm.isItem" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">{{iqcDetailForm.isLuminous ? 'Lot Number' : 'Date Code'}}</label>
+							<input type="text" placeholder="{{iqcDetailForm.isLuminous ? 'Lot Number' : 'Date Code'}}" class="form-control"
+								ng-model="iqcDetailForm.formData.lotCode">
+						</div>
+					</div>
+					<div ng-if="!iqcDetailForm.isItem && !iqcDetailForm.isLuminous" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Reference Document</label>
+							<input type="text" placeholder="Reference Document" class="form-control"
+								ng-model="iqcDetailForm.formData.referenceDocument">
+						</div>
+					</div>
+					<div ng-if="!iqcDetailForm.isItem && !iqcDetailForm.isLuminous" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Equipment Use</label>
+							<input type="text" placeholder="Equipment Use" class="form-control"
+								ng-model="iqcDetailForm.formData.equipmentUse">
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<hr>
+					</div>
+					<div ng-if="!iqcDetailForm.isItem && !iqcDetailForm.isLuminous" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Origin</label>
+							<select ng-model="iqcDetailForm.formData.origin" class="form-control"
+								ng-options="origin.value as origin.label for origin in iqcDetailForm.origins" >
+							</select>
+						</div>
+					</div>
+				</div>
+			
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-success" type="submit" >Update</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

@@ -1,0 +1,147 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Edit Answer</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='answerForm' && errors.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<form ng-submit="answerForm.save()">
+			
+				<div class="row">
+					<div class="col-xs-12 col-sm-12 col-md-4 col-lg-4">
+						<div class="panel panel-default gradient">
+							<div class="panel-heading">
+								<h4><span>Golden Image</span></h4>
+							</div>
+							<div class="panel-body clearfix">
+								<div class="cursor-pointer" ng-if="answerForm.imageUrl" ng-click="answerForm.openLightboxModal(answerForm.imageUrl)">
+									<img ng-if="answerForm.imageUrl" ng-src="{{answerForm.imageUrl}}" src="{{answerForm.imageUrl}}" class=" img-width-sb-ans inptndrem" 
+										fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png" />
+									<img ng-if="!answerForm.imageUrl" class="inptndrem" alt="No Image Available" src="assets/images/no-image-available.png">
+								</div>
+								<button type="button" ng-click="answerForm.uploadGoldenImage(0)"
+										ng-if="!answerForm.imageUrl" class="btn btn-xs" ng-class="answerForm.answers[0].goldenImage ? 'btn-success' : 'btn-default'">
+									<span ng-if="!answerForm.answers[0].goldenImage">Upload Golden Image</span>
+									<span ng-if="answerForm.answers[0].goldenImage">Update Golden Image</span>
+								</button>
+							</div>
+						</div>
+					</div>
+					<div class="col-xs-12 col-sm-12 col-md-8 col-lg-8 stagecont">
+						<div class="panel panel-default gradient">
+							<div class="panel-heading">
+								<h4>
+									<span>Parameter(Checkpoint)</span>
+								</h4>
+							</div>
+							<div class="panel-body clearfix">
+								<div class="col-lg-12">
+									<div class="clear"></div>
+									<div ng-repeat="answer in answerForm.answers track by $index">
+										<img class="spot-buy-defect-hand" ng-show="answerForm.isDefectHand" ng-click="answerForm.viewQuestionDefectList(answer.question.id)"
+											 src="assets/images/defect-hand-sign.png" />
+										<div class="row">
+											<div class="col-md-12">
+											
+												<p class="marginB10" ng-if="(main.environment.type !== 'VND_VTV' && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS')"><span class="blue">Sample Attribute / Variable: </span>{{answer.question.sampleAttribute}}</p>
+												
+												<pre ng-if="answer.question.questionText" class="question-text que-font marginB10"><span class="blue question-property-label">Specs / Data: </span>{{answer.question.questionText}}</pre>
+												<input ng-if="!answer.question.questionText" class="form-control marginB10" type="text" ng-model="answer.questionSpecs" placeholder="Specs / Data*" />
+												
+												<p ng-if="answer.question.tolerance && answer.question.choice"><span class="blue">Criteria / Tolerance: </span>{{answer.question.tolerance}}</p>
+												<input ng-if="!answer.question.tolerance && answer.question.choice" class="form-control" type="text" ng-model="answer.questionTolerance" placeholder="Criteria / Tolerance*" />
+
+												<p style="font-size: 15px; font-weight: bold;" ng-if="!answer.question.choice">
+													<span class="blue">Tolerance limit(-ve &amp; +ve): </span>{{answer.question.negativeLimit}}
+													{{answer.question.unit}} &amp; {{answer.question.positiveLimit}}
+													{{answer.question.unit}}
+													<br>
+													<span class="blue">Expected value: </span> {{answer.question.expectedValue}} {{answer.question.unit}}</p>
+													
+											</div>
+											<div class="col-md-12"><hr></div>
+											<div class="col-md-12 clearfix" ng-repeat="observation in answer.observations track by $index">
+												<input class="form-control spot-buy-observation" type="text" ng-model="observation.observation" placeholder="Observation {{$index + 1}}"
+													 maxlength="255" />
+												<button type="button" ng-click="answerForm.uploadObservationImage($index, $parent.$index)"
+													class="btn btn-xs spot-buy-answer-image" ng-class="observation.path ? 'btn-success' : 'btn-default'">
+													<i class="fa fa-camera"></i>
+												</button>
+												<a ng-show="answer.question.choice || answer.observations.length > 1" class="spot-buy-answer-image" href="javascript:void(0)" ng-click="answerForm.deleteObservation($index, $parent.$index)">
+													<span class="icomoon-icon-remove-3 red" aria-hidden="true"></span></a>
+											</div>
+											<div class="col-md-12 clearfix marginB10">
+												<div class="form-group">
+													<button type="button" ng-click="answerForm.addObservation($index)"
+															class="btn btn-success right btn-xs">
+														<span ng-if="answer.observations.length == 0">Add Observation</span>
+														<span ng-if="answer.observations.length > 0">Add More</span>
+													</button>
+													<button type="button" ng-click="answerForm.viewObservationsList($index)"
+															ng-if="answer.observations.length > 0" class="btn btn-info right btn-xs marginR5">
+														<span>View Observations</span>
+													</button>
+												</div>
+											</div>
+											<div class="col-md-12">
+												<input type="hidden" ng-model="answer.result" value="{{answer.result}}">
+												<label class="cus-checkbox green" ng-if="answer.question.choice == true">
+													<input type="radio" class="hide" ng-value="Yes" name="chackbox{{$index}}" ng-checked="answer.result === 'Yes'"
+													 ng-model="answer.result" ng-click="answerForm.updateSelection($index,'Yes'); answerForm.removeImage($index); answerForm.clearNAReason($index)"
+													 id="inlineCheckbox1">
+													<img ng-show="!answer.result || answer.result === 'No' || answer.result === 'NA'" class="cursor-pointer inspection-action-img"
+													 src="assets/images/ok.png" />
+													<img ng-show="answer.result === 'Yes'" class="cursor-pointer inspection-action-img" src="assets/images/ok2.png" />
+												</label>
+												<label class="cus-checkbox red" ng-if="answer.question.choice == true">
+													<input type="radio" class="hide" ng-value="No" ng-checked="answer.result === 'No'"
+													 name="chackbox{{$index}}" ng-model="answer.result" ng-click="answerForm.updateSelection($index,'No'); answerForm.uploadDefectImage($index); answerForm.clearNAReason($index)"
+													 id="inlineCheckbox1">
+													<img ng-show="!answer.result || answer.result === 'Yes' || answer.result === 'NA'" class="cursor-pointer inspection-action-img"
+													 src="assets/images/no.png" />
+													<img ng-show="answer.result === 'No'" class="cursor-pointer inspection-action-img" src="assets/images/no2.png" />
+												</label>
+												<label class="cus-checkbox red" ng-if="answer.question.choice == true">
+													<input type="radio" class="hide" ng-value="NA" ng-checked="answer.result === 'NA'"
+													 name="chackbox{{$index}}" ng-model="answer.result" ng-click="answerForm.updateSelection($index,'NA'); answerForm.removeImage($index); answerForm.NAReason($index)"
+													 id="inlineCheckbox1">
+													<img ng-show="!answer.result || answer.result === 'Yes' || answer.result === 'No'"
+													 class="cursor-pointer inspection-action-img" src="assets/images/na1.png" />
+													<img ng-show="answer.result === 'NA'" class="cursor-pointer inspection-action-img" src="assets/images/na2.png" />
+												</label>
+
+											</div>
+										</div>
+										<div class="clear"></div>
+										<div class="row">
+											<div class="col-lg-12 right">
+												<div ng-show="answerForm.isHotSpotQuestion">
+													<a class="btn btn-info" ng-show="answerForm.isDefect || !answer.question.choice" ng-click="answerForm.submitt()">Submit</a>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+					
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Close</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

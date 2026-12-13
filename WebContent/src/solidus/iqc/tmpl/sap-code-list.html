@@ -1,0 +1,63 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">SAP Codes</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="sapCodeList.form" ng-model="sapCodeList.checkList">
+			<div class="alert alert-danger hideDiv"
+				ng-class="errorContainer.name=='sapCodeList' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="row" >
+				<div class="col-sm-12">
+					<button type="button" ng-if="sapCodeList.sapCodes.length > 0" class="btn btn-success btn-sm margin-bottom10"
+						ng-click="sapCodeList.downloadSAPCodes()"><span class="icomoon-icon-file-excel" aria-hidden="true"></span> Download </button>
+				</div>
+			</div>	
+			<div class="row">
+				<div class="scroll-reviwdiv">
+					<div class="col-sm-12">
+						<table class="table table-responsive table-bordered">
+							<thead>
+								<tr class="table-bordered">
+									<th>Sr. No.</th>
+									<th>QDisc Number</th>
+									<th>Inspection Lot</th>
+									<th>Code Type</th>
+									<th>Code Group</th>
+									<th>Code</th>
+									<th>Quantity</th>
+									<th>Description</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr ng-repeat="data in sapCodeList.sapCodes track by $index">
+									<td>{{$index+1}}</td>
+									<td>{{data.sap.referenceNumber}}</td>
+									<td>{{data.sap.lotNumber}}</td>
+									<td>{{data.type}}</td>
+									<td>{{data.codeGroup.name}}</td>
+									<td>{{data.code.name}}</td>
+									<td>{{data.quantity}}</td>
+									<td>{{data.code.description}}</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="right">
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Close</button>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

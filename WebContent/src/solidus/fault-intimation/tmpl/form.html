@@ -1,0 +1,406 @@
+<div class="heading">
+	<h3>Independent FIN</h3>
+	<div class="resBtnSearch">
+		<a href="javascript:void(0)"><span
+			class="icon16 icomoon-icon-search-3"></span></a>
+	</div>
+	<div class="search hide">
+		<form id="searchform">
+			<input type="text" id="tipue_search_input" class="top-search"
+				placeholder="Search here ..." /> <input type="button"
+				id="tipue_search_button" class="search-btn" value="" />
+		</form>
+	</div>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li><a href="javascript:void(0)" class="tip"
+			title="back to dashboard"><span
+				class="icon16 icomoon-icon-screen-2"></span></a> <span class="divider"><span
+				class="icon16 icomoon-icon-arrow-right-3"></span></span></li>
+		<li class="active">Independent FIN</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-md-10 col-md-offset-1">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='faultIntimationRaiseForm' && errors.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors  track by $index">{{error}}</li>
+			</ul>
+		</div>
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4 class="clearfix">
+					<span class="left">Independent FIN</span>
+				</h4>
+			</div>
+			<div class="panel-body  clearfix">
+				<div class="row">
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">FIN Type</label> <select
+								ng-model="faultIntimationRaiseForm.formData.faultIntimation.type"
+								class="form-control"
+								ng-options="option.value as option.label for option in faultIntimationRaiseForm.finTypes"
+								ng-change="faultIntimationRaiseForm.onTypeChange()">
+							</select>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Item Number</label>
+							<div isteven-multi-select class="max-control-height"
+								input-model="faultIntimationRaiseForm.items"
+								output-model="faultIntimationRaiseForm.selectedItems"
+								button-label="number" item-label="number" max-height="200px"
+								max-labels="1" output-properties="id" tick-property="ticked"
+								on-item-click="faultIntimationRaiseForm.itemClick(data)"
+								on-reset="faultIntimationRaiseForm.itemReset()"
+								on-search-change="faultIntimationRaiseForm.itemSearchChange(data)"
+								selection-mode="single"></div>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Item Description</label> <input
+								type="text" placeholder="Item Description" class="form-control"
+								title="{{faultIntimationRaiseForm.selectedItem.description}}"
+								ng-model="faultIntimationRaiseForm.selectedItem.description"
+								ng-disabled="true">
+						</div>
+					</div>
+					<div ng-if="main.environment.type !== 'VND_LEG'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Product Family</label> <input
+								type="text" placeholder="Product Family" class="form-control"
+								ng-model="faultIntimationRaiseForm.formData.spotBuyRequest.partCategory.name"
+								ng-disabled="true">
+						</div>
+					</div>
+					<div ng-if="main.environment.type !== 'VND_LEG'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Product Rating</label> <input
+								type="text" placeholder="Product Rating" class="form-control"
+								ng-model="faultIntimationRaiseForm.formData.spotBuyRequest.productRating.name"
+								ng-disabled="true">
+						</div>
+					</div>
+					<div ng-if="main.environment.type !== 'VND_LEG'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">ERP Commodity</label> <input
+								type="text" placeholder="ERP Commodity" class="form-control"
+								ng-model="faultIntimationRaiseForm.formData.spotBuyRequest.commodity.name"
+								ng-disabled="true">
+						</div>
+					</div>
+					<div ng-if="main.environment.type !== 'VND_LEG'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Product Line</label> <input
+								type="text" placeholder="Product Line" class="form-control"
+								ng-model="faultIntimationRaiseForm.formData.spotBuyRequest.productLine.name"
+								ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Revision Number</label> <select
+								ng-model="faultIntimationRaiseForm.formData.revisionNumber"
+								class="form-control"
+								ng-options="option as option for option in [] | range: 26"></select>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label"
+								ng-class="faultIntimationRaiseForm.formData.faultIntimation.type === 'Supplier' ? 'required' : null">Supplier</label>
+							<div isteven-multi-select class="max-control-height"
+								input-model="faultIntimationRaiseForm.distributors"
+								output-model="faultIntimationRaiseForm.selectedDistributors"
+								button-label="name" item-label="name" max-height="200px"
+								max-labels="1" output-properties="id" tick-property="ticked"
+								on-item-click="faultIntimationRaiseForm.distributorClick(data)"
+								on-reset="faultIntimationRaiseForm.distributorReset()"
+								selection-mode="single"></div>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label">Invoice Number</label> <input
+								type="text" placeholder="Invoice Number" class="form-control"
+								ng-model="faultIntimationRaiseForm.formData.invoiceNumber">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label">GAR Number</label> <input
+								type="text" placeholder="GAR Number" class="form-control"
+								ng-model="faultIntimationRaiseForm.formData.garNumber">
+						</div>
+					</div>
+					<div
+						ng-if="faultIntimationRaiseForm.formData.faultIntimation.type === 'Supplier'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Received Quantity</label> <input
+								type="number" placeholder="Received Quantity"
+								class="form-control"
+								ng-model="faultIntimationRaiseForm.formData.receivedQuantity"
+								min="0">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Rejected Quantity</label> <input
+								type="number" placeholder="Rejected Quantity"
+								class="form-control"
+								ng-model="faultIntimationRaiseForm.formData.rejectedQuantity"
+								min="0">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Serial Number</label> <input
+								type="text" placeholder="Serial Number" class="form-control"
+								ng-model="faultIntimationRaiseForm.formData.serialNumber">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6"
+						ng-if="faultIntimationRaiseForm.spotBuySubCategories.length > 1">
+						<div class="form-group ">
+							<label class="control-label required">Commodity Category</label>
+							<select
+								ng-model="faultIntimationRaiseForm.formData.spotBuySubCategory.id"
+								class="form-control"
+								ng-options="spotBuySubCategory.id as spotBuySubCategory.name for spotBuySubCategory in faultIntimationRaiseForm.spotBuySubCategories"
+								ng-change="faultIntimationRaiseForm.onSpotBuySubCategoryChange()">
+							</select>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-12 col-sm-12">
+						<hr>
+					</div>
+					<div
+						ng-if="faultIntimationRaiseForm.formData.faultIntimation.type === 'Inprocess'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Responsible Person</label>
+							<div isteven-multi-select class="max-control-height"
+								input-model="faultIntimationRaiseForm.appusers"
+								output-model="faultIntimationRaiseForm.responsiblePersons"
+								button-label="name" item-label="name" max-height="200px"
+								max-labels="1" output-properties="id" tick-property="ticked"
+								on-item-click="faultIntimationRaiseForm.fClick( data )"
+								on-reset="faultIntimationRaiseForm.fReset()"
+								selection-mode="single"></div>
+						</div>
+					</div>
+					<div
+						ng-if="faultIntimationRaiseForm.formData.faultIntimation.type === 'Inprocess'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label">Responsible Person Email</label> <input
+								type="text" class="form-control" ng-disabled="true"
+								ng-model="faultIntimationRaiseForm.responsiblePersonEmail">
+						</div>
+					</div>
+					<div
+						ng-if="faultIntimationRaiseForm.formData.faultIntimation.type === 'Supplier'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Supplier</label>
+							<div isteven-multi-select class="max-control-height"
+								input-model="faultIntimationRaiseForm.distributors"
+								output-model="faultIntimationRaiseForm.selectedDistributor"
+								button-label="name" item-label="name" max-height="200px"
+								max-labels="1" output-properties="id" tick-property="ticked"
+								on-item-click="faultIntimationRaiseForm.distributorClick(data)"
+								on-reset="faultIntimationRaiseForm.distributorReset()"
+								selection-mode="single" is-disabled="true"></div>
+						</div>
+					</div>
+					<div
+						ng-if="faultIntimationRaiseForm.formData.faultIntimation.type === 'Supplier'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label">Supplier GAR Email</label> <input
+								type="text" class="form-control" ng-disabled="true"
+								ng-model="faultIntimationRaiseForm.supplierGarEmail">
+						</div>
+					</div>
+					<div
+						ng-if="faultIntimationRaiseForm.formData.faultIntimation.type === 'Supplier'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label">Supplier Site Name</label> <input
+								type="text" class="form-control" ng-disabled="true"
+								ng-model="faultIntimationRaiseForm.supplierSiteName">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label"
+								ng-class="main.environment.type === 'VND_LEG' ? '' : 'required'">Expected
+								Action to be Taken</label> <select
+								ng-model="faultIntimationRaiseForm.formData.faultIntimation.expectedAction"
+								class="form-control"
+								ng-options="option.value as option.label for option in faultIntimationRaiseForm.actionTypes">
+							</select>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Target Date</label> <input
+								date-range-picker readonly="readonly"
+								class="form-control date-picker" type="text"
+								ng-model="faultIntimationRaiseForm.formData.faultIntimation.targetDate"
+								min="faultIntimationRaiseForm.minDate"
+								options="{singleDatePicker: true, locale: {format: 'DD-MM-YYYY'}}" />
+						</div>
+					</div>
+
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group">
+							<label class="control-label">Fault Intimation Team</label> <select
+								ng-model="faultIntimationRaiseForm.formData.faultIntimation.faultIntimationTeam.id"
+								class="form-control"
+								ng-options="faultIntimationTeam.id as faultIntimationTeam.name for faultIntimationTeam in faultIntimationRaiseForm.faultIntimationTeams"
+								name="faultIntimationTeam" required></select>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label">CC Member</label>
+							<div isteven-multi-select
+								input-model="faultIntimationRaiseForm.ccusers"
+								output-model="faultIntimationRaiseForm.formData.faultIntimation.members"
+								button-label="name" item-label="name" max-label-height="200px"
+								output-properties="id" tick-property="ticked"></div>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Severity</label> <select
+								ng-model="faultIntimationRaiseForm.formData.faultIntimation.severity"
+								class="form-control"
+								ng-options="option.value as option.label for option in faultIntimationRaiseForm.severities">
+							</select>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6"
+						ng-if="faultIntimationRaiseForm.formData.faultIntimation.type === 'Inprocess'">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">Fault
+								Type</label> <select
+								ng-model="faultIntimationRaiseForm.formData.faultIntimation.faultType"
+								class="form-control"
+								ng-options="option.value as option.label for option in faultIntimationRaiseForm.faultTypes">
+							</select>
+						</div>
+					</div>
+				</div>
+
+				<div class="row"
+					ng-repeat="attachment in faultIntimationRaiseForm.faultIntimationAttachments">
+					<div class="col-md-6">
+						<label class="control-label marginT10">Attachment</label>
+						<div class="uploader uploader-full">
+							<input type="file"
+								accept=".xls, .xlsx, .ppt, .pptx, .doc, .docx, .pdf, image/*"
+								title="Attachment" file-model="attachment"
+								data-index="{{$index}}"><span class="filename newfile"
+								style="-moz-user-select: none;">{{attachment.attachment}}</span><span
+								class="action" style="-moz-user-select: none;">Choose
+								File</span>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<label class="control-label marginT10"> <a
+							class="container marginT20" href="javascript:void(0)"
+							ng-click="faultIntimationRaiseForm.deleteFaultIntimationAttachments(attachment)">
+								<span class="icomoon-icon-remove-3 red" style="font-size: 23px;"
+								aria-hidden="true"></span>
+						</a></label>
+					</div>
+				</div>
+
+				<div class="row container marginT10">
+					<button
+						ng-click="faultIntimationRaiseForm.addFaultIntimationAttachments()"
+						class="btn btn-success left btn-xs">Add Attachments</button>
+				</div>
+
+				<div class="col-lg-12 col-sm-12">
+					<hr>
+				</div>
+
+				<div
+					ng-repeat="faultIntimationDefect in faultIntimationRaiseForm.formData.faultIntimation.faultIntimationDefects track by $index">
+					<div class="row">
+						<div class="col-lg-5">
+							<div class="form-group ">
+								<label class="control-label required">Defect</label> <select
+									ng-model="faultIntimationDefect.defect.id" class="form-control"
+									ng-options="defect.id as defect.name for defect in faultIntimationRaiseForm.defects">
+								</select>
+							</div>
+						</div>
+						<div class="col-lg-5">
+							<div class="form-group ">
+								<label class="control-label required">Defect Image</label>
+								<button type="button"
+									ng-click="faultIntimationRaiseForm.uploadImage($index)"
+									class="btn btn-xs form-control"
+									ng-class="faultIntimationDefect.path ? 'btn-success' : 'btn-default'">
+									<span
+										ng-if="!faultIntimationRaiseForm.formData.faultIntimation.path">Upload</span>
+									<span
+										ng-if="faultIntimationRaiseForm.formData.faultIntimation.path">Update</span>
+								</button>
+							</div>
+						</div>
+						<div class="col-lg-2">
+							<div class="marginT15">
+								<a href="javascript:void(0)"
+									ng-click="faultIntimationRaiseForm.deleteFaultIntimationDefects(faultIntimationDefect)">
+									<span class="icomoon-icon-remove-3 red"
+									style="font-size: 23px;" aria-hidden="true"></span>
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-lg-12">
+							<div class="form-group">
+								<label class="control-label required">Defect Description</label>
+								<textarea maxlength="255"
+									ng-model="faultIntimationDefect.defectNote" rows="2"
+									class="form-control limit uniform"></textarea>
+							</div>
+						</div>
+					</div>
+				</div>
+				<button
+					ng-click="faultIntimationRaiseForm.addFaultIntimationDefects()"
+					class="btn btn-success left btn-xs">Add Defect Notes</button>
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="right">
+							<a class="btn btn-info"
+								ng-click="faultIntimationRaiseForm.submitt()">Submit</a>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

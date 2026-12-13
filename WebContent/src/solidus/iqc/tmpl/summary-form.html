@@ -1,0 +1,234 @@
+<div class="panel panel-default" >
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">{{summaryForm.title}}</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="summaryForm.form">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='summaryForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors track by $index">{{error}}</li>
+				</ul>
+			</div>
+			<div class="clear"></div>
+			<div ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS'" class="row">
+				<div class="col-lg-12 col-sm-12">
+					<h4 class="gray">Visual Inspection Summary</h4>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Total Good</label>
+						<input type="number" placeholder="Total Good" class="form-control"
+							ng-model="summaryForm.formData.visualSummary.accepted" min="0">
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Total Reject</label>
+						<input type="number" placeholder="Total Reject" class="form-control"
+							ng-model="summaryForm.formData.visualSummary.rejected" min="0">
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">AQL Sampling Size</label>
+						<select ng-model="summaryForm.formData.visualSummary.aqlSamplingSize" class="form-control"
+							ng-options="aqlSamplingSize.value as aqlSamplingSize.label for aqlSamplingSize in summaryForm.aqlSamplingSizesSetA" >
+						</select>
+					</div>
+				</div>
+			</div>
+			<div ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS'" class="row">
+				<div class="col-lg-12 col-sm-12">
+					<hr class="marginT0 marginB5">
+				</div>
+				<div class="col-lg-12 col-sm-12">
+					<h4 class="gray">Dimensional Inspection Summary</h4>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Total Good</label>
+						<input type="number" placeholder="Total Good" class="form-control"
+							ng-model="summaryForm.formData.dimensionalSummary.accepted" min="0">
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Total Reject</label>
+						<input type="number" placeholder="Total Reject" class="form-control"
+							ng-model="summaryForm.formData.dimensionalSummary.rejected" min="0">
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">AQL Sampling Size</label>
+						<select ng-model="summaryForm.formData.dimensionalSummary.aqlSamplingSize" class="form-control"
+							ng-options="aqlSamplingSize.value as aqlSamplingSize.label for aqlSamplingSize in summaryForm.aqlSamplingSizesSetA" >
+						</select>
+					</div>
+				</div>
+			</div>
+			<div ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS'" class="row">
+				<div class="col-lg-12 col-sm-12">
+					<hr class="marginT0 marginB5">
+				</div>
+				<div class="col-lg-12 col-sm-12">
+					<h4 class="gray">Functional Inspection Summary</h4>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Total Good</label>
+						<input type="number" placeholder="Total Good" class="form-control"
+							ng-model="summaryForm.formData.functionalSummary.accepted" min="0">
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Total Reject</label>
+						<input type="number" placeholder="Total Reject" class="form-control"
+							ng-model="summaryForm.formData.functionalSummary.rejected" min="0">
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">AQL Sampling Size</label>
+						<select ng-model="summaryForm.formData.functionalSummary.aqlSamplingSize" class="form-control"
+							ng-options="aqlSamplingSize.value as aqlSamplingSize.label for aqlSamplingSize in summaryForm.aqlSamplingSizesSetB" >
+						</select>
+					</div>
+				</div>
+			</div>
+			<div ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS'" class="row">
+				<div class="col-lg-12 col-sm-12">
+					<hr class="marginT0 marginB5">
+				</div>
+				<div class="col-lg-12 col-sm-12">
+					<h4 class="gray">Dynamic Ruling Tracking Inspection</h4>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label required">Inspection Type</label>
+						<select ng-model="summaryForm.formData.inspectionType" class="form-control"
+							ng-options="option.value as option.label for option in summaryForm.inspectionTypes" >
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label required">Lot Type</label>
+						<select ng-model="summaryForm.formData.lotType" class="form-control"
+							ng-options="option.value as option.label for option in summaryForm.lotTypes" >
+						</select>
+					</div>
+				</div>
+				<!-- <div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Lot Inspection Type</label>
+						<select ng-model="summaryForm.formData.lotInspectionType" class="form-control"
+							ng-options="option.value as option.label for option in summaryForm.lotInspectionTypes" >
+						</select>
+					</div>
+				</div> -->
+			</div>
+			<div ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS'" class="row">
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label for="textarea2" class="control-label">Remark</label>
+						<textarea maxlength="500" id="textarea2" ng-model="summaryForm.formData.remark" rows="2" class="form-control limit uniform"></textarea>
+					</div>
+				</div>
+			</div>
+			<div ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS'" class="row">
+				<div class="col-lg-6 col-sm-6">
+					 <div class="form-group ">
+						<label for="recipient-name" class="control-label required">Responsible Persons</label>
+						<div isteven-multi-select  input-model="summaryForm.appusers"
+								output-model="summaryForm.responsiblePersons"
+							    button-label="name"
+							    item-label="name"
+							    max-height="200px"
+							    max-label-height="200px"
+							    output-properties="id"
+							    tick-property="ticked"
+							    on-item-click="summaryForm.fClick( data )"
+							    on-select-none="summaryForm.fSelectNone()"
+							    on-reset="summaryForm.fReset()" >
+							</div>
+					</div>
+				</div>
+				<div class="col-lg-12 col-sm-12">
+					<hr class="marginT0 marginB5">
+				</div>
+			</div>
+			<div ng-if="main.environment.type === 'VND_TTN' || main.environment.type === 'VND_LMNS'" class="row">
+					<div class="col-lg-12 col-sm-12">
+						<h4 class="gray">Codes</h4>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						
+							<div class="table-responsive">
+								<table class="dynamicTable display table table-bordered marginB10">
+									<thead>
+										<tr>
+											<th>Sr.No.</th>
+											<th>Inspection Lot</th>
+											<th>Code Type<span class="red">*</span></th>
+											<th>Lot Quantity<span class="red">*</span></th>
+											<th>Code Group</th>
+											<th>Code</th>
+											<th>Quantity<span class="red">*</span></th>
+											<th>Description<span class="red">*</span></th>
+											<th class="form-tbl-action-btn"></th>
+											<th class="form-tbl-action-btn"><span class="icomoon-icon-copy-4" aria-hidden="true"></span></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr ng-repeat="sapCode in summaryForm.formData.sapCodes track by $index" >
+											<td>{{$index + 1}}</td>
+											<td><select ng-model="sapCode.sap" class="form-control"
+													ng-options="option as option.lotNumber for option in summaryForm.saps" ></select></td>
+											<td><select ng-model="sapCode.type" class="form-control" ng-change="summaryForm.onTypeChange($index, sapCode.type)"
+													ng-options="option.value as option.label for option in summaryForm.codeTypes" ></select></td>
+											<td><input ng-if="sapCode.type === 'DEFECT_CODE'" type="number" ng-model="sapCode.sap.lotQuantity" class="form-control" ng-disabled="true" ></td>
+											<td><select ng-model="sapCode.codeGroup.id" class="form-control" ng-change="summaryForm.onCodeGroupChange($index, sapCode.codeGroup.id)"
+													ng-options="option.id as option.name for option in summaryForm.codeGroups[$index]" ></select></td>
+											<td><select ng-model="sapCode.code" class="form-control"
+													ng-options="option as option.name + ' - ' + option.description for option in summaryForm.codes[$index]" ></select></td>
+											<td><input ng-if="sapCode.type === 'DEFECT_CODE'" type="number" ng-model="sapCode.quantity" class="form-control"></td>
+											<td><input type="text" ng-model="sapCode.code.description" class="form-control" ng-disabled="true" ></td>
+											<td><a ng-if="summaryForm.formData.sapCodes.length > 1" href="javascript:void(0)" ng-click="summaryForm.deleteValue($index)">
+												<span class="icomoon-icon-remove-3 red" aria-hidden="true"></span></a></td>
+											<td><input type="checkbox" ng-model="summaryForm.checks[$index]"></td>
+										</tr>
+									</tbody>
+								</table>
+								<div class="form-group ">
+									<input type="button" class="btn btn-success btn-xs pull-right" ng-click="summaryForm.addValue()" value="Add More">
+								</div>
+							</div>
+
+					</div>
+			</div>
+			<div class="row" ng-if="summaryForm.submitMode === 'resubmit'" >
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label for="textarea2" class="control-label required">Comment</label>
+						<textarea maxlength="500" id="textarea2" ng-model="summaryForm.formData.note" rows="2" class="form-control limit uniform"></textarea>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="button" ng-click="summaryForm.submit()">{{main.environment.type === 'VND_TTN' ? 'Verdict' : 'Confirm'}}</button>
+						<button class="btn btn-default" type="button" ng-click="closeConfirm()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

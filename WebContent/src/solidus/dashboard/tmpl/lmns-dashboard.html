@@ -1,0 +1,239 @@
+<div class="heading">
+	<h3>Dashboard</h3>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li><a href="javascript:void(0)" class="tip"
+			title="back to dashboard"><span
+				class="icon16 icomoon-icon-screen-2"></span></a> <span class="divider"><span
+				class="icon16 icomoon-icon-arrow-right-3"></span></span></li>
+		<li class="active">Dashboard</li>
+	</ul>
+</div>
+
+<!-- Build page from here: -->
+<div class="row margin-bottom10">
+	<div class="col-lg-12">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='lmnsDashboard' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4>Filters</h4>
+			</div>
+			<div class="panel-body clearfix">
+				<div class="row">
+					<div class="col-sm-4">
+						<div class="form-group">
+							<input date-range-picker type="text" name="daterange6"
+								readonly="readonly" required max="lmnsDashboard.maxDate"
+								class="form-control date-picker" placeholder="Date Range"
+								ng-model="lmnsDashboard.date"
+								options="lmnsDashboard.datePickerOptions" />
+
+						</div>
+					</div>
+					<div ng-if="lmnsDashboard.activeTab === 0" class="col-sm-4">
+						<div isteven-multi-select class="max-control-height"
+							input-model="lmnsDashboard.processAuditAreas"
+							output-model="lmnsDashboard.selectedProcessAudits"
+							button-label="name" item-label="name" max-height="200px"
+							max-labels="1" output-properties="id" tick-property="ticked"
+							translation="lmnsDashboard.processAuditAreasSearchLabels"></div>
+					</div>
+					<div ng-if="lmnsDashboard.activeTab === 1" class="col-sm-4">
+						<div isteven-multi-select class="max-control-height"
+							input-model="lmnsDashboard.spotBuySubCategories"
+							output-model="lmnsDashboard.selectedCategories"
+							button-label="name" item-label="name" max-height="200px"
+							max-labels="1" output-properties="id" tick-property="ticked"
+							translation="lmnsDashboard.spotBuySubCategoriesSearchLabels"></div>
+					</div>
+					<div class="col-sm-4">
+						<div class="form-group">
+							<button class="btn btn-info" type="button"
+								ng-click="lmnsDashboard.applyFilter()">Apply</button>
+							<button class="btn btn-danger" type="button"
+								ng-click="lmnsDashboard.clearFilter()">Clear</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="row">
+	<div class="col-lg-12">
+		<uib-tabset active="lmnsDashboard.activeTab"> <uib-tab
+			index="0" heading="Audit Reports">
+		<div class="row">
+
+			<div class="col-lg-4 chart-item"
+				ng-show="lmnsDashboard.loadDashboardCharts"
+				ng-class="lmnsDashboard.expandedChart == 'auditCounts'? 'col-lg-8 expanded' : 'col-lg-4'">
+				<span class="fa fa-expand btn-chart-resize"
+					ng-click="lmnsDashboard.expandChart('auditCounts')"
+					ng-class="lmnsDashboard.expandedChart == 'auditCounts'? 'fa-compress' : 'fa-expand'"></span>
+				<div class="chart-standard">
+					<canvas tc-chartjs-bar
+						chart-data="lmnsDashboard.auditReports.auditCounts.data"
+						chart-options="lmnsDashboard.auditReports.auditCounts.options"></canvas>
+				</div>
+			</div>
+
+			<div class="col-lg-4 chart-item"
+				ng-show="lmnsDashboard.loadDashboardCharts"
+				ng-class="lmnsDashboard.expandedChart == 'auditStatusCounts'? 'col-lg-8 expanded' : 'col-lg-4'">
+				<span class="fa fa-expand btn-chart-resize"
+					ng-click="lmnsDashboard.expandChart('auditStatusCounts')"
+					ng-class="lmnsDashboard.expandedChart == 'auditStatusCounts'? 'fa-compress' : 'fa-expand'"></span>
+				<div class="chart-standard">
+					<canvas tc-chartjs-bar
+						chart-data="lmnsDashboard.auditReports.auditStatusCounts.data"
+						chart-options="lmnsDashboard.auditReports.auditStatusCounts.options"></canvas>
+				</div>
+			</div>
+
+			<div class="col-lg-4 chart-item"
+				ng-show="lmnsDashboard.loadDashboardCharts"
+				ng-class="lmnsDashboard.expandedChart == 'ncCounts'? 'col-lg-8 expanded' : 'col-lg-4'">
+				<span class="fa fa-expand btn-chart-resize"
+					ng-click="lmnsDashboard.expandChart('ncCounts')"
+					ng-class="lmnsDashboard.expandedChart == 'ncCounts'? 'fa-compress' : 'fa-expand'"></span>
+				<div class="chart-standard">
+					<canvas tc-chartjs-bar
+						chart-data="lmnsDashboard.auditReports.ncCounts.data"
+						chart-options="lmnsDashboard.auditReports.ncCounts.options"></canvas>
+				</div>
+			</div>
+
+			<div class="col-lg-4 chart-item"
+				ng-show="lmnsDashboard.loadDashboardCharts"
+				ng-class="lmnsDashboard.expandedChart == 'ncStatusCounts'? 'col-lg-8 expanded' : 'col-lg-4'">
+				<span class="fa fa-expand btn-chart-resize"
+					ng-click="lmnsDashboard.expandChart('ncStatusCounts')"
+					ng-class="lmnsDashboard.expandedChart == 'ncStatusCounts'? 'fa-compress' : 'fa-expand'"></span>
+				<div class="chart-standard">
+					<canvas tc-chartjs-bar
+						chart-data="lmnsDashboard.auditReports.ncStatusCounts.data"
+						chart-options="lmnsDashboard.auditReports.ncStatusCounts.options"></canvas>
+				</div>
+			</div>
+
+			<div class="col-lg-4 chart-item"
+				ng-show="lmnsDashboard.loadDashboardCharts"
+				ng-class="lmnsDashboard.expandedChart == 'sectorCounts'? 'col-lg-8 expanded' : 'col-lg-4'">
+				<span class="fa fa-expand btn-chart-resize"
+					ng-click="lmnsDashboard.expandChart('sectorCounts')"
+					ng-class="lmnsDashboard.expandedChart == 'sectorCounts'? 'fa-compress' : 'fa-expand'"></span>
+				<div class="chart-standard">
+					<canvas tc-chartjs-bar
+						chart-data="lmnsDashboard.auditReports.sectorCounts.data"
+						chart-options="lmnsDashboard.auditReports.sectorCounts.options"></canvas>
+				</div>
+			</div>
+
+		</div>
+		</uib-tab> <uib-tab index="1" heading="PDI Reports">
+		<div class="row">
+
+			<div class="col-lg-4 chart-item"
+				ng-show="lmnsDashboard.loadDashboardCharts"
+				ng-class="lmnsDashboard.expandedChart == 'modelCounts'? 'col-lg-8 expanded' : 'col-lg-4'">
+				<span class="fa fa-expand btn-chart-resize"
+					ng-click="lmnsDashboard.expandChart('modelCounts')"
+					ng-class="lmnsDashboard.expandedChart == 'modelCounts'? 'fa-compress' : 'fa-expand'"></span>
+				<div class="chart-standard">
+					<canvas tc-chartjs-bar
+						chart-data="lmnsDashboard.pdiReports.modelCounts.data"
+						chart-options="lmnsDashboard.pdiReports.modelCounts.options"></canvas>
+				</div>
+			</div>
+
+			<div class="col-lg-4 chart-item"
+				ng-show="lmnsDashboard.loadDashboardCharts"
+				ng-class="lmnsDashboard.expandedChart == 'pdiCounts'? 'col-lg-8 expanded' : 'col-lg-4'">
+				<span class="fa fa-expand btn-chart-resize"
+					ng-click="lmnsDashboard.expandChart('pdiCounts')"
+					ng-class="lmnsDashboard.expandedChart == 'pdiCounts'? 'fa-compress' : 'fa-expand'"></span>
+				<div class="chart-standard">
+					<canvas tc-chartjs-bar
+						chart-data="lmnsDashboard.pdiReports.pdiCounts.data"
+						chart-options="lmnsDashboard.pdiReports.pdiCounts.options"></canvas>
+				</div>
+			</div>
+
+			<div class="col-lg-4 chart-item"
+				ng-show="lmnsDashboard.loadDashboardCharts"
+				ng-class="lmnsDashboard.expandedChart == 'pdiStatusCounts'? 'col-lg-8 expanded' : 'col-lg-4'">
+				<span class="fa fa-expand btn-chart-resize"
+					ng-click="lmnsDashboard.expandChart('pdiStatusCounts')"
+					ng-class="lmnsDashboard.expandedChart == 'pdiStatusCounts'? 'fa-compress' : 'fa-expand'"></span>
+				<div class="chart-standard">
+					<canvas tc-chartjs-bar
+						chart-data="lmnsDashboard.pdiReports.pdiStatusCounts.data"
+						chart-options="lmnsDashboard.pdiReports.pdiStatusCounts.options"></canvas>
+				</div>
+			</div>
+
+			<div class="col-lg-4 chart-item"
+				ng-show="lmnsDashboard.loadDashboardCharts"
+				ng-class="lmnsDashboard.expandedChart == 'defectCounts'? 'col-lg-8 expanded' : 'col-lg-4'">
+				<span class="fa fa-expand btn-chart-resize"
+					ng-click="lmnsDashboard.expandChart('defectCounts')"
+					ng-class="lmnsDashboard.expandedChart == 'defectCounts'? 'fa-compress' : 'fa-expand'"></span>
+				<div class="chart-standard">
+					<canvas tc-chartjs-bar
+						chart-data="lmnsDashboard.pdiReports.defectCounts.data"
+						chart-options="lmnsDashboard.pdiReports.defectCounts.options"></canvas>
+				</div>
+			</div>
+
+			<div class="col-lg-4 chart-item"
+				ng-show="lmnsDashboard.loadDashboardCharts"
+				ng-class="lmnsDashboard.expandedChart == 'defectStatusCounts'? 'col-lg-8 expanded' : 'col-lg-4'">
+				<span class="fa fa-expand btn-chart-resize"
+					ng-click="lmnsDashboard.expandChart('defectStatusCounts')"
+					ng-class="lmnsDashboard.expandedChart == 'defectStatusCounts'? 'fa-compress' : 'fa-expand'"></span>
+				<div class="chart-standard">
+					<canvas tc-chartjs-bar
+						chart-data="lmnsDashboard.pdiReports.defectStatusCounts.data"
+						chart-options="lmnsDashboard.pdiReports.defectStatusCounts.options"></canvas>
+				</div>
+			</div>
+
+			<div class="col-lg-4 chart-item"
+				ng-show="lmnsDashboard.loadDashboardCharts"
+				ng-class="lmnsDashboard.expandedChart == 'lotCounts'? 'col-lg-8 expanded' : 'col-lg-4'">
+				<span class="fa fa-expand btn-chart-resize"
+					ng-click="lmnsDashboard.expandChart('lotCounts')"
+					ng-class="lmnsDashboard.expandedChart == 'lotCounts'? 'fa-compress' : 'fa-expand'"></span>
+				<div class="chart-standard">
+					<canvas tc-chartjs-bar
+						chart-data="lmnsDashboard.pdiReports.lotCounts.data"
+						chart-options="lmnsDashboard.pdiReports.lotCounts.options"></canvas>
+				</div>
+			</div>
+
+			<div class="col-lg-4 chart-item"
+				ng-show="lmnsDashboard.loadDashboardCharts"
+				ng-class="lmnsDashboard.expandedChart == 'sampleCounts'? 'col-lg-8 expanded' : 'col-lg-4'">
+				<span class="fa fa-expand btn-chart-resize"
+					ng-click="lmnsDashboard.expandChart('sampleCounts')"
+					ng-class="lmnsDashboard.expandedChart == 'sampleCounts'? 'fa-compress' : 'fa-expand'"></span>
+				<div class="chart-standard">
+					<canvas tc-chartjs-bar
+						chart-data="lmnsDashboard.pdiReports.sampleCounts.data"
+						chart-options="lmnsDashboard.pdiReports.sampleCounts.options"></canvas>
+				</div>
+			</div>
+
+		</div>
+		</uib-tab> </uib-tabset>
+	</div>
+</div>
+<!-- End .row -->

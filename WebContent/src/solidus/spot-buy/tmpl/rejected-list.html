@@ -1,0 +1,93 @@
+<div class="heading">
+  <h3>Rejected Spot Buys</h3>
+  <ul class="breadcrumb">
+    <li>You are here:</li>
+    <li>
+      <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a>
+      <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+    </li>
+    <li class="active">Rejected Spot Buys</li>
+  </ul>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'">
+      <ul class="list-unstyled">
+        <li ng-repeat="error in errors">{{error}}</li>
+      </ul>
+    </div>
+    <div class="panel panel-default gradient">
+      <div class="panel-heading">
+        <h4 class="clearfix"><span class="left">Filters</span></h4>
+      </div>
+      <div class="panel-body clearfix">
+        <div class="row">
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input date-range-picker type="text" name="daterange6" readonly="readonly" required
+                max="rejectedSpotBuyList.maxDate" class="form-control date-picker" placeholder="Date Range"
+                ng-model="rejectedSpotBuyList.date" options="rejectedSpotBuyList.datePickerOptions" />
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input type="text" ng-model="rejectedSpotBuyList.spotBuyNumberSearchQuery" placeholder="Spot Buy Number"
+                class="form-control" ng-change="rejectedSpotBuyList.searchTable(2, rejectedSpotBuyList.spotBuyNumberSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input type="text" ng-model="rejectedSpotBuyList.partNumberSearchQuery" placeholder="Part Number"
+                class="form-control" ng-change="rejectedSpotBuyList.searchTable(3, rejectedSpotBuyList.partNumberSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input type="text" ng-model="rejectedSpotBuyList.partDescriptionSearchQuery" placeholder="Part Description"
+                class="form-control" ng-change="rejectedSpotBuyList.searchTable(4, rejectedSpotBuyList.partDescriptionSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input type="text" ng-model="rejectedSpotBuyList.manufactureNameSearchQuery" placeholder="Manufacturer Name"
+                class="form-control" ng-change="rejectedSpotBuyList.searchTable(5, rejectedSpotBuyList.manufactureNameSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input type="text" ng-model="rejectedSpotBuyList.manufacturingPartSearchQuery" placeholder="Manufacturing Part Number"
+                class="form-control" ng-change="rejectedSpotBuyList.searchTable(6, rejectedSpotBuyList.manufacturingPartSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input type="text" ng-model="rejectedSpotBuyList.distributorSearchQuery" placeholder="Distributor"
+                class="form-control" ng-change="rejectedSpotBuyList.searchTable(7, rejectedSpotBuyList.distributorSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input type="text" ng-model="rejectedSpotBuyList.requesterSearchQuery" placeholder="Requester Name"
+                class="form-control" ng-change="rejectedSpotBuyList.searchTable(9, rejectedSpotBuyList.requesterSearchQuery)">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="panel panel-default gradient">
+      <div class="panel-heading">
+        <h4><span>Rejected Spot Buys</span>
+        </h4>
+      </div>
+      <div class="panel-body noPad clearfix table-responsive">
+        <table class="dynamicTable display table table-bordered" datatable="" dt-options="rejectedSpotBuyList.dtOptions"
+          dt-columns="rejectedSpotBuyList.dtColumns" dt-instance="rejectedSpotBuyList.dtInstanceCallback"></table>
+      </div>
+
+    </div>
+  </div>
+</div>

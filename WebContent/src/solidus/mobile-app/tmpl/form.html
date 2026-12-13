@@ -1,0 +1,93 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Mobile App</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='mobileAppForm' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<form name="mobileAppForm.form" ng-model="mobileAppForm.formData" ng-submit="mobileAppForm.submit()">
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<p class="red">Note: Currently not applicable for HYD environments.</p>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						 <label class="control-label required">Organization</label>
+						 <select ng-model="mobileAppForm.formData.organization.id" class="form-control"
+						 	ng-options="organization.id as organization.name for organization in mobileAppForm.organizations" 
+						 	ng-change="mobileAppForm.onOrganizationChange()"></select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label required">Release Type</label>
+						<select ng-model="mobileAppForm.formData.releaseType" class="form-control"
+						 	ng-options="option as option for option in ['Major', 'Minor', 'Patch']"
+						 	ng-change="mobileAppForm.calculateNextVersion()" ng-disabled="mobileAppForm.readOnlyReleaseType" ></select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label">Current Version</label>
+						<input type="text" ng-model="mobileAppForm.currentVersion" maxlength="100"
+							class="form-control" ng-disabled="true" >
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label">Next Version</label>
+						<input type="text" ng-model="mobileAppForm.nextVersion" maxlength="10"
+							class="form-control" ng-disabled="true" >
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group">
+						<label class="control-label required">Application</label><br>
+						<div class="uploader uploader-full"><input type="file" accept=".apk"
+								title="{{mobileAppForm.formData.path}}" file-model="appPath"
+								name="fileinput"><span class="filename newfile" id="file-name"
+								style="-moz-user-select: none;">{{mobileAppForm.formData.path}}</span>
+								<span class="action" style="-moz-user-select: none;">Choose File</span></div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<p class="gray">Note: Release note will be visible to end user.</p>
+				</div>
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label class="control-label required">Release Note (What's new?)</label>
+						<textarea maxlength="255" ng-model="mobileAppForm.formData.releaseNote"
+							class="form-control limit uniform"></textarea>
+					</div>
+				</div>
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label class="control-label">Description</label>
+						<textarea maxlength="255" ng-model="mobileAppForm.formData.description"
+							class="form-control limit uniform"></textarea>
+					</div>
+				</div>
+			</div>
+
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="submit">Submit</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

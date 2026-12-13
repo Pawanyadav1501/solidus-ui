@@ -1,0 +1,89 @@
+<!-- <div class="heading">
+   <h3>Defect Reports</h3>                    
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Defect Reports</li>
+   </ul>
+</div>
+<div class="row" >
+ <div class="col-lg-12">
+   <div class="panel panel-default gradient invoice">
+	    <div class="panel-heading">
+        	 <h4 class="clearfix">
+          	   <span class="left"></span>
+               <form class="panel-form right">
+                   <button class="btn btn-danger btn-xs" type="button" ng-click="defectReport.downloadDefectReport()"><span class="icomoon-icon-file-download "></span>&nbsp;&nbsp; Download</button>
+               </form>
+        	</h4>
+        </div>
+     <div class="panel-body">
+     <div class="row">
+     	<div class="col-lg-12" id="defectReport">
+     		<div class="row chart_img" style="margin:0;">
+		       <canvas id="line" class="chart chart-bar" height="300" chart-series="defectReport.series" width="850" chart-data="defectReport.data" chart-labels="defectReport.labels"  chart-legend="true"  chart-click="onClick"></canvas>
+		     </div>
+     	</div>
+     </div>
+      </div>
+                               
+     </div>
+	</div>End .panel
+  </div>
+ -->
+ 
+  <div class="heading">
+	<h3>Defect Report</h3>                    
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Defect Report</li>
+   </ul>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+   <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+      <div class="panel panel-default gradient">
+        <div class="panel-heading"> <h4 class="clearfix"><span class="left">Filters</span></h4></div>
+        <div class="panel-body clearfix">
+        <div class="row">
+            <div class="col-sm-3">
+	            <div class="form-group">
+					<input  date-range-picker type="text" name="daterange6" readonly="readonly" required
+										max="defectReport.maxDate" class="form-control date-picker" placeholder="Date Range"
+										ng-model="defectReport.date" options="defectReport.datePickerOptions" />
+			    </div>
+		    </div>
+		     <div class="col-sm-3">
+				<input type="text" ng-model="defectReport.modelNumberSearchQuery" ng-change="defectReport.modelNumberSearchTable()" placeholder="{{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' ? 'Part Code' : 'Model Number'}}" class="form-control">
+		  	</div>
+		  	<div class="col-sm-3">
+				<input type="text" ng-model="defectReport.serialNumberSearchQuery" ng-change="defectReport.serialNumberSearchTable()" placeholder="Serial Number" class="form-control">
+		    </div>
+		    <div class="col-sm-3" >
+				<select ng-model="defectReport.factorySearchQuery" ng-change="defectReport.factorySearchTable()"
+					ng-options="factory.id as factory.name for factory in defectReport.factories" class="form-control">
+				 </select>
+		  	</div> 
+		</div>
+       </div>
+      </div>
+  </div>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+      <div class="panel panel-default gradient">
+        <div class="panel-heading"><h4><span>Defect Report</span></h4></div>
+        <div class="panel-body noPad clearfix table-responsive">
+        	<table class="dynamicTable display table table-bordered"  datatable="" dt-options="defectReport.dtOptions" dt-columns="defectReport.dtColumns" dt-instance="defectReport.dtInstanceCallback"></table>
+        </div>
+
+      </div>
+	</div>
+</div>

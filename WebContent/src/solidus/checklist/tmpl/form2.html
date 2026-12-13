@@ -1,0 +1,141 @@
+<div class="heading">
+	<h3>Configure Check List</h3>                    
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Configure Check List</li>
+   </ul>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+    <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='checkListForm2' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+      <div class="panel panel-default gradient">
+        <div class="panel-heading"><h4><span>Configure Check List</span></h4></div>
+        <div class="panel-body clearfix">
+        <div class="row">
+			<div class="col-md-3">
+				<div class="panel panel-default nwpanel">
+					<div class="panel panel-default gradient"><div class="panel-heading"><h4><span>	
+						 <div class="row">
+ 		   					<div class="col-sm-6">
+				 		   		<input type="radio" ng-value="false" ng-checked="checkListForm2.checkList.processAudit === false" 
+				 		   			ng-model="checkListForm2.checkList.processAudit" name="processAudit"
+				 		   			ng-click="checkListForm2.updateProcessAuditSelection(false);"  id="inlineCheckbox1" > 
+				 		   		<label for="recipient-name" class="control-label" for="inlineCheckbox1">Assembly</label>
+				 		   	</div>
+				 		   <div class="col-sm-6">
+				 		   		<input type="radio" ng-value="true" ng-checked="checkListForm2.checkList.processAudit === true"
+				 		   			ng-model="checkListForm2.checkList.processAudit" name="processAudit"
+				 		   			ng-click="checkListForm2.updateProcessAuditSelection(true);"  id="inlineCheckbox2" > 
+				 		   		<label for="recipient-name" class="control-label" for="inlineCheckbox2">Process Audit</label>
+				 		   	</div>
+				 		   	</div>
+				 		   	</span></h4></div>
+						<div class="panel-body clearfix">
+							<div ng-show="checkListForm2.isVisiableAssembly">
+							<div class="form-group ">
+								<label for="recipient-name" class="control-label">Product <span class="red">*</span></label>
+								<select ng-change="checkListForm2.changeProduct()" id="productList"  ng-model="checkListForm2.product.id" ng-options="product.id as product.name for product in checkListForm2.products" class="form-control">
+								</select>
+							</div>
+							<div class="form-group" ng-show="checkListForm2.isVisiableProductAssembly">
+								<label for="recipient-name" class="control-label">Assembly <span class="red">*</span></label>
+								<select ng-change="checkListForm2.changeAssembly()" id="assemblyList" ng-model="checkListForm2.checkList.assembly.id" ng-options="assembly.id as assembly.name for assembly in checkListForm2.assemblies" class="form-control">
+								</select>
+							</div>
+							<div class="form-group " ng-show="checkListForm2.isVisiableStage">
+								<label for="recipient-name" class="control-label">Stage <span class="red">*</span></label>
+								<select ng-change="checkListForm2.changeStage()" id="stageList"  ng-model="checkListForm2.checkList.stage.id"
+									ng-options="numberOfStage.id as numberOfStage.stageName for numberOfStage in checkListForm2.numberOfStages"
+									class="form-control">
+								</select>
+							</div>
+							</div>
+							<div class="form-group " ng-show="!checkListForm2.isVisiableAssembly">
+								<label for="recipient-name" class="control-label">Audit Area <span class="red">*</span></label>
+								<select ng-change="checkListForm2.changeAuditArea()" id="auditAreaList"  ng-model="checkListForm2.checkList.auditArea.id" ng-options="auditArea.id as auditArea.name for auditArea in checkListForm2.auditareas" class="form-control">
+								</select>
+							</div>
+					</div>
+				</div>
+				</div>	
+			</div>
+			<div class="col-md-9 stagecont">
+					<div class="panel panel-default gradient"><div class="panel-heading"><h4><span>Check List Question</span></h4></div>
+							<div class="panel-body covbody">
+							<div class="clear"></div>
+							<div id="image-holder"></div>
+							<div class="row" ng-show="checkListForm2.isAddMore">
+									<div class="col-lg-4 col-sm-4">
+						 		 		<div class="form-group ">
+											<label for="recipient-name" class="control-label">Title<span class="red">*</span></label>
+											<input type="text" maxlength="100" ng-model="checkListForm2.checkList.title" class="form-control">
+										</div>
+								    </div>
+								    <div class="col-lg-6 col-sm-6">
+						 		 	<div class="form-group ">
+												 <label for="recipient-name" class="control-label">Check List Number<span class="red">*</span></label>
+												 <input type="text" maxlength="100" ng-model="checkListForm2.checkList.number" class="form-control">
+											  </div>
+								    </div>
+								    <div class="col-lg-2 col-sm-2">
+						 		 	  <div class="form-group ">
+						 		 	  		<button class="btn btn-success btn-xs pull-right" ng-click="checkListForm2.addCheckListQuestion()">Add More</button>
+									  </div>
+								    </div>
+							</div>
+							<div class="row" ng-show="checkListForm2.isAddMore">
+								<div class="col-lg-4 col-sm-4">
+						 		 	<div class="form-group ">
+												 <label for="recipient-name" class="control-label">Revision Date<span class="red">*</span></label>
+												 <input date-range-picker name="daterange6" readonly="readonly" placeholder="Revision Date"  max="checkListForm2.maxDate" class="form-control date-picker" type="text"  ng-model="checkListForm2.checkList.checkListRevision.revisionDate"  options="{singleDatePicker: true,locale: {format: 'DD-MM-YYYY'}}" required  >
+											  </div>
+								    </div>
+								    <div class="col-lg-6 col-sm-6">
+						 		 	<div class="form-group ">
+												 <label for="recipient-name" class="control-label">Revision reason<span class="red">*</span></label>
+												 <input type="text" maxlength="500" ng-model="checkListForm2.checkList.checkListRevision.history" placeholder="Revision reason" class="form-control">
+											  </div>
+								    </div>
+								    <div class="col-lg-2 col-sm-2">
+								    </div>
+							</div>
+							<div ng-repeat="checkListQuestion in checkListForm2.checkList.checkListQuestions track by $index">
+								<div class="row">
+									<div class="col-sm-4">
+								 		 	<div class="form-group ">
+												 <label for="recipient-name" class="control-label">Question Number<span class="red">*</span></label>
+												 <input type="text" maxlength="10" placeholder="Question Number" ng-model="checkListForm2.checkList.checkListQuestions[$index].questionNumber" class="form-control">
+											  </div>
+								 		 </div>
+								 		  <div class="col-sm-6">
+											<div class="form-group ">
+											<label for="recipient-name" class="control-label">Question<span class="red">*</span></label>
+												<select  ng-model="checkListForm2.checkList.checkListQuestions[$index].question.id" ng-options="questionDat.id as questionDat.questionText  for questionDat in checkListForm2.questtionData" class="form-control">
+																</select>		
+										 	</div>
+										</div>
+								    <div class="col-lg-2 col-sm-2 col-xs-2">
+						 		 	  <div class="form-group " >
+										 <label for="recipient-name" class="control-label"></label><br>
+											<a ng-if="$index != 0 " href="javascript:void(0)" ng-click="checkListForm2.deleteCheckListQuestion($index)"><span class="icomoon-icon-remove-3 red" aria-hidden="true"></span></a>
+											<a href="javascript:void(0)" ng-click="checkListForm2.workInstructions($index)" title="Work Instructions"><span class="icomoon-icon-info blue" aria-hidden="true"></span></a>
+									  </div>
+								    </div>
+					 		   </div>
+					 		</div>
+						</div>
+					</div>
+					<div class="col-md-12 center" ng-show="checkListForm2.isAddMore">
+						<a class="btn btn-info" ng-click="checkListForm2.save()">Submit</a> 
+						<button class="btn btn-default marginL5" type="button" ng-click="checkListForm2.cancel()">Cancel</button>
+				    </div>
+		 </div>
+		</div>
+        </div>
+      </div>
+	</div>
+</div>

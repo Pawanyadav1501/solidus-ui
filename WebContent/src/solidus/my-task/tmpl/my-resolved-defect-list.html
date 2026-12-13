@@ -1,0 +1,69 @@
+<div class="heading">
+  <h3>My Resolved Defects</h3>
+  <ul class="breadcrumb">
+    <li>You are here:</li>
+    <li>
+      <a href="javascript:void(0)" class="tip" title="back to dashboard">
+        <span class="icon16 icomoon-icon-screen-2"></span>
+      </a>
+      <span class="divider">
+        <span class="icon16 icomoon-icon-arrow-right-3"></span>
+      </span>
+    </li>
+    <li class="active">My Resolved Defects</li>
+  </ul>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'">
+      <ul class="list-unstyled">
+        <li ng-repeat="error in errors">{{error}}</li>
+      </ul>
+    </div>
+    <div class="panel panel-default gradient">
+      <div class="panel-heading">
+        <h4 class="clearfix">
+          <span class="left">Filters</span>
+        </h4>
+      </div>
+      <div class="panel-body clearfix">
+        <div class="row">
+          <div class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="myResolvedDefectList.assemblySearchQuery" ng-change="myResolvedDefectList.searchTable(2, myResolvedDefectList.assemblySearchQuery)"
+                placeholder="Assembly Name" class="form-control">
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="myResolvedDefectList.modelNumberSearchQuery" ng-change="myResolvedDefectList.searchTable(3, myResolvedDefectList.modelNumberSearchQuery)"
+                placeholder="{{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' ? 'Part Code' : main.environment.type === 'VND_TTN' ? 'Material Number' : 'Model Number'}}" class="form-control">
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="myResolvedDefectList.serialNumberSearchQuery" ng-change="myResolvedDefectList.searchTable(4, myResolvedDefectList.serialNumberSearchQuery)"
+                placeholder="{{main.environment.type === 'VND_TTN' ? 'GR/DC/WO/Lot No.' : main.environment.type === 'VND_LEG' ? 'Lot Details' : 'Serial Number'}}" class="form-control">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="panel panel-default gradient">
+      <div class="panel-heading">
+        <h4>
+          <span>My Resolved Defects</span>
+        </h4>
+      </div>
+      <div class="panel-body noPad clearfix table-responsive">
+        <table class="dynamicTable display table table-bordered" datatable="" dt-options="myResolvedDefectList.dtOptions" dt-columns="myResolvedDefectList.dtColumns"
+          dt-instance="myResolvedDefectList.dtInstanceCallback"></table>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,75 @@
+<div class="heading">
+	<h3>Cp Cpk Report</h3>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li>
+			<a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+			<span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+		</li>
+		<li class="active">Cp Cpk Report</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+	
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'" >
+			<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+		</div>
+		
+		<div class="panel panel-default gradient">
+			<div class="panel-heading"> <h4 class="clearfix"><span class="left">Filters</span>
+					<!-- <form class="panel-form panel-form-with-button right">
+						<button class="btn btn-success btn-xs" type="button" ng-click="cpCpkInspectionList.exportToExcelForm()"><span class="icomoon-icon-file-excel" aria-hidden="true"></span> Download</button>
+					</form> -->
+				</h4>
+			</div>
+			<div class="panel-body clearfix">
+				<div class="row">
+					<div class="col-sm-4">
+						<div class="form-group">
+							<input date-range-picker type="text" name="daterange6" readonly="readonly" required max="cpCpkInspectionList.maxDate"
+								 class="form-control date-picker" placeholder="Date Range" ng-model="cpCpkInspectionList.date"
+								 ng-change="cpCpkInspectionList.onFilterChange()" options="{singleDatePicker: false, locale: { format: 'DD-MM-YYYY' }}" />
+						</div>
+					</div>
+	               <div class="col-sm-4" >
+						<div class="form-group ">
+		                  <input type="text" ng-model="cpCpkInspectionList.drawingNumber" ng-change="cpCpkInspectionList.onFilterChange()"
+		                     placeholder="Model Number" class="form-control">
+	                     </div>
+	               </div>
+					<div class="col-sm-4">
+						<div class="form-group">
+							<button ng-click="cpCpkInspectionList.showReport()" class="form-control btn btn-info">Show Report</button>
+						</div>
+					</div>
+				</div>
+			</div>
+       
+		</div>
+	</div>
+</div>
+
+<div class="row">
+	<div class="col-lg-12">
+		<div class="panel panel-default gradient">
+			<div class="panel-heading"><h4><span>Cp Cpk Report</span></h4></div>
+			<div class="panel-body clearfix" >
+				<div class="row">
+					<div class="col-lg-12 table-responsive" ng-if="cpCpkInspectionList.data.length > 0">
+						<table class="table table-bordered margin-buttom-zero">
+							<tbody>
+								<tr ng-repeat="row in cpCpkInspectionList.data track by $index">
+									<td ng-repeat="col in row track by $index" ng-class="$parent.$index < 8 && $index === 0 ? 'td-yellow' : $parent.$index < 8 || $parent.$index === 8 && $index === 0 ? 'td-blue' : null" >{{col.value}}</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="col-lg-12" ng-if="cpCpkInspectionList.data.length === 0 ">
+						<h2 class="text-center theme-color margin50">Nothing to show, Select/Change filters to find data...</h2>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

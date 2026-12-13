@@ -1,0 +1,74 @@
+<div class="heading">
+   <h3>Escalation Email Templates</h3>
+   <ul class="breadcrumb">
+      <li>You are here:</li>
+      <li>
+         <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a>
+         <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+      </li>
+      <li class="active">Escalation Email Templates</li>
+   </ul>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+      <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'">
+         <ul class="list-unstyled">
+            <li ng-repeat="error in errors">{{error}}</li>
+         </ul>
+      </div>
+      <div class="panel panel-default gradient">
+         <div class="panel-heading">
+            <h4 class="clearfix"><span class="left">Filters</span></h4>
+         </div>
+         <div class="panel-body clearfix">
+            <div class="row">
+               <div class="col-sm-4">
+	 		   		<input type="radio" ng-value="NON_CONFORMANCE_ESCALATION" ng-checked="escalationEmailTemplateList.escalationType === 'NON_CONFORMANCE_ESCALATION'" id="inlineCheckbox1"
+	 		   			ng-model="escalationEmailTemplateList.escalationType" name="escalationType" ng-click="escalationEmailTemplateList.updateEscalationTypeSelection('NON_CONFORMANCE_ESCALATION');"> 
+	 		   		 <label for="inlineCheckbox1" class="control-label">Non Conformance Escalation</label>
+	 		   	</div>
+	 		   	<div class="col-sm-4">
+	 		   		<input type="radio" ng-value="DEFECT_ESCALATION" ng-checked="escalationEmailTemplateList.escalationType === 'DEFECT_ESCALATION'" id="inlineCheckbox2"
+	 		   			ng-model="escalationEmailTemplateList.escalationType" name="escalationType" ng-click="escalationEmailTemplateList.updateEscalationTypeSelection('DEFECT_ESCALATION');"> 
+	 		   		 <label for="inlineCheckbox2" class="control-label">Defect Escalation</label>
+	 		   	</div>
+ 		   </div>
+ 		   <hr>
+        <div class="row">
+          <div class="col-sm-4">
+                  <input type="text" ng-model="escalationEmailTemplateList.nameSearchQuery" ng-change="escalationEmailTemplateList.nameSearchTable()"
+                     placeholder="Subject" class="form-control">
+          </div>
+          <div class="col-sm-4">
+            <input type="text" ng-model="escalationEmailTemplateList.levelSearchQuery" ng-change="escalationEmailTemplateList.levelSearchTable()"
+              placeholder="Level" class="form-control">
+               </div>
+               <div class="col-sm-4">
+                  <input type="text" ng-model="escalationEmailTemplateList.departmentSearchQuery" ng-change="escalationEmailTemplateList.departmentSearchTable()"
+                     placeholder="Department" class="form-control">
+          	   </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+      <div class="panel panel-default gradient">
+         <div class="panel-heading">
+            <h4 class="clearfix">
+               <span class="left">Escalation Email Templates</span>
+               <form class="panel-form right">
+                  <button class="btn btn-info btn-xs" type="button" ng-click="escalationEmailTemplateList.saveOrUpdate(null)"><span
+                        class="icomoon-icon-plus" aria-hidden="true"></span>&nbsp;&nbsp; New&nbsp;&nbsp;</button>
+               </form>
+            </h4>
+         </div>
+         <div class="panel-body noPad clearfix table-responsive">
+            <table class="dynamicTable display table table-bordered" datatable="" dt-options="escalationEmailTemplateList.dtOptions"
+               dt-columns="escalationEmailTemplateList.dtColumns" dt-instance="escalationEmailTemplateList.dtInstanceCallback"></table>
+         </div>
+
+      </div>
+   </div>
+</div>

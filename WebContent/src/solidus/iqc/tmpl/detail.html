@@ -1,0 +1,393 @@
+<div class="heading">
+	<h3>{{iqcDetail.review.type}} Detail</h3>
+	<div class="resBtnSearch">
+		<a href="javascript:void(0)"> <span
+			class="icon16 icomoon-icon-search-3"></span>
+		</a>
+	</div>
+	<div class="search hide">
+		<form id="searchform">
+			<input type="text" id="tipue_search_input" class="top-search"
+				placeholder="Search here ..." /> <input type="button"
+				id="tipue_search_button" class="search-btn" value="" />
+		</form>
+	</div>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li><a href="javascript:void(0)" class="tip"
+			title="back to dashboard"> <span
+				class="icon16 icomoon-icon-screen-2"></span>
+		</a> <span class="divider"> <span
+				class="icon16 icomoon-icon-arrow-right-3"></span>
+		</span></li>
+		<li class="active">{{iqcDetail.review.type}} Detail</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="panel panel-default gradient">
+			<div class="alert alert-danger hideDiv"
+				ng-class="errorContainer.name=='iqcDetail' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="panel-heading">
+				<h4>
+					<span>{{iqcDetail.review.type}} Detail</span>
+				</h4>
+			</div>
+			<div class="panel-body">
+				<form name="iqcDetail.form" ng-model="iqcDetail.review"
+					ng-submit="iqcDetail.save()">
+					<div class="row">
+						<div class="col-sm-4">
+							<h4>
+								{{iqcDetail.review.type}} No. : <strong class="blue">{{iqcDetail.review.number}}</strong>
+							</h4>
+						</div>
+						<div class="col-sm-4">
+							<h4>
+								Duration : <strong class="blue">{{iqcDetail.review.formatedTime}}</strong>
+							</h4>
+						</div>
+						<div class="col-sm-4">
+							<h4>
+								Date : <strong class="blue">{{iqcDetail.review.createdOn
+									| date : 'dd-MM-yyyy'}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuyRequest.part" class="col-sm-4">
+							<h4>
+								{{main.environment.type === 'VND' ? 'SE' : ''}} Part Number : <strong
+									class="blue">{{iqcDetail.review.spotBuyRequest.part.number}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuyRequest.part" class="col-sm-4">
+							<h4>
+								Part Description : <strong class="blue">{{iqcDetail.review.spotBuyRequest.part.description}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuyRequest.supplierMpn"
+							class="col-sm-4">
+							<h4>
+								Supplier Part Number : <strong class="blue">{{iqcDetail.review.spotBuyRequest.supplierMpn}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuyRequest.item" class="col-sm-4">
+							<h4>
+								Item Number : <strong class="blue">{{iqcDetail.review.spotBuyRequest.item.number}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuyRequest.item.drawingNumber"
+							class="col-sm-4">
+							<h4>
+								Drawing Number : <strong class="blue">{{iqcDetail.review.spotBuyRequest.item.drawingNumber}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuyRequest.item" class="col-sm-4">
+							<h4>
+								Item Description : <strong class="blue">{{iqcDetail.review.spotBuyRequest.item.description}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.productFamily" class="col-sm-4">
+							<h4>
+								Product Family : <strong class="blue">{{iqcDetail.review.productFamily}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuyRequest.partCategory"
+							class="col-sm-4">
+							<h4>
+								{{iqcDetail.review.spotBuyRequest.item ? 'Product Family' :
+								main.environment.type === 'VND' ? 'Part Category' : 'Star
+								Category'}} : <strong class="blue">{{iqcDetail.review.spotBuyRequest.partCategory.name}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuyRequest.productRating"
+							class="col-sm-4">
+							<h4>
+								Product Rating : <strong class="blue">{{iqcDetail.review.spotBuyRequest.productRating.name}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuyRequest.commodity"
+							class="col-sm-4">
+							<h4>
+								ERP Commodity : <strong class="blue">{{iqcDetail.review.spotBuyRequest.commodity.name}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuyRequest.productLine"
+							class="col-sm-4">
+							<h4>
+								Product Line : <strong class="blue">{{iqcDetail.review.spotBuyRequest.productLine.name}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuyRequest.manufacture"
+							class="col-sm-4">
+							<h4>
+								{{main.environment.type === 'VND_VTV' || main.environment.type
+								=== 'SW_IND' || main.environment.type === 'TFC' ? 'Preferred
+								Manufacturer' : 'Vendor'}} : <strong class="blue">{{iqcDetail.review.spotBuyRequest.manufacture.name}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuyRequest.manufacturingPart"
+							class="col-sm-4">
+							<h4>
+								{{main.environment.type === 'VND_VTV' || main.environment.type
+								=== 'SW_IND' || main.environment.type === 'TFC' ? 'Preferred
+								MPN' : 'MPN'}} : <strong class="blue">{{iqcDetail.review.spotBuyRequest.manufacturingPart.number}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.revisionNumber" class="col-sm-4">
+							<h4>
+								Revision Number : <strong class="blue">{{iqcDetail.review.revisionNumber}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuyRequest.distributor"
+							class="col-sm-4">
+							<h4>
+								{{(main.environment.type === 'VND_VTV' || main.environment.type
+								=== 'SW_IND' || main.environment.type === 'TFC' ||
+								main.environment.type === 'VND' || main.environment.type ===
+								'VND_LEG') ? 'Supplier' : 'Distributor'}} : <strong class="blue">{{iqcDetail.review.spotBuyRequest.distributor.name}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.purchaseOrderNumber" class="col-sm-4">
+							<h4>
+								PO Number : <strong class="blue">{{iqcDetail.review.purchaseOrderNumber}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.invoiceNumber" class="col-sm-4">
+							<h4>
+								Invoice Number : <strong class="blue">{{iqcDetail.review.invoiceNumber}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.garNumber" class="col-sm-4">
+							<h4>
+								{{main.environment.type === 'VND_LEG' ? 'GRN' : 'GAR'}} Number :
+								<strong class="blue">{{iqcDetail.review.garNumber}}</strong>
+							</h4>
+						</div>
+						<div class="col-sm-4">
+							<h4>
+								Lot Quantity : <strong class="blue">{{iqcDetail.review.receivedQuantity}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.inspectionCriteria" class="col-sm-4">
+							<h4>
+								Inspection Criteria : <strong class="blue">{{iqcDetail.review.inspectionCriteria}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.sampleQuantity" class="col-sm-4">
+							<h4>
+								Sample Quantity : <strong class="blue">{{iqcDetail.review.sampleQuantity}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.lotCode" class="col-sm-4">
+							<h4>
+								{{main.environment.type === 'VND_LMNS' ? 'Lot Number' :
+								main.environment.type === 'VND' ? 'Batch Number' : 'Date Code'}}
+								: <strong class="blue">{{iqcDetail.review.lotCode}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.referenceDocument" class="col-sm-4">
+							<h4>
+								Reference Document : <strong class="blue">{{iqcDetail.review.referenceDocument}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.equipmentUse" class="col-sm-4">
+							<h4>
+								Equipment Use : <strong class="blue">{{iqcDetail.review.equipmentUse}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.origin" class="col-sm-4">
+							<h4>
+								Origin : <strong class="blue">{{iqcDetail.review.origin}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuySubCategory" class="col-sm-4">
+							<h4>
+								{{main.environment.type === 'VND_VTV' || main.environment.type
+								=== 'SW_IND' || main.environment.type === 'TFC' ? 'Commodity
+								Category' : main.environment.type === 'VND_LMNS' ? 'Material' :
+								main.environment.type === 'VND' ? 'Part' : main.environment.type
+								=== 'VND_LEG' ? 'SAC Number' : 'Category'}} : <strong
+									class="blue">{{iqcDetail.review.spotBuySubCategory.name}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.spotBuySubCategory.modelNumber"
+							class="col-sm-4">
+							<h4>
+								{{main.environment.type === 'VND' ? 'Part Number' : 'Model
+								Number'}} : <strong class="blue">{{iqcDetail.review.spotBuySubCategory.modelNumber}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.sap.lotNumber" class="col-sm-4">
+							<h4>
+								Lot Number : <strong class="blue">{{iqcDetail.review.sap.lotNumber}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.sap.materialGroup" class="col-sm-4">
+							<h4>
+								Material Group : <strong class="blue">{{iqcDetail.review.sap.materialGroup}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.sap.materialNumber" class="col-sm-4">
+							<h4>
+								Material Number : <strong class="blue">{{iqcDetail.review.sap.materialNumber}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.sap.vendorCode" class="col-sm-4">
+							<h4>
+								Vendor Code : <strong class="blue">{{iqcDetail.review.sap.vendorCode}}</strong>
+							</h4>
+						</div>
+						<div ng-if="iqcDetail.review.commodity" class="col-sm-4">
+							<h4>
+								Commodity : <strong class="blue">{{iqcDetail.review.commodity}}</strong>
+							</h4>
+						</div>
+						<div class="col-sm-4">
+							<h4>
+								Inspector Name : <strong class="blue">{{iqcDetail.review.inspectorName}}</strong>
+							</h4>
+						</div>
+					</div>
+					<div
+						ng-if="main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND'"
+						class="row">
+						<div class="col-sm-12">
+							<button type="button" class="btn btn-info marginB10"
+								ng-click="iqcDetail.editDetail()">Edit</button>
+						</div>
+					</div>
+					<div class="clear"></div>
+					<div ng-if="iqcDetail.review.fieldSubmissions.length > 0"
+						class="row">
+						<div class="col-lg-12">
+							<hr class="marginT0 marginB10">
+						</div>
+						<div class="col-sm-6"
+							ng-repeat="fieldSubmission in iqcDetail.review.fieldSubmissions track by $index">
+							<h4>
+								{{fieldSubmission.field.label}} : <strong class="blue">{{fieldSubmission.value}}</strong>
+							</h4>
+						</div>
+					</div>
+					<div class="row">
+						<div class="scroll-reviwdiv">
+							<div class="col-sm-12">
+								<uib-tabset active="active"> <uib-tab
+									index="$index" ng-repeat="tab in tabs"
+									select="currentTabClick(tab.title)" heading="{{tab.title}}"
+									disable="tab.disabled">
+								<table class="table table-responsive table-bordered"
+									ng-if="tab.content.length > 0">
+									<thead>
+										<tr class="table-bordered">
+											<th>S.No</th>
+											<th
+												ng-if="(main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND_LEG')">Sample
+												Attribute / Variable</th>
+											<th>Specs / Data</th>
+											<th ng-if="main.environment.type !== 'VND_LEG'">Criteria
+												/ Tolerance</th>
+											<th>Golden Image</th>
+											<!-- <th>Observations</th> -->
+											<th ng-repeat="n in [] | range: tab.observationsLength">Sample
+												{{$index+1}}</th>
+											<th>Attachment</th>
+											<th>Result</th>
+											<th
+												ng-if="main.environment.type !== 'VND_TTN' && main.environment.type === 'VND_LMNS'">Action</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr ng-repeat="data in tab.content track by $index">
+											<td>{{$index+1}}</td>
+											<td
+												ng-if="(main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND_LEG')">{{data.question.sampleAttribute}}</td>
+											<td><pre class="question-text">{{data.question.questionText ? data.question.questionText : data.questionSpecs}}</pre></td>
+											<td ng-if=" main.environment.type !== 'VND_LEG'"><span
+												ng-if="data.question.expectedValue">{{data.question.expectedValue
+													+ "," + " +" + data.question.positiveLimit + "," + " -" +
+													data.question.negativeLimit}}</span> <span
+												ng-if="data.questionTolerance">{{data.questionTolerance}}</span></td>
+											<td>
+												<div class="inptndrem cursor-pointer">
+													<img ng-if="data.question.imgUrl" class="inptndrem"
+														ng-click="iqcDetail.openLightboxModal(data.question.imgUrl)"
+														ng-src="{{data.question.imgUrl}}"
+														fallback-src="assets/images/image-not-found.png"
+														loading-src="assets/images/loading-image.png"
+														src="{{data.question.imgUrl}}" /> <img
+														ng-if="!data.question.imgUrl" alt="No Image Available"
+														src="assets/images/no-image-available.png">
+												</div>
+											</td>
+											<!-- <td><a ng-if="data.observations.length > 0" ng-click="iqcDetail.viewObservationsList($index)">View Observations</a></td> -->
+											<td ng-repeat="n in [] | range: tab.observationsLength">
+												<div ng-if="data.observations[$index]">
+													<img ng-if="data.observations[$index].imgUrl"
+														class="inptndrem cursor-pointer"
+														ng-src="{{data.observations[$index].imgUrl}}"
+														ng-click="iqcDetail.openLightboxModal(data.observations[$index].imgUrl)"
+														src="{{data.observations[$index].imgUrl}}"
+														fallback-src="assets/images/image-not-found.png"
+														loading-src="assets/images/loading-image.png" /> <br>
+													<p ng-if="!data.observationMinMax">{{data.observations[$index].observation}}</p>
+													<p ng-if="data.observationMinMax">
+														<span><strong class="blue">Min: </strong>{{data.observations[$index].min}}</span><br>
+														<span><strong class="blue">Max: </strong>{{data.observations[$index].max}}</span>
+													</p>
+												</div>
+											</td>
+											<td><i class="minia-icon-download green cursor-pointer"
+												ng-if="data.attachment"
+												ng-click="iqcDetail.downloadFile(data.attachment)"
+												title="{{data.attachment}}"></i></td>
+											<td><img ng-if="data.result=='OK'" class="pass-img"
+												src="assets/images/passed.png" /> <img
+												ng-if="data.result=='Defect'"
+												class="pass-img cursor-pointer"
+												ng-click="iqcDetail.viewDefectDetail(data.id)"
+												src="assets/images/defect.png" /> <img
+												ng-if="data.result=='Resolved'"
+												class="pass-img cursor-pointer"
+												ng-click="iqcDetail.viewDefectDetail(data.id)"
+												src="assets/images/resolved.png" /> <img
+												ng-if="data.result=='NA'" class="pass-img cursor-pointer"
+												src="assets/images/na.png"
+												ng-bootbox-title="Not Applicable Reason"
+												ng-bootbox-custom-dialog="{{data.notApplicableReason}}"
+												ng-bootbox-buttons="{ main: { label: 'OK', className: 'btn-primary', callback: function() }}" />
+												<br>{{data.answeredBy.firstName}}
+												{{data.answeredBy.lastName}}</td>
+											<td
+												ng-if="main.environment.type !== 'VND_TTN' && main.environment.type === 'VND_LMNS'"><a
+												ng-click="iqcDetail.editAnswer(data.id, tab.index)">Edit</a></td>
+										</tr>
+									</tbody>
+								</table>
+								</uib-tab> </uib-tabset>
+							</div>
+						</div>
+					</div>
+					<div class="row modal-footer">
+						<div class="form-group">
+							<div class="right">
+								<button ng-if="iqcDetail.isAddSample" class="btn btn-primary"
+									type="button" ng-click="iqcDetail.addSample()">Inspect
+									Next Sample</button>
+								<button ng-if="iqcDetail.isAddSample" class="btn btn-default"
+									type="button" ng-click="iqcDetail.close()">Close</button>
+								<button ng-if="!iqcDetail.isAddSample" class="btn btn-success"
+									type="button" ng-click="iqcDetail.submit()">{{main.environment.type
+									=== 'VND_TTN' ? 'Verdict' : 'Submit'}}</button>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>

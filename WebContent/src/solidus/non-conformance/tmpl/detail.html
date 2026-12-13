@@ -1,0 +1,72 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Non Conformance Details</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="nonConformanceDetail.form" ng-model="nonConformanceDetail.nonConformance" ng-submit="nonConformanceDetail.save()">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='nonConformanceDetail' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+			</div>
+			<div class="row">
+				<div class="col-sm-6">
+					<ul class="list-unstyled">
+						<li><h4>Category : <strong class="blue">{{nonConformanceDetail.nonConformance.category}}</strong></h4></li>
+						<li><h4>Stage : <strong class="blue">{{nonConformanceDetail.nonConformance.ncStage.name}}</strong></h4></li>
+						<li><h4>Department : <strong class="blue">{{nonConformanceDetail.nonConformance.department.name}}</strong></h4></li>
+						<li><h4>Raised By : <strong class="blue">{{nonConformanceDetail.nonConformance.raisedBy.firstName}}
+								{{nonConformanceDetail.nonConformance.raisedBy.lastName}}</strong></h4></li>
+						<li><h4>Target Date : <strong class="blue">{{nonConformanceDetail.nonConformance.targetDate | date: 'dd-MM-yyyy'}}</strong></h4></li>
+						<li ng-if="nonConformanceDetail.nonConformance.status === 'CLOSED'">
+							<h4>Closed By : <strong class="blue">{{nonConformanceDetail.nonConformance.closedBy.firstName}}
+								{{nonConformanceDetail.nonConformance.closedBy.lastName}}</strong></h4>
+						</li>
+						<li><h4>Containment Action : <strong class="blue">{{nonConformanceDetail.nonConformance.containingAction}}</strong></h4></li>
+						<li><h4>Corrective Action : <strong class="blue">{{nonConformanceDetail.nonConformance.correctiveAction}}</strong></h4></li>
+						<li><h4>Type : <strong class="blue">{{nonConformanceDetail.nonConformance.type}}</strong></h4></li>
+						<li ng-if="nonConformanceDetail.nonConformance.shift">
+							<h4>Shift : <strong class="blue">{{nonConformanceDetail.nonConformance.shift.name}}</strong></h4>
+						</li>
+						<li ng-repeat="nonConformanceNote in nonConformanceDetail.nonConformance.nonConformanceNotes track by $index">
+							<h4>Comment - {{$index+1}} :
+								<strong class="blue">{{nonConformanceNote.note}} - By {{nonConformanceNote.performer.firstName}}
+									{{nonConformanceNote.performer.lastName}}</strong></h4>
+						</li>
+					</ul>
+				</div>
+				<div class="col-sm-6">
+					<ul class="list-unstyled">
+						<li><h4>NC group : <strong class="blue">{{nonConformanceDetail.nonConformance.defectGroup.name}}</strong></h4></li>
+						<li><h4>Model Number : <strong class="blue">{{nonConformanceDetail.nonConformance.modelNumber}}</strong></h4></li>
+						<li><h4>Description : <strong class="blue">{{nonConformanceDetail.nonConformance.description}}</strong></h4></li>
+						<li><h4>Responsible PersonName : <strong class="blue">{{nonConformanceDetail.nonConformance.responsiblePersonName}}</strong></h4></li>
+						<li><h4>Status : <strong class="blue">{{nonConformanceDetail.nonConformance.status}}</strong></h4></li>
+						<li ng-if="nonConformanceDetail.nonConformance.status === 'CLOSED'">
+							<h4>Closed On : <strong class="blue">{{nonConformanceDetail.nonConformance.closedOn | date: 'dd-MM-yyyy'}}</strong></h4>
+						</li>
+						<li><h4>Root Cause : <strong class="blue">{{nonConformanceDetail.nonConformance.rootCause}}</strong></h4></li>
+						<li><h4>Preventive Action : <strong class="blue">{{nonConformanceDetail.nonConformance.preventiveAction}}</strong></h4></li>
+						<li><h4>Image : <strong class="blue">
+							<img ng-if="nonConformanceDetail.nonConformance.imgPath" ng-click="nonConformanceDetail.openLightboxModal(nonConformanceDetail.nonConformance.imgPath)" ng-src="{{nonConformanceDetail.nonConformance.imgPath}}"
+								fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png" src="{{nonConformanceDetail.nonConformance.imgPath}}" class="inptndrem" />
+							<img ng-if="nonConformanceDetail.nonConformance.id && !nonConformanceDetail.nonConformance.imgPath" class="inptndrem" alt="No Image Available" src="assets/images/no-image-available.png"></strong></h4>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="clear"></div>
+			
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

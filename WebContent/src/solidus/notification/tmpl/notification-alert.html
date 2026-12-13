@@ -1,0 +1,29 @@
+	<div class="panel panel-default" id="notification-model">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Alert</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='notificationAlert' && errors.length  ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <form name="notificationAlert.form" ng-model="notificationAlert.assign" ng-submit="notificationAlert.save()">
+ 		  <div class="row" >
+	 		 <div class="col-sm-12">
+	 		 	<div class="form-group " ng-repeat="notification in notificationAlert.notifications track by $index">
+					<label for="recipient-name" class="control-label red" ng-if="!notification.seen">{{notification.displayMessage}}</label>
+				</div>
+	 		 </div>
+ 		 </div>
+ 		  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-offset-9 col-lg-4">
+					<button class="btn btn-default" type="button" ng-click="notificationAlert.markSeenNotification()" >Close</button>
+				</div>
+		 	</div>
+	   	 </div>
+        </form>
+	</div>
+</div>

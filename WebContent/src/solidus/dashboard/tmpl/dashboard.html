@@ -1,0 +1,94 @@
+<div class="heading">
+   <h3>Dashboard</h3>
+   <ul class="breadcrumb">
+      <li>You are here:</li>
+      <li>
+         <a href="javascript:void(0)" class="tip" title="back to dashboard"><span
+               class="icon16 icomoon-icon-screen-2"></span></a>
+         <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+      </li>
+      <li class="active">Dashboard</li>
+   </ul>
+</div>
+
+<!-- Build page from here: -->
+<div class="row">
+
+   <div ng-if="(main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'VND_LMNS' || main.environment.type === 'VND') && (main.userRoles.indexOf('ROLE_INSPECTOR')!== -1 || main.userRoles.indexOf('ROLE_SUPPLIER_INSPECTOR')!== -1)" class="col-md-3 col-sm-4 col-xs-12 dash_head">
+      <a ng-href="prepdis"> <img src="assets/images/pdi.png" />
+         <h3>PDI</h3>
+      </a>
+   </div>
+
+   <div ng-if="(main.environment.type !== 'SE_ITBU' && main.environment.type !== 'SE_VDD' && main.environment.type !== 'VND') && main.userRoles.indexOf('ROLE_INSPECTOR')!== -1" class="col-md-3 col-sm-4 col-xs-12 dash_head">
+      <a ng-href="{{main.environment.type === 'VND_TTN' ? 'saps' : 'preiqcs'}}"> <img src="assets/images/iqc.png" />
+         <h3>IQC</h3>
+      </a>
+   </div>
+   
+   <div ng-if="main.environment.type === 'VND_VTV' && (main.userRoles.indexOf('ROLE_INSPECTOR')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER')!== -1)" class="col-md-3 col-sm-4 col-xs-12 dash_head">
+      <a ng-href="faultintimation"> <img src="assets/images/fin.png" />
+         <h3>Raise FIN</h3>
+      </a>
+   </div>
+
+   <div ng-if="main.userRoles.indexOf('ROLE_INSPECTOR')!== -1" class="col-md-3 col-sm-4 col-xs-12 dash_head">
+      <a ng-href="premytasks"> <img src="assets/images/inspection-module.png" />
+         <h3>{{main.environment.type === 'VND_TTN' || main.environment.type === 'VND_LMNS' ? 'QC Module' : 'In-process Inspection'}}</h3>
+      </a>
+   </div>
+
+   <div ng-if="main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_INSPECTOR')!== -1" class="col-md-3 col-sm-4 col-xs-12 dash_head">
+      <div ng-if="main.environment.type !== 'VND_LMNS'">
+	      <a ng-href="submittedinspections"> <img src="assets/images/completed-inspections.png" />
+	         <h3>Completed Inspections</h3>
+	      </a>
+      </div>
+      <div ng-if="main.environment.type === 'VND_LMNS'">
+	      <a ng-href="completedpdis"> <img src="assets/images/completed-inspections.png" />
+	         <h3>Completed Inspections</h3>
+	      </a>
+      </div>
+   </div>
+
+   <div ng-if="main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_INSPECTOR')!== -1 || main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER')!== -1" class="col-md-3 col-sm-4 col-xs-12 dash_head">
+      <a ng-href="preprocessaudits/PROCESS_AUDIT"> <img src="assets/images/audit.png" />
+         <h3>Process Audit</h3>
+      </a>
+   </div>
+
+   <div ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && (main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_INSPECTOR')!== -1 || main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER')!== -1)" class="col-md-3 col-sm-4 col-xs-12 dash_head">
+      <a ng-href="preprocessaudits/FIVE_S_AUDIT"> <img src="assets/images/5s-audit.png" />
+         <h3>5S Audit</h3>
+      </a>
+   </div>
+
+   <div ng-if="main.userRoles.indexOf('ROLE_INSPECTOR')!== -1" class="col-md-3 col-sm-4 col-xs-12 dash_head">
+      <a ng-href="prectqparameters"> <img src="assets/images/spc.png" />
+         <h3>SPC</h3>
+      </a>
+   </div>
+
+   <div ng-if="(main.environment.type === 'SE_ITBU' || main.environment.type === 'SE_VDD') && main.userRoles.indexOf('ROLE_INSPECTOR')!== -1" class="col-md-3 col-sm-4 col-xs-12 dash_head">
+      <a ng-href="approvedspotbuyrequests"> <img src="assets/images/spot-buy.png" />
+         <h3>Approved SB Requests</h3>
+      </a>
+   </div>
+
+   <div ng-if="main.userRole === 'ROLE_SPOT_BUY_REQUESTER'" class="col-md-3 col-sm-4 col-xs-12 dash_head">
+      <a ng-href="spotbuyrequest"> <img src="assets/images/inspection-module.png" />
+         <h3>New Spot Buy Request</h3>
+      </a>
+   </div>
+
+   <div ng-if="main.userRole === 'ROLE_SPOT_BUY_REQUESTER'" class="col-md-3 col-sm-4 col-xs-12 dash_head">
+      <a ng-href="spotbuyrequests"> <img src="assets/images/spot-buy.png" />
+         <h3>Spot Buy Request Status</h3>
+      </a>
+   </div>
+
+   
+
+   
+
+</div><!-- End .row -->

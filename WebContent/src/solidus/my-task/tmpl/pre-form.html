@@ -1,0 +1,244 @@
+<div class="heading">
+	<h3>My Task</h3>
+	<div class="resBtnSearch">
+		<a href="javascript:void(0)"><span
+			class="icon16 icomoon-icon-search-3"></span></a>
+	</div>
+	<div class="search hide">
+		<form id="searchform">
+			<input type="text" id="tipue_search_input" class="top-search"
+				placeholder="Search here ..." /> <input type="button"
+				id="tipue_search_button" class="search-btn" value="" />
+		</form>
+	</div>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li><a href="javascript:void(0)" class="tip"
+			title="back to dashboard"><span
+				class="icon16 icomoon-icon-screen-2"></span></a> <span class="divider"><span
+				class="icon16 icomoon-icon-arrow-right-3"></span></span></li>
+		<li class="active">My Task</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-2"></div>
+	<div class="col-lg-8">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='preMytaskForm' && errors.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors  track by $index">{{error}}</li>
+			</ul>
+		</div>
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4 class="clearfix">
+					<span class="left">My Task</span>
+				</h4>
+			</div>
+
+			<div class="panel-body  clearfix">
+				<div class="row margin-bottom10">
+					<div class="col-sm-6">
+						<input type="radio" ng-value="false"
+							ng-checked="preMytaskForm.chooseModelNumber" id="checkbox1"
+							ng-model="preMytaskForm.chooseModelNumber"
+							name="chooseModelNumber"
+							ng-click="preMytaskForm.updateSection();"> <label
+							for="checkbox1" class="control-label">Enter Model Number</label>
+					</div>
+					<div class="col-sm-6">
+						<input type="radio" ng-value="true"
+							ng-checked="preMytaskForm.chooseModelNumber" id="checkbox2"
+							ng-model="preMytaskForm.chooseModelNumber"
+							name="chooseModelNumber"
+							ng-click="preMytaskForm.updateSection();"> <label
+							for="checkbox2" class="control-label">Choose Model Number</label>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-lg-12 col-sm-12"
+						ng-if="preMytaskForm.chooseModelNumber">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">{{main.environment.type
+								=== 'VND_TTN' || main.environment.type === 'VND_LMNS' ?
+								'Material Group' : 'Product Family'}}</label>
+							<div isteven-multi-select input-model="preMytaskForm.products"
+								output-model="preMytaskForm.selectedProducts"
+								button-label="name" item-label="name" max-height="200px"
+								max-labels="1" output-properties="id" tick-property="ticked"
+								on-item-click="preMytaskForm.fClick( data )"
+								disable-property="preMytaskForm.isUpdate"
+								on-reset="preMytaskForm.fReset()" selection-mode="single">
+							</div>
+						</div>
+					</div>
+					<div ng-if="preMytaskForm.isJobOrderNumber"
+						class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">JO
+								Number</label> <input type="text" placeholder="JO Number"
+								ng-model="preMytaskForm.inspection.jobOrderNumber"
+								class="form-control">
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">
+								{{preMytaskForm.isVendor ? 'Part Number' : main.environment.type
+								=== 'VND_VTV' || main.environment.type === 'SW_IND' ? 'Part
+								Code' : preMytaskForm.isVendorTitan ? 'Material Number' : 'Model
+								Number'}}</label> <input ng-if="!preMytaskForm.chooseModelNumber"
+								type="text"
+								placeholder="{{preMytaskForm.isVendor ? 'Part Number' : main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' ? 'Part Code' : preMytaskForm.isVendorTitan ? 'Material Number' : 'Model Number'}}"
+								ng-keypress="preMytaskForm.onModelNoKeyPress($event)"
+								ng-disabled="preMytaskForm.isUpdate"
+								ng-model="preMytaskForm.inspection.modelNumber"
+								class="form-control"> <select
+								ng-if="preMytaskForm.chooseModelNumber"
+								ng-model="preMytaskForm.inspection.modelNumber"
+								ng-options="assembly.drawingNumber as assembly.name for assembly in preMytaskForm.assemblies"
+								class="form-control" ng-disabled="preMytaskForm.isUpdate">
+							</select>
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">{{preMytaskForm.isVendor
+								? 'Job Card No./Batch No.' : preMytaskForm.isVendorTitan ?
+								'GR/DC/WO/Lot No.' : preMytaskForm.isVendorLegrand ? 'Lot Details' : 'Serial Number'}}</label> <input type="text"
+								placeholder="{{preMytaskForm.isVendor ? 'Job Card No./Batch No.' : preMytaskForm.isVendorTitan ? 'GR/DC/WO/Lot no' : preMytaskForm.isVendorLegrand ? 'Lot Details' : 'Serial Number'}}"
+								ng-model="preMytaskForm.inspection.serialNumber"
+								ng-disabled="preMytaskForm.isUpdate"
+								ng-keypress="preMytaskForm.onSerialNoKeyPress($event)"
+								class="form-control serial-no">
+						</div>
+					</div>
+					<div ng-if="preMytaskForm.isVendorLuminous"
+						class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Lot
+								No./Gar No.</label> <input type="text" placeholder="Lot No./Gar No."
+								ng-keypress="preMytaskForm.onModelNoKeyPress($event)"
+								ng-disabled="preMytaskForm.isUpdate"
+								ng-model="preMytaskForm.inspection.lotNumber"
+								class="form-control">
+						</div>
+					</div>
+					<div ng-if="preMytaskForm.isCustomerName || preMytaskForm.isVendor"
+						class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label"
+								ng-class="!preMytaskForm.isVendor ? 'required' : null">Customer
+								Name</label> <input type="text" placeholder="Customer Name"
+								ng-model="preMytaskForm.inspection.customerName"
+								ng-keypress="preMytaskForm.onCustomerNameKeyPress($event)"
+								class="form-control customer-name">
+						</div>
+					</div>
+
+					<div
+						ng-if="preMytaskForm.isVendor || preMytaskForm.isVendorTitan || preMytaskForm.isVendorLuminous || 
+							   preMytaskForm.isVendorLegrand"
+						class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label"
+								ng-class="preMytaskForm.isVendorTitan ? 'required' : null">{{preMytaskForm.isVendorTitan
+								|| preMytaskForm.isVendorLuminous || preMytaskForm.isVendorLegrand ? 'Lot' : null}} Quantity</label> <input
+								type="number"
+								placeholder="{{preMytaskForm.isVendorTitan || preMytaskForm.isVendorLegrand ? 'Lot' : null}} Quantity"
+								maxlength="100" ng-model="preMytaskForm.inspection.quantity"
+								class="form-control">
+						</div>
+					</div>
+
+					<div ng-if="preMytaskForm.isVendor" class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">No.of
+								Ups</label> <input type="text" placeholder="No.of Ups" maxlength="100"
+								ng-model="preMytaskForm.inspection.upsNumber"
+								class="form-control">
+						</div>
+					</div>
+
+					<!-- <div ng-if="preMytaskForm.isVendorTitan" class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required" >Sample Quantity</label>
+							<input type="number" placeholder="Sample Quantity"
+								maxlength="100" ng-model="preMytaskForm.inspection.sampleQuantity" class="form-control">
+						</div>
+					</div> -->
+
+					<div ng-if="preMytaskForm.isVendorTitan || preMytaskForm.isVendorLegrand"
+						class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Type</label> <select
+								ng-model="preMytaskForm.inspection.type" class="form-control"
+								ng-options="option.value as option.label for option in preMytaskForm.types"></select>
+						</div>
+					</div>
+
+					<div ng-if="preMytaskForm.inspection.type === 'SUB_CONTRACT'"
+						class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">'Manufacturer</label>
+							<select ng-model="preMytaskForm.inspection.manufacture.id"
+								class="form-control"
+								ng-options="option.id as option.name for option in preMytaskForm.manufactures"></select>
+						</div>
+					</div>
+					<div ng-if="preMytaskForm.inspection.type === 'SUPPLIER'"
+						class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Supplier</label>
+							<select ng-model="preMytaskForm.inspection.distributor.id"
+								class="form-control"
+								ng-options="option.id as option.name for option in preMytaskForm.distributors"></select>
+						</div>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-lg-6" ng-if="!preMytaskForm.isVendorLegrand">
+						<a class="btn btn-success" ng-href="subassemblyintegartions">Integration
+							Module </a>
+					</div>
+					<div class="col-lg-6 right">
+						<a class="btn btn-info"
+							ng-disabled="preMytaskForm.isSubmitDisabled"
+							ng-click="preMytaskForm.submitt()">Submit</a>
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+		<div class="col-lg-2"></div>
+	</div>
+</div>
+<script>
+	var options = {
+
+		align : {
+			y : 'top'
+		},
+
+		offset : {
+			top : 15
+		},
+
+		handlers : {
+			click : function(e, data) {
+				/* angular.element(document.getElementById('mainCtrlId')).scope().clickOnHotSpot(data);
+				  this; // the DOM Node
+				  e;    // the Event */
+			},
+			mouseenter : 'show',
+			mouseleave : 'hide'
+		}
+	};
+
+	var data = [];
+
+	taggd = $('.taggd').taggd(options, data);
+</script>

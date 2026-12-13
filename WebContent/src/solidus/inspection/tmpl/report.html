@@ -1,0 +1,138 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Final inspection check sheet</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="reportInspectionForm.form" ng-model="reportInspectionForm.review" ng-submit="reportInspectionForm.save()">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='reportInspectionForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+			</div>
+			<div class="row">
+				<div class="col-sm-4"><h4>Date: <strong class="blue">{{reportInspectionForm.review.date | date: 'dd-MM-yyyy h:mm a'}}</strong></h4></div>
+				<div class="col-sm-4"><h4>Inspection Number: <strong class="blue">{{reportInspectionForm.review.number}}</strong></h4></div>
+				<div class="col-sm-4"><h4>Inspection Duration: <strong class="blue">{{reportInspectionForm.review.formatedTime}}</strong></h4></div>
+				<div class="col-sm-4"><h4>{{main.environment.type === 'VND_TTN' ? 'Material Group' : 'Product Family'}}: <strong class="blue">{{reportInspectionForm.review.assembly.product.name}}</strong></h4></div>
+				<div class="col-sm-4"><h4>Sub Assembly Name: <strong class="blue">{{reportInspectionForm.review.assembly.name}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.jobOrderNumber" class="col-sm-4"><h4>JO Number: <strong class="blue">{{reportInspectionForm.review.jobOrderNumber}}</strong></h4></div>
+				<div class="col-sm-4"><h4>{{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' ? 'Part Code' : main.environment.type === 'VND_TTN' ? 'Material Number' : 'Model Number'}}:
+					<strong class="blue">{{reportInspectionForm.review.modelNumber}}</strong></h4></div>
+				<div class="col-sm-4"><h4>{{main.environment.type === 'VND' ? 'Job Card No./Batch No.' : (main.environment.type === 'VND_TTN') ? 'GR/DC/WO/Lot No.' : (main.environment.type === 'VND_LEG') ? 'Lot Details' : 'Serial Number'}}:
+					<strong class="blue">{{reportInspectionForm.review.serialNumber}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.customerName" class="col-sm-4"><h4>Customer Name: <strong class="blue">{{reportInspectionForm.review.customerName}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.quantity" class="col-sm-4"><h4>{{main.environment.type === 'VND_TTN' ? 'Lot' : null}} Quantity: <strong class="blue">{{reportInspectionForm.review.quantity}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.upsNumber" class="col-sm-4"><h4>No.of Ups: <strong class="blue">{{reportInspectionForm.review.upsNumber}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.sampleQuantity" class="col-sm-4"><h4>Sample Quantity: <strong class="blue">{{reportInspectionForm.review.sampleQuantity}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.type" class="col-sm-4"><h4>Type: <strong class="blue">{{reportInspectionForm.review.type === 'INHOUSE' ? 'Inhouse' : reportInspectionForm.review.type === 'SUPPLIER' ? 'Supplier' : 'Sub Contract'}}</strong></h4></div>
+				
+				<div ng-if="reportInspectionForm.review.product" class="col-sm-4"><h4>Material Group: <strong class="blue">{{reportInspectionForm.review.product.name}} {{reportInspectionForm.review.product.drawingNumber ? ' - ' + reportInspectionForm.review.product.drawingNumber : null}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.manufacture" class="col-sm-4"><h4>Manufacturer: <strong class="blue">{{reportInspectionForm.review.manufacture.name}} {{reportInspectionForm.review.manufacture.vendorCode ? ' - ' + reportInspectionForm.review.manufacture.vendorCode : null}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.accepted" class="col-sm-4"><h4>Accepted: <strong class="blue">{{reportInspectionForm.review.accepted}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.rejected" class="col-sm-4"><h4>Rejected: <strong class="blue">{{reportInspectionForm.review.rejected}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.qcReject" class="col-sm-4"><h4>QC Reject: <strong class="blue">{{reportInspectionForm.review.qcReject}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.destructiveTesting" class="col-sm-4"><h4>Destructive Testing: <strong class="blue">{{reportInspectionForm.review.destructiveTesting}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.actionCriteria" class="col-sm-4"><h4>Action: <strong class="blue">{{reportInspectionForm.review.actionCriteriaName}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.remark" class="col-sm-4"><h4>Remark: <strong class="blue">{{reportInspectionForm.review.remark}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.lotNumber" class="col-sm-6"><h4>Lot No./Gar No. <strong class="blue">{{reportInspectionForm.review.lotNumber}}</strong></h4></div>
+				<div ng-if="reportInspectionForm.review.distributor" class="col-sm-6"><h4>Supplier: <strong class="blue">{{reportInspectionForm.review.distributor.name}}</strong></h4></div>
+			</div>
+	 		 <div class="row">
+				<div class="col-sm-12">
+					<button class="btn btn-success btn-sm margin-bottom10" type="button" ng-click="reportInspectionForm.downloadReport()"><span class="icomoon-icon-file-excel" aria-hidden="true"></span> Download Excel Report</button>
+					<button class="btn btn-success btn-sm margin-bottom10" type="button" ng-click="reportInspectionForm.downloadPdfReport()"><span class="icomoon-icon-file-pdf" aria-hidden="true"></span> Download PDF Report</button>
+					<button ng-if="main.environment.type === 'VND_VTV'" class="btn btn-success btn-sm margin-bottom10 right" type="button" ng-click="reportInspectionForm.downloadInspectionReportPdf()"><span class="icomoon-icon-file-pdf" aria-hidden="true"></span> Download Inspection PDF Report</button>
+				</div>
+	 		 </div>
+			
+			<div class="clear"></div>
+			<div class="row">
+				<div class="scroll-reviwdiv">
+					<div class="col-sm-12">
+						<uib-tabset active="active">
+							<uib-tab index="$index" ng-repeat="tab in tabs" select="reportInspectionForm.onTabSelect($index)" heading="{{tab.title}}">
+								<div class="scroll-report-div">
+									<table class="table table-responsive">
+										<thead>
+											<tr class="table-bordered">
+												<th>S.No</th>
+												<th>Check Point</th>
+												<th>Specification/Tolerance</th>
+												<th>Criteria/Specs Image</th>
+												<th ng-repeat="inspectionround in tab.content.inspectionRounds track by $index">Observations
+													<span ng-if="inspectionround.name">({{inspectionround.name}})</span>
+												</th>
+												<th ng-repeat="inspectionround in tab.content.inspectionRounds track by $index">OK Image
+													<span ng-if="inspectionround.name">({{inspectionround.name}})</span>
+												</th>
+												<th ng-repeat="inspectionround in tab.content.inspectionRounds track by $index">Attachment
+													<span ng-if="inspectionround.name">({{inspectionround.name}})</span>
+												</th>
+												<th ng-repeat="inspectionround in tab.content.inspectionRounds track by $index">Result
+													<span ng-if="inspectionround.name">({{inspectionround.name}})</span>
+												</th>
+												<th ng-if="main.environment.type === 'VND_TTN'" ng-repeat="inspectionround in tab.content.inspectionRounds track by $index" >
+													Action <span ng-if="inspectionround.name">({{inspectionround.name}})</span>
+												</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr ng-repeat="data in tab.content.stageInspectionQuestions track by $index">
+												<td>{{$index+1}}</td>
+												<td>{{data.question.questionText}}</td>
+												<td><span ng-if="data.question.expectedValue">{{data.question.expectedValue + "," + " +" + data.question.positiveLimit + "," + " -" + data.question.negativeLimit}}</span></td>
+												<td>
+													<div class="inptndrem cursor-pointer">
+														<img class="inptndrem" ng-click="reportInspectionForm.openLightboxModal(data.question.imgUrl)" ng-src="{{data.question.imgUrl}}"
+															 loading-src="assets/images/loading-image.png" fallback-src="assets/images/image-not-found.png"
+															 src="{{data.question.imgUrl}}" />
+														 <img ng-if="!data.question.imgUrl" alt="No Image Available" src="assets/images/no-image-available.png">
+													</div>
+												</td>
+												<td ng-repeat="stageInspectionAnswer in data.stageInspectionAnswers track by $index">
+													<a ng-if="stageInspectionAnswer.answer.observations.length > 0" class="cursor-pointer" ng-click="reportInspectionForm.viewObservationsList(stageInspectionAnswer.answer.observations)">View Observations</a><br>
+													{{stageInspectionAnswer.answer.answerText}}<br>
+													<span ng-if="!data.question.choice && stageInspectionAnswer.answer.observedValue">
+														<strong class="blue">Observed Value:</strong> {{stageInspectionAnswer.answer.observedValue}} {{data.question.unit}}</span>
+												</td>
+												<td ng-repeat="stageInspectionAnswer in data.stageInspectionAnswers track by $index">
+													<img class="inptndrem cursor-pointer" ng-if="stageInspectionAnswer.answer.imgUrl" ng-click="reportInspectionForm.openLightboxModal(stageInspectionAnswer.answer.imgUrl)"
+														 ng-src="{{stageInspectionAnswer.answer.imgUrl}}" loading-src="assets/images/loading-image.png"
+														 fallback-src="assets/images/image-not-found.png" />
+												</td>
+												<td ng-repeat="stageInspectionAnswer in data.stageInspectionAnswers track by $index">
+													<i class="minia-icon-download green cursor-pointer" ng-if="stageInspectionAnswer.answer.attachment" ng-click="reportInspectionForm.downloadFile(stageInspectionAnswer.answer.attachment)" title="{{stageInspectionAnswer.answer.attachment}}"></i>
+												</td>
+												<td ng-repeat="stageInspectionAnswer in data.stageInspectionAnswers track by $index">
+													<img ng-if="stageInspectionAnswer.answer.result=='OK'" class="pass-img" src="assets/images/passed.png" />
+													<img ng-if="stageInspectionAnswer.answer.result=='Defect'" class="pass-img" src="assets/images/defect.png" />
+													<img ng-if="stageInspectionAnswer.answer.result=='Resolved'" class="pass-img cursor-pointer" ng-click="reportInspectionForm.viewDefectDetail(stageInspectionAnswer.answer.id)"
+														 src="assets/images/resolved.png" />
+													<img ng-if="stageInspectionAnswer.answer.result=='NA'" class="pass-img cursor-pointer" src="assets/images/na.png" ng-bootbox-title="Not Applicable Reason" ng-bootbox-custom-dialog="{{stageInspectionAnswer.answer.notApplicableReason}}" ng-bootbox-buttons="{ main: { label: 'OK', className: 'btn-primary', callback: function() }}" />
+													<br>{{stageInspectionAnswer.answer.answeredBy.firstName}} {{stageInspectionAnswer.answer.answeredBy.lastName}}
+												</td>
+												<td ng-if="main.environment.type === 'VND_TTN'" ng-repeat="stageInspectionAnswer in data.stageInspectionAnswers track by $index" >
+													<a ng-if="stageInspectionAnswer.answer.doubleInspectionAnswer.id" class="cursor-pointer" ng-click="reportInspectionForm.answerReport(stageInspectionAnswer.answer.doubleInspectionAnswer.id)">Double Inspection Report</a><br>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</uib-tab>
+						</uib-tabset>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="col-lg-12 text-right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

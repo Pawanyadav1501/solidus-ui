@@ -1,0 +1,1 @@
+var defectType = angular.module('Solidus.Defect', ['Solidus.Common']);

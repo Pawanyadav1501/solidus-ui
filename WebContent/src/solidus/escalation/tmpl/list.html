@@ -1,0 +1,56 @@
+<div class="heading">
+  <h3>Escalations</h3>
+  <ul class="breadcrumb">
+    <li>You are here:</li>
+    <li>
+      <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a>
+      <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+    </li>
+    <li class="active">Escalations</li>
+  </ul>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'">
+      <ul class="list-unstyled">
+        <li ng-repeat="error in errors">{{error}}</li>
+      </ul>
+    </div>
+    <div class="panel panel-default gradient">
+      <div class="panel-heading">
+        <h4 class="clearfix"><span class="left">Filters</span></h4>
+      </div>
+      <div class="panel-body clearfix">
+        <div class="row">
+          <div class="col-sm-4">
+            <div class="form-group">
+              <input date-range-picker name="daterange6" readonly="readonly" placeholder="Escalation Date" max="escalationList.maxDate"
+                class="form-control date-picker" type="text" ng-model="escalationList.escalatedOn" options="{singleDatePicker: true,locale: {format: 'DD-MM-YYYY'}}"
+                required>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="escalationList.activitySearchQuery" ng-change="escalationList.activitySearchTable()"
+                placeholder="Activity" class="form-control">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="panel panel-default gradient">
+      <div class="panel-heading">
+        <h4><span>Escalations</span></h4>
+      </div>
+      <div class="panel-body noPad clearfix table-responsive">
+        <table class="dynamicTable display table table-bordered" datatable="" dt-options="escalationList.dtOptions"
+          dt-columns="escalationList.dtColumns" dt-instance="escalationList.dtInstanceCallback"></table>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Defect Detail</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <form name="defectDetail.form" ng-model="defectDetail.defect" >
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='defectDetail' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <div class="row">
+ 		 <div class="scroll-dfectdetaildiv">
+	 		 <div class="col-sm-12">
+			  <table class="table table-responsive table-bordered">
+					 <thead>
+						 <tr class="table-bordered">
+							 <th class="ccmspoll">Category</th>
+							 <th class="ccmspoll">Stage</th>
+							 <th class="ccmspoll">Model Number</th>
+							 <th class="ccmspoll">Description</th>
+							 <th class="ccmspoll">Target Date</th>
+							 <th class="ccmspoll">Image</th>
+							 <th class="ccmspoll">Inspector</th>
+							 <th class="ccmspoll">Corrected By</th>
+							 <th class="ccmspoll">Reviewed By</th>
+						 </tr>
+					 </thead>
+					 <tbody>
+						 <tr ng-repeat="data in defectDetail.defect.defects track by $index" >
+						  	<td class="table_no_cont  ">{{data.nonConformance.category}}</td>
+						  	<td class="table_no_cont  ">{{data.nonConformance.ncStage.name}}</td>
+						  	<td class="table_no_cont  ">{{data.nonConformance.modelNumber}}</td>
+						  	<td class="table_no_cont  ">{{data.nonConformance.description}}</td>
+						  	<td class="table_no_cont  " ng-bind="data.nonConformance.targetDate | date:'dd-MM-yyyy'"></td>
+							<td class="table_no_cont " >
+								<div class="inptndrem cursor-pointer">
+									 <img class="inptndrem"  ng-click="defectDetail.openLightboxModal(data.imageUrl)" src="{{data.imageUrl}}" />
+								 </div>
+							</td>
+							<td class="table_no_cont  ">{{data.stageInspection.inspector.firstName}} {{data.stageInspection.inspector.lName}}</td>
+						 	<td class="table_no_cont  ">{{data.inspectedBy}}</td>
+						 	<td class="table_no_cont  ">{{data.reviewedBy}}</td>
+						 </tr>
+				 </tbody>
+			  </table> 
+	 		 </div>
+ 		 </div>
+ 		 </div>
+ 		  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-12 text-right">
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+        </form>
+	</div>
+</div>

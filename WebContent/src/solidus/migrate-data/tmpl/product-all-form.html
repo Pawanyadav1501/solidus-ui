@@ -1,0 +1,73 @@
+<div class="heading">
+	<h3>Migrate Product</h3>                    
+	<div class="resBtnSearch">
+    	<a href="javascript:void(0)"><span class="icon16 icomoon-icon-search-3"></span></a>
+	</div>
+    <div class="search hide">
+         <form id="searchform">
+            <input type="text" id="tipue_search_input" class="top-search" placeholder="Search here ..." />
+            <input type="button" id="tipue_search_button" class="search-btn" value=""/>
+         </form>
+   </div>
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Migrate Product</li>
+   </ul>
+</div>
+<div class="row">
+	<div class="col-lg-2"></div>
+   <div class="col-lg-8">
+    <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='migrateAllProductForm' && errors.length  ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors  track by $index">{{error}}</li></ul></div>
+      <div class="panel panel-default gradient">
+       <div class="panel-heading"><h4 class="clearfix"><span class="left">Migrate Product</span></h4></div>
+        <div class="panel-body  clearfix">
+        <div class="row">
+ 		    <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Factory<span class="red">*</span></label>
+				<select ng-model="migrateAllProductForm.migrateProduct.factory.id"  ng-options="factory.id as factory.name for factory in migrateAllProductForm.factories" class="form-control">
+				 </select>
+			 </div>
+ 		   </div>
+ 		   <div class="col-lg-12 col-sm-12">
+			 <!-- <div class="form-group ">
+				<label for="recipient-name" class="control-label">Product<span class="red">*</span></label>
+				<select ng-model="migrateAllProductForm.migrateProduct.product.id"  ng-options="product.id as product.name for product in migrateAllProductForm.products" class="form-control">
+				 </select>
+			 </div> -->
+			 <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Product<span class="red">*</span></label>
+				 <div isteven-multi-select  input-model="migrateAllProductForm.products"
+						output-model="migrateAllProductForm.selectedProducts"
+					    button-label="name"         
+					    item-label="name" 
+					    max-height="200px"
+					    max-labels="1"
+					    output-properties="id"
+					    tick-property="ticked"  
+					    on-item-click="migrateAllProductForm.fClick( data )"
+					    on-select-none="migrateAllProductForm.fSelectNone()"
+					    on-reset="migrateAllProductForm.fReset()"   
+					    selection-mode="single" >
+					</div>
+			  </div>
+ 		   </div>
+ 		  </div>
+ 		  <hr>
+ 		  <div  class="row">
+ 		  	<div class="col-lg-12">
+	 		  	<div class="col-lg-6 right">
+	 		  		<a class="btn btn-info" ng-click="migrateAllProductForm.submitt()">Submit</a>
+	 		  	</div>
+ 		  		
+			</div>
+ 		  </div>
+      </div>
+	</div>
+</div>
+<div class="col-lg-2"></div>	
+</div>

@@ -1,0 +1,76 @@
+<div class="heading">
+	<h3>Items</h3>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li>
+			<a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a>
+			<span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+		</li>
+		<li class="active">Items</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4 class="clearfix"><span class="left">Filters</span></h4>
+			</div>
+			<div class="panel-body clearfix">
+				<div class="row">
+					<div class="col-sm-3">
+						<div class="form-group ">
+							<input type="text" ng-model="itemList.numberSearchQuery" placeholder="Item Number" class="form-control"
+								ng-change="itemList.searchTable(2, itemList.numberSearchQuery)" >
+						</div>
+					</div>
+					<div class="col-sm-3">
+						<div class="form-group ">
+							<input type="text" ng-model="itemList.descriptionSearchQuery" placeholder="Description" class="form-control"
+								ng-change="itemList.searchTable(3, itemList.descriptionSearchQuery)" >
+						</div>
+					</div>
+					<div class="col-sm-3" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'">
+						<div class="form-group ">
+							<input type="text" ng-model="itemList.categorySearchQuery" placeholder="Product Family" class="form-control"
+								ng-change="itemList.searchTable(4, itemList.categorySearchQuery)">
+						</div>
+					</div>
+					<div class="col-sm-3" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'">
+						<div class="form-group ">
+							<input type="text" ng-model="itemList.productRatingSearchQuery" placeholder="Product Rating" class="form-control"
+								ng-change="itemList.searchTable(5, itemList.productRatingSearchQuery)">
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4 class="clearfix">
+					<span class="left">Items</span>
+					<form class="panel-form right">
+						<button class="btn btn-danger btn-xs marginR10" ng-disabled="itemList.disableDeleteBtn" type="button"
+						 ng-click="itemList.deleteMultipleItems()"><span class="fa fa-trash-o" aria-hidden="true"></span> Delete
+						</button>
+						<button class="btn btn-info btn-xs" type="button" ng-click="itemList.saveOrUpdate(null)">
+							<span class="icomoon-icon-plus" aria-hidden="true"></span> New</button>
+					</form>
+				</h4>
+			</div>
+			<div class="panel-body noPad clearfix table-responsive">
+				<table class="dynamicTable display table table-bordered" datatable="" dt-options="itemList.dtOptions"
+				 dt-columns="itemList.dtColumns" dt-instance="itemList.dtInstanceCallback"></table>
+			</div>
+
+		</div>
+	</div>
+</div>

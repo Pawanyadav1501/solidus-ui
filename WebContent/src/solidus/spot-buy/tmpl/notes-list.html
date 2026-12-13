@@ -1,0 +1,54 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Notes</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="currentChecklist.form" ng-model="spotBuyNoteList.checkList">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='spotBuyNoteList' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="row">
+				<div class="scroll-reviwdiv">
+					<div class="col-sm-12">
+						<table class="table table-responsive table-bordered">
+							<thead>
+								<tr class="table-bordered">
+									<th>Sr. No.</th>
+									<th ng-if="spotBuyNoteList.isVisible">Approval Date</th>
+									<th ng-if="spotBuyNoteList.isVisible">Lead Time(in hrs)</th>
+									<th>Note</th>
+									<th>Action Taken</th>
+									<th>Performed By</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr ng-repeat="data in spotBuyNoteList.spotBuyNotes track by $index">
+									<td>{{$index+1}}</td>
+									<td ng-if="spotBuyNoteList.isVisible">{{data.createdOn}}</td>
+									<td ng-if="spotBuyNoteList.isVisible">{{data.leadTime}}</td>
+									<td><span ng-if="data.defect" class="strong"><span class="blue">Defect: </span>{{data.defect.name}}<br></span>{{data.note}}</td>
+									<td><span class="item-status {{data.cssClass}}" ng-class="">{{data.actionTaken}}</span></td>
+									<td>{{data.performerName}}</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

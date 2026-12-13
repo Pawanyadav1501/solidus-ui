@@ -1,0 +1,53 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Assign Process Stage</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='assignProcessStageForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors track by $index">{{error}}</li></ul></div>
+ 		 <form name="assignProcessStageForm.form" ng-model="assignProcessStageForm.assignProcessStage" ng-submit="assignProcessStageForm.save()">
+ 		  <div class="row">
+ 		   <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Process Stage <span class="red">*</span></label>
+				<select  ng-disabled="assignProcessStageForm.isUpdate" id="processStageList" ng-model="assignProcessStageForm.assignProcessStage.processStage.id" ng-options="processStage.id as processStage.name for processStage in assignProcessStageForm.processstages" class="form-control">
+				</select>
+			</div>
+ 		   </div>
+ 		   <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Inspectors <span class="red">*</span></label>
+				<div isteven-multi-select  input-model="assignProcessStageForm.appusers"
+						output-model="assignProcessStageForm.assignProcessStage.inspectors"
+					    button-label="name"         
+					    item-label="name" 
+					    max-height="200px"
+					    output-properties="id"
+					    tick-property="ticked"     
+					    on-open="fOpen()"                
+					    on-close="fClose()"
+					    on-item-click="fClick( data )"
+					    on-select-all="fSelectAll()"
+					    on-select-none="fSelectNone()"
+					    on-reset="fReset()"
+					    on-clear="fClear()"
+					    on-search-change="fSearchChange( data )" >
+					</div>
+			</div>
+ 		   </div>
+ 		  </div>
+       	  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-offset-5 col-lg-7">
+					<button class="btn btn-info" type="submit">Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+      </form>
+	</div>
+</div>

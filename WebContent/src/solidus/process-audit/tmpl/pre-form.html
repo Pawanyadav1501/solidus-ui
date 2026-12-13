@@ -1,0 +1,80 @@
+<div class="heading">
+	<h3><span ng-if='preProcessAuditForm.inspection.auditType === "PROCESS_AUDIT"'>Process</span>
+		<span ng-if='preProcessAuditForm.inspection.auditType === "FIVE_S_AUDIT"'>5S</span> Audit</h3>
+	<div class="resBtnSearch">
+    	<a href="javascript:void(0)"><span class="icon16 icomoon-icon-search-3"></span></a>
+	</div>
+    <div class="search hide">
+         <form id="searchform">
+            <input type="text" id="tipue_search_input" class="top-search" placeholder="Search here ..." />
+            <input type="button" id="tipue_search_button" class="search-btn" value=""/>
+         </form>
+   </div>
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+		<li class="active"><span ng-if='preProcessAuditForm.inspection.auditType === "PROCESS_AUDIT"'>Process</span>
+			<span ng-if='preProcessAuditForm.inspection.auditType === "FIVE_S_AUDIT"'>5S</span> Audit</li>
+   </ul>
+</div>
+<div class="row">
+	<div class="col-lg-2"></div>
+   <div class="col-lg-8">
+    <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='preProcessAuditForm' && errors.length  ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors  track by $index">{{error}}</li></ul></div>
+      <div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4 class="clearfix">
+					<span class="left"><span ng-if='preProcessAuditForm.inspection.auditType === "PROCESS_AUDIT"'>Process</span>
+					<span ng-if='preProcessAuditForm.inspection.auditType === "FIVE_S_AUDIT"'>5S</span> Audit</span>
+				</h4>
+			</div>
+        <div class="panel-body  clearfix">
+        <div class="row">
+ 		    <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Factory<span class="red">*</span></label>
+				<select ng-model="preProcessAuditForm.inspection.factory.id"  ng-options="factory.id as factory.name for factory in preProcessAuditForm.factories" class="form-control">
+				 </select>
+			 </div>
+ 		   </div>
+ 		    <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Sector<span class="red">*</span></label>
+				<select ng-model="preProcessAuditForm.inspection.sector.id"  ng-options="sector.id as sector.name for sector in preProcessAuditForm.sectors" class="form-control">
+				 </select>
+			 </div>
+ 		   </div>
+ 		    <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Audit Area<span class="red">*</span></label>
+				<select ng-model="preProcessAuditForm.inspection.auditArea.id"  ng-options="auditArea.id as auditArea.name for auditArea in preProcessAuditForm.auditareas" class="form-control">
+				 </select>
+			 </div>
+ 		   </div>
+ 		   <div class="col-lg-12 col-sm-12" >
+	 		   <div class="form-group ">
+					<label for="recipient-name" class="control-label">Frequency<span class="red">*</span></label>
+					<select ng-model="preProcessAuditForm.inspection.frequency" class="form-control">
+						<option value="">Select One</option>
+						<option value="DAILY">Daily</option>
+						<option value="WEEKLY">Weekly</option>
+						<option value="MONTHLY">Monthly</option>
+					</select>
+				</div>
+			   	</div>
+ 		  </div>
+ 		  <div>
+ 		  	<div class="col-lg-12">
+	 		  	<div class="col-lg-6 right">
+	 		  		<a class="btn btn-info" ng-click="preProcessAuditForm.submitt()">Submit</a>
+	 		  	</div>
+ 		  		
+			</div>
+ 		  </div>
+      </div>
+	</div>
+</div>
+</div>

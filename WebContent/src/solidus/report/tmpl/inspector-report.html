@@ -1,0 +1,35 @@
+<div class="heading">
+   <h3>Inspector Reports</h3>                    
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Inspector Reports</li>
+   </ul>
+</div>
+<div class="row" >
+ <div class="col-lg-12">
+   <div class="panel panel-default gradient invoice">
+	    <div class="panel-heading">
+        	 <h4 class="clearfix">
+          	   <span class="left"></span>
+               <form class="panel-form right">
+                   <button class="btn btn-danger btn-xs" type="button" ng-click="inspectorReport.downloadInspectorReport()"><span class="icomoon-icon-file-download "></span>&nbsp;&nbsp; Download</button>
+               </form>
+        	</h4>
+        </div>
+     <div class="panel-body">
+     <div class="row">
+     	<div class="col-lg-12" id="inspectorReport">
+     		<div class="row chart_img newchart" id="uuu">
+		       <canvas id="line" class="chart chart-bar" height="300" chart-series="inspectorReport.series" width="850" chart-data="inspectorReport.data" chart-labels="inspectorReport.labels"  chart-legend="true"  chart-click="onClick"></canvas>
+		     </div>
+     	</div>
+     </div>
+      </div>
+                               
+     </div>
+	</div><!-- End .panel -->
+</div><!-- End .row -->

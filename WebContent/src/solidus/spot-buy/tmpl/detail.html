@@ -1,0 +1,168 @@
+<div class="heading">
+	<h3>Spot Buy Detail</h3>
+	<div class="resBtnSearch">
+		<a href="javascript:void(0)">
+			<span class="icon16 icomoon-icon-search-3"></span>
+		</a>
+	</div>
+	<div class="search hide">
+		<form id="searchform">
+			<input type="text" id="tipue_search_input" class="top-search" placeholder="Search here ..." />
+			<input type="button" id="tipue_search_button" class="search-btn" value="" />
+		</form>
+	</div>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li>
+			<a href="javascript:void(0)" class="tip" title="back to dashboard">
+				<span class="icon16 icomoon-icon-screen-2"></span>
+			</a>
+			<span class="divider">
+				<span class="icon16 icomoon-icon-arrow-right-3"></span>
+			</span>
+		</li>
+		<li class="active">Spot Buy Detail</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4><span>Spot Buy Detail</span></h4>
+			</div>
+			<div class="panel-body">
+				<form name="spotBuyDetail.form" ng-model="spotBuyDetail.review" ng-submit="spotBuyDetail.save()">
+					<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='spotBuyDetail' && errors.length ? 'showDiv' : 'hideDiv'">
+						<ul class="list-unstyled">
+							<li ng-repeat="error in errors">{{error}}</li>
+						</ul>
+					</div>
+					<div class="row">
+						<div class="col-sm-4">
+							<ul class="list-unstyled">
+								<li><h4>Spot Buy No. : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.spotBuyNumber}}</strong></h4></li>
+								<li><h4>Product Name : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.productName}}</strong></h4></li>
+								<li><h4>Commodity : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.commodity.name}}</strong></h4></li>
+								<li><h4>Manufacturer Name : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.manufacture.name}}</strong></h4></li>
+								<li><h4>Requester Name : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.requesterName}}</strong></h4></li>
+								<li><h4>Receipt Date(GRN) : <strong class="blue">{{spotBuyDetail.review.receiptDate | date : 'dd-MM-yyyy'}}</strong></h4></li>
+								<li><h4>Requested Lot Code / Date Code : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.lotCode}}</strong></h4></li>
+								<li><h4>Request Quantity : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.requestQuantity}}</strong></h4></li>
+								<li><h4>MSL Level : <strong class="blue">{{spotBuyDetail.review.mslLevel}}</strong></h4></li>
+								<li><h4>MPN available with Supplier : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.supplierMpn}}</strong></h4></li>
+								<li ng-if="spotBuyDetail.review.manufacturingPartRemark"><h4>Received MPN Remark : <strong class="blue">{{spotBuyDetail.review.manufacturingPartRemark}}</strong>
+									<i class="minia-icon-download green cursor-pointer" ng-if="spotBuyDetail.review.mpnPath" ng-click="spotBuyDetail.downloadFile(spotBuyDetail.review.mpnPath)" title="{{spotBuyDetail.review.mpnPath}}"></i></h4></li>
+							</ul>
+						</div>
+						<div class="col-sm-4">
+							<ul class="list-unstyled">
+								<li><h4>Duration : <strong class="blue">{{spotBuyDetail.review.formatedTime}}</strong></h4></li>
+								<li><h4>Part Number(SE) : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.part.number}}</strong></h4></li>
+								<li><h4>Star Commodity : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.commodity.starCommodity}}</strong></h4></li>
+								<li><h4>Distributor Name : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.distributor.name}}</strong></h4></li>
+								<li><h4>PO No. : <strong class="blue">{{spotBuyDetail.review.purchaseOrderNumber}}</strong></h4></li>
+								<li><h4>COC : <strong class="blue">{{spotBuyDetail.review.coc}}</strong>
+									<i class="minia-icon-download green cursor-pointer" ng-if="spotBuyDetail.review.coc === 'Yes'" ng-click="spotBuyDetail.downloadFile(spotBuyDetail.review.cocPath)" title="{{spotBuyDetail.review.cocPath}}"></i></h4></li>
+								<li><h4>Lot Code / Date Code : <strong class="blue">{{spotBuyDetail.review.lotCode}}</strong></h4></li>
+								<li><h4>Received Quantity : <strong class="blue">{{spotBuyDetail.review.receivedQuantity}}</strong></h4></li>
+								<li><h4>Inspector Name : <strong class="blue">{{spotBuyDetail.review.inspectorName}}</strong></h4></li>
+								<li ng-if="spotBuyDetail.review.spotBuyRequest.mpnRemark"><h4>Requested MPN Remark : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.mpnRemark}}</strong></h4></li>
+							</ul>
+						</div>
+						<div class="col-sm-4">
+							<ul class="list-unstyled">
+								<li><h4>Date : <strong class="blue">{{spotBuyDetail.review.createdOn | date : 'dd-MM-yyyy'}}</strong></h4></li>
+								<li><h4>Part Description : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.part.description}}</strong></h4></li>
+								<li><h4>Part Category : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.partCategory.name}}</strong></h4></li>
+								<li><h4>Cost Impact : <strong class="blue"> <span ng-bind-html="spotBuyDetail.review.spotBuyRequest.currency"></span> {{spotBuyDetail.review.spotBuyRequest.costImpact}}</strong></h4></li>
+								<li><h4>Invoice No. : <strong class="blue">{{spotBuyDetail.review.invoiceNumber}}</strong></h4></li>
+								<li><h4>Distributor Report : <strong class="blue">{{spotBuyDetail.review.distributorReport}}</strong>
+									<i class="minia-icon-download green cursor-pointer" ng-if="spotBuyDetail.review.distributorReport === 'Yes'" ng-click="spotBuyDetail.downloadFile(spotBuyDetail.review.distributorReportPath)" title="{{spotBuyDetail.review.distributorReportPath}}"></i></h4></li>
+								<li><h4>Lot Code / Date Code Remark : <strong class="blue">{{spotBuyDetail.review.lotCodeRemark}}</strong></h4></li>
+								<li><h4>Quantity Remark : <strong class="blue">{{spotBuyDetail.review.quantityRemark}}</strong></h4></li>
+								<li><h4>MPN  as per PSS : <strong class="blue">{{spotBuyDetail.review.spotBuyRequest.manufacturingPart.number}}</strong></h4></li>
+								<li><h4>Received MPN : <strong class="blue">{{spotBuyDetail.review.manufacturingPartNumber}}</strong></h4></li>
+							</ul>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-12">
+							<button type="button" class="btn btn-info marginB10" ng-click="spotBuyDetail.editDetail()">Edit</button>
+						</div>
+					</div>
+					<div class="clear"></div>
+					<div class="row">
+						<div class="scroll-reviwdiv">
+							<div class="col-sm-12">
+								<uib-tabset active="active">
+									<uib-tab index="$index" ng-repeat="tab in tabs" select="currentTabClick(tab.title)" heading="{{tab.title}}"
+									 disable="tab.disabled">
+										<table class="table table-responsive table-bordered">
+											<thead>
+												<tr class="table-bordered">
+													<th>S.No</th>
+													<th>Sample Attribute / Variable</th>
+													<th>Specs / Data</th>
+													<th>Criteria / Tolerance</th>
+													<th>Golden Image</th>
+													<!-- <th>Observations</th> -->
+													<th ng-repeat="n in [] | range: spotBuyDetail.observationsLength">Sample {{$index+1}}</th>
+													<th>Attachment</th>
+													<th>Result</th>
+													<th></th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr ng-repeat="data in tab.content track by $index">
+													<td>{{$index+1}}</td>
+													<td>{{data.question.sampleAttribute}}</td>
+													<td><pre class="question-text">{{data.question.questionText ? data.question.questionText : data.questionSpecs}}</pre></td>
+													<td>{{data.question.tolerance ? data.question.tolerance : data.questionTolerance}}</td>
+													<td>
+														<div class="inptndrem cursor-pointer">
+															<img ng-if="data.question.imgUrl" class="inptndrem" ng-click="spotBuyDetail.openLightboxModal(data.question.imgUrl)" ng-src="{{data.question.imgUrl}}"
+																fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png" src="{{data.question.imgUrl}}"/>
+															 <img ng-if="!data.question.imgUrl" class="inptndrem" alt="No Image Available" src="assets/images/no-image-available.png">
+														</div>
+													</td>
+													<!-- <td><a ng-if="data.observations.length > 0" ng-click="spotBuyDetail.viewObservationsList($index)">View Observations</a></td> -->
+													<td ng-repeat="n in [] | range: spotBuyDetail.observationsLength">
+														<div ng-if="data.observations[$index]">
+															<img ng-if="data.observations[$index].imgUrl" class="inptndrem cursor-pointer" ng-src="{{data.observations[$index].imgUrl}}"
+																ng-click="spotBuyDetail.openLightboxModal(data.observations[$index].imgUrl)" src="{{data.observations[$index].imgUrl}}"
+																fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png" />
+															<br>{{data.observations[$index].observation}}
+														</div>
+													</td>
+													<td>
+														<i class="minia-icon-download green cursor-pointer" ng-if="data.attachment" ng-click="spotBuyDetail.downloadFile(data.attachment)" title="{{data.attachment}}"></i>
+													</td>
+													<td>
+														<img ng-if="data.result=='OK'" class="pass-img" src="assets/images/passed.png" />
+														<img ng-if="data.result=='Defect'" class="pass-img cursor-pointer" ng-click="spotBuyDetail.viewDefectDetail(data.id)" src="assets/images/defect.png" />
+														<img ng-if="data.result=='Resolved'" class="pass-img cursor-pointer" ng-click="spotBuyDetail.viewDefectDetail(data.id)" src="assets/images/resolved.png" />
+														<img ng-if="data.result=='NA'" class="pass-img cursor-pointer" src="assets/images/na.png"
+															ng-bootbox-title="Not Applicable Reason" ng-bootbox-custom-dialog="{{data.notApplicableReason}}" ng-bootbox-buttons="{ main: { label: 'OK', className: 'btn-primary', callback: function() }}" />
+														<br>{{data.answeredBy.firstName}} {{data.answeredBy.lastName}}
+													</td>
+													<td><a ng-click="spotBuyDetail.editAnswer(data.id)">Edit</a></td>
+												</tr>
+											</tbody>
+										</table>
+									</uib-tab>
+								</uib-tabset>
+							</div>
+						</div>
+					</div>
+					<div class="row modal-footer">
+						<div class="form-group">
+							<div class="right">
+								<button class="btn btn-success" type="button" ng-click="spotBuyDetail.submit()">Submit</button>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>

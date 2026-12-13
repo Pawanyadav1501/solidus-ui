@@ -1,0 +1,367 @@
+<div class="heading">
+	<h3>CTQ/SPC</h3>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li>
+			<a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+			<span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+		</li>
+		<li class="active">CTQ/SPC</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+	
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'" >
+			<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+		</div>
+		
+		<div class="panel panel-default gradient">
+			<div class="panel-heading"> <h4 class="clearfix"><span class="left">Filters</span>
+					<form class="panel-form panel-form-with-button right">
+						<button class="btn btn-success btn-xs" type="button" ng-click="ctqParamenterList.exportToExcelForm()"><span class="icomoon-icon-file-excel" aria-hidden="true"></span> Download</button>
+					</form>
+				</h4>
+			</div>
+			<div class="panel-body clearfix">
+				<div class="row">
+					<div class="col-sm-3">
+						<div class="form-group">
+							<select ng-model="ctqParamenterList.factoryId" ng-change="ctqParamenterList.loadProcessStages()"
+								ng-options="factory.id as factory.name for factory in ctqParamenterList.factories" class="form-control"></select>
+						</div>
+					</div>
+					<div class="col-sm-3">
+						<div class="form-group">
+							<select ng-model="ctqParamenterList.processStageSearchQuery" class="form-control"
+								ng-options="processStage.value as processStage.text for processStage in ctqParamenterList.processStages"></select>
+						</div>
+					</div>
+					<div class="col-sm-2">
+						<div class="form-group">
+							<select ng-model="ctqParamenterList.monthSearchQuery" ng-change="ctqParamenterList.monthSearchTable()"
+								ng-options="month.value as month.text for month in ctqParamenterList.months" class="form-control"></select>
+						</div>
+					</div>
+					<div class="col-sm-2">
+						<div class="form-group">
+							<select ng-model="ctqParamenterList.yearSearchQuery" ng-change="ctqParamenterList.yearSearchTable()"
+								ng-options="year.value as year.text for year in ctqParamenterList.years" class="form-control"></select>
+						</div>
+					</div>
+					<div class="col-sm-2">
+						<div class="form-group">
+							<button ng-click="ctqParamenterList.showReport()" class="form-control btn btn-info">Show Report</button>
+						</div>
+					</div>
+				</div>
+			</div>
+       
+		</div>
+	</div>
+</div>
+
+<div class="row">
+	<div class="col-lg-12">
+		<div class="panel panel-default gradient">
+			<div class="panel-heading"><h4><span>CTQ/SPC</span></h4></div>
+			<div class="panel-body clearfix table-responsive">
+			
+				<div class="row margin-bottom10">
+					<div class="col-sm-4">
+						<input type="radio" ng-value="false" ng-checked="ctqParamenterList.showSection === 'controlLimit'" id="ctqCheckbox1"
+							ng-model="ctqParamenterList.showSection" name="showSection" ng-click="ctqParamenterList.updateSection('controlLimit');"> 
+						<label for="ctqCheckbox1" class="control-label">CTQ Control Limit Report</label>
+					</div>
+					<div class="col-sm-4">
+						<input type="radio" ng-value="true" ng-checked="ctqParamenterList.showSection === 'mountMoter'" id="ctqCheckbox2"
+							ng-model="ctqParamenterList.showSection" name="showSection" ng-click="ctqParamenterList.updateSection('mountMoter');"> 
+						<label for="ctqCheckbox2" class="control-label">CTQ Z Value Report</label>
+					</div>
+				</div>
+				
+				<div class="row">
+				
+					<div class="col-lg-12" id="controlLimitReport" ng-if="ctqParamenterList.showSection === 'controlLimit' && ctqParamenterList.ctqParameterId > 0">
+					
+						<div class="row">
+							<div class="col-lg-12 table-had">
+								<table class="table table-responsive table-bordered margin-buttom-zero">
+									<tbody>
+										<tr>
+											<th>Title : SPC X-Bar /R Chart for {{ctqParamenterList.controlLimitReport.ctqParameter.processStage.name}}</th> 
+											<th>Doc No : LO A Q 060</th>
+											<th>Rev : E</th>
+										</tr>
+										<tr>
+											<th>Department : Manufacturing Quality Assurance</th>
+											<th>Reference : PR A Q 079</th>
+											<th>Cell Number : {{ctqParamenterList.controlLimitReport.ctqParameter.cellNumber}}</th>
+										</tr>
+										<tr>
+											<th>Parameter : {{ctqParamenterList.controlLimitReport.ctqParameter.parameter}}</th>
+											<th>Nominal : {{ctqParamenterList.controlLimitReport.ctqParameter.processStage.lowerLimit}} ~ {{ctqParamenterList.controlLimitReport.ctqParameter.processStage.upperLimit}} {{ctqParamenterList.controlLimitReport.ctqParameter.processStage.unit}}</th>
+											<th>Month/Year: {{ctqParamenterList.controlLimitReport.ctqParameter.month}}/{{ctqParamenterList.controlLimitReport.ctqParameter.year}}</th>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="clear"></div>
+					
+						<div class="row">
+							<div class="col-lg-10 padding-right-zero">
+								<div class="col-lg-12 padding-zero ctq-report-table margin-bottom10" id="defectReport">
+									<table class="table table-responsive table-bordered margin-buttom-zero">
+										<tbody>
+											<tr>
+												<td class="table_no_cont"></td>
+												<td class="table_no_cont ctq-report-table-th" ng-repeat="dateWaiseParameter in ctqParamenterList.controlLimitReport.ctqParameter.dateWaiseParameters track by $index" >{{$index+1}}</td>
+											</tr>
+											<tr>
+												<td ></td>
+												<td class="table_no_cont padding-zero" ng-repeat="dateWaiseParameter in ctqParamenterList.controlLimitReport.ctqParameter.dateWaiseParameters track by $index" >
+													<table class="table table-responsive margin-buttom-zero">
+														<tbody>
+															<tr ng-repeat="parameterValue in dateWaiseParameter.parameterValues track by $index">
+																<td class="table_no_cont border-left-zero" >{{parameterValue.value}}</td>
+															</tr>
+														</tbody>
+													</table>
+												</td>
+											</tr>
+											<tr>
+												<th >X</th>
+												<td class="table_no_cont background-yellow" ng-repeat="xChart in ctqParamenterList.controlLimitReport.xChart track by $index" >{{xChart | number : 2}}</td>
+											</tr>
+											<tr>
+												<th >R</th>
+												<td class="table_no_cont background-yellow" ng-repeat="rChart in ctqParamenterList.controlLimitReport.rChart track by $index" >{{rChart | number : 2}}</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+								<div class="col-lg-12" id="defectReport">
+									<div class="control-limit-chart">
+										<canvas tc-chartjs-line chart-data="ctqParamenterList.controlLimitReport.data" chart-options="ctqParamenterList.controlLimitReport.data.options"></canvas>
+										<div class="chart-horizontal-line"></div>
+									</div>
+								</div>
+								<hr>
+								<div class="col-lg-12">
+									<div class="control-limit-chart">
+										<canvas tc-chartjs-line chart-data="ctqParamenterList.controlLimitReport.dataR" chart-options="ctqParamenterList.controlLimitReport.dataR.options"></canvas>
+										<div class="chart-horizontal-line"></div>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-2 padding-left-zero">
+								<table class="table table-responsive table-bordered margin-buttom-zero">
+									<tbody>
+										<tr >
+											<th >n</th>
+											<th >d2</th>
+											<th >A2</th>
+											<th >D4</th>
+										</tr>
+										<tr ng-if="ctqParamenterList.parameterSize >= 1">
+											<td >1</td>
+											<td >1.123</td>
+											<td >2.66</td>
+											<td >3.27</td>
+										</tr>
+										<tr ng-if="ctqParamenterList.parameterSize >= 2">
+											<td >2</td>
+											<td >1.128</td>
+											<td >1.88</td>
+											<td >3.27</td>
+										</tr>
+										<tr ng-if="ctqParamenterList.parameterSize >= 3">
+											<td >3</td>
+											<td >1.693</td>
+											<td >1.02</td>
+											<td >2.57</td>
+										</tr>
+										<tr ng-if="ctqParamenterList.parameterSize >= 4">
+											<td >4</td>
+											<td >2.059</td>
+											<td >0.73</td>
+											<td >2.29</td>
+										</tr>
+										<tr ng-if="ctqParamenterList.parameterSize >= 5">
+											<td >5</td>
+											<td >2.326</td>
+											<td >0.58</td>
+											<td >2.11</td>
+										</tr>
+									</tbody>
+								</table> 
+								<table class="table table-responsive table-bordered">
+									<tbody>
+										<tr ng-repeat="data in ctqParamenterList.controlLimitReport.controlLimitParameters track by $index" >
+											<td >{{data.name}}</td>
+											<td >{{data.value | number : 2}}</td>
+										</tr>
+									</tbody>
+								</table> 
+							</div>
+						</div>
+					
+					</div>
+					
+					<div class="col-lg-12" id="mountMotorReport" ng-if="ctqParamenterList.showSection === 'mountMoter' && ctqParamenterList.ctqParameterId > 0 ">
+
+						<div class="row">
+							<div class="col-lg-12 table-had">
+								<table class="table table-responsive table-bordered margin-buttom-zero">
+									<tbody>
+										<tr>
+											<th>Title : SPC X-Bar /R Chart for {{ctqParamenterList.controlLimitReport.ctqParameter.processStage.name}}</th> 
+											<th>Doc No : LO A Q 060</th>
+											<th>Rev : E</th>
+										</tr>
+										<tr>
+											<th>Department : Manufacturing Quality Assurance</th>
+											<th>Reference : PR A Q 079</th>
+											<th>Cell Number : {{ctqParamenterList.mountMotorReport.ctqParameter.cellNumber}}</th>
+										</tr>
+										<tr>
+											<th>Parameter : {{ctqParamenterList.mountMotorReport.ctqParameter.parameter}}</th>
+											<th>Nominal : {{ctqParamenterList.mountMotorReport.ctqParameter.processStage.lowerLimit}} ~ {{ctqParamenterList.mountMotorReport.ctqParameter.processStage.upperLimit}} {{ctqParamenterList.mountMotorReport.ctqParameter.processStage.unit}}</th>
+											<th>Month/Year: {{ctqParamenterList.mountMotorReport.ctqParameter.month}}/{{ctqParamenterList.mountMotorReport.ctqParameter.year}}</th>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="clear"></div>
+
+						<div class="row">
+							<div class="col-lg-12" >
+								<div class="mount-motor-chart">
+									<canvas tc-chartjs-line chart-data="ctqParamenterList.mountMotorReport.data" chart-options ="ctqParamenterList.mountMotorReport.options"></canvas>
+									<div class="chart-horizontal-line"></div>
+								</div>
+							</div>
+						</div>
+						<div class="clear"></div>
+
+						<div class="ctq-report-table">
+							<div class="row">
+						
+								<div class="col-lg-4 padding-zero"> 
+									<div class="col-lg-12  padding-right-zero" id="defectReport">
+										<table class="table table-responsive table-bordered margin-buttom-zero">
+											<tbody>
+												<tr>
+													<th>Date</th> 
+													<th colspan="6">Sample Data</th>
+												</tr>
+												<tr>
+													<td class="table_no_cont"></td>
+													<td class="table_no_cont padding-zero" ng-repeat="parameterSample in ctqParamenterList.mountMotorReport.ctqParameter.parameterSamples track by $index">
+														<table class="table table-responsive margin-buttom-zero ">
+															<tbody>
+																<tr ng-repeat="parameterSampleValue in parameterSample.parameterSampleValues track by $index">
+																	<td class="table_no_cont border-left-zero" >{{parameterSampleValue.value}}</td>
+																</tr>
+															</tbody>
+														</table>
+													</td>
+												</tr>
+												<tr>
+													<th class="table_no_cont">Sum</th>
+													<td ng-repeat="sumSample in ctqParamenterList.mountMotorReport.sumSamples track by $index" >{{sumSample}}</td>
+												</tr>
+												<tr>
+													<th >X</th>
+													<td ng-repeat="xSampleValue in ctqParamenterList.mountMotorReport.xSampleValues track by $index" >{{xSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th >st</th>
+													<td ng-repeat="stSampleValue in ctqParamenterList.mountMotorReport.stSampleValues track by $index" >{{stSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th >lt</th>
+													<td ng-repeat="ltSampleValue in ctqParamenterList.mountMotorReport.ltSampleValues track by $index" >{{ltSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th >uZ lt</th>
+													<td ng-repeat="uzltSampleValue in ctqParamenterList.mountMotorReport.uzltSampleValues track by $index" >{{uzltSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th >lsl Z lt</th>
+													<td ng-repeat="lslzltSampleValue in ctqParamenterList.mountMotorReport.lslzltSampleValues track by $index" >{{lslzltSampleValue  | number : 2}}</td>
+												</tr>
+												<tr class="zlt">
+													<th >Zlt</th>
+													<td ng-repeat="zltSampleValue in ctqParamenterList.mountMotorReport.zltSampleValues track by $index" >{{zltSampleValue  | number : 2}}</td>
+												</tr>
+												<tr class="zst">
+													<th >Zst</th>
+													<td ng-repeat="zstSampleValue in ctqParamenterList.mountMotorReport.zstSampleValues track by $index" >{{zstSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th >u Z st</th>
+													<td ng-repeat="uzstSampleValue in ctqParamenterList.mountMotorReport.uzstSampleValues track by $index" >{{uzstSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th >l Z st</th>
+													<td ng-repeat="lzstSampleValue in ctqParamenterList.mountMotorReport.lzstSampleValues track by $index" >{{lzstSampleValue  | number : 2}}</td>
+												</tr>
+												<tr class="ztarget">
+													<th >Ztarget</th>
+													<td ng-repeat="ztargetSampleValue in ctqParamenterList.mountMotorReport.ztargetSampleValues track by $index" >{{ztargetSampleValue  | number : 2}}</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+								
+								<div class="col-lg-8 padding-zero "> 
+									<div class="col-lg-12 padding-zero " id="defectReport">
+										<table class="table table-responsive table-bordered margin-buttom-zero">
+											<tbody>
+												<tr><td class="table_no_cont ctq-report-table-th" ng-repeat="dateWaiseParameter in ctqParamenterList.mountMotorReport.ctqParameter.dateWaiseParameters track by $index" >{{$index+1}}</td></tr>
+												<tr>
+													<td class="table_no_cont padding-zero" ng-repeat="dateWaiseParameter in ctqParamenterList.mountMotorReport.ctqParameter.dateWaiseParameters track by $index" >
+														<table class="table table-responsive margin-buttom-zero">
+															<tbody>
+																<tr ng-repeat="parameterValue in dateWaiseParameter.parameterValues track by $index">
+																	<td class="table_no_cont border-left-zero" >{{parameterValue.value}}</td>
+																</tr>
+															</tbody>
+														</table>
+													</td>
+												</tr>
+												<tr><td ng-repeat="sum in ctqParamenterList.mountMotorReport.sums track by $index" >{{sum | number : 2}}</td></tr>
+												<tr><td ng-repeat="xValue in ctqParamenterList.mountMotorReport.xValues track by $index" >{{xValue  | number : 2}}</td></tr>
+												<tr><td ng-repeat="stValue in ctqParamenterList.mountMotorReport.stValues track by $index" >{{stValue  | number : 2}}</td></tr>
+												<tr><td ng-repeat="ltValue in ctqParamenterList.mountMotorReport.ltValues track by $index" >{{ltValue  | number : 2}}</td></tr>
+												<tr><td ng-repeat="uzltValue in ctqParamenterList.mountMotorReport.uzltValues track by $index" >{{uzltValue  | number : 2}}</td></tr>
+												<tr><td ng-repeat="lslzltValue in ctqParamenterList.mountMotorReport.lslzltValues track by $index" >{{lslzltValue  | number : 2}}</td></tr>
+												<tr class="zlt"><td ng-repeat="zltValue in ctqParamenterList.mountMotorReport.zltValues track by $index" >{{zltValue  | number : 2}}</td></tr>
+												<tr class="zst"><td ng-repeat="zstValue in ctqParamenterList.mountMotorReport.zstValues track by $index" >{{zstValue  | number : 2}}</td></tr>
+												<tr><td ng-repeat="uzstValue in ctqParamenterList.mountMotorReport.uzstValues track by $index" >{{uzstValue  | number : 2}}</td></tr>
+												<tr><td ng-repeat="lzstValue in ctqParamenterList.mountMotorReport.lzstValues track by $index" >{{lzstValue  | number : 2}}</td></tr>
+												<tr class="ztarget"><td ng-repeat="ztargetValue in ctqParamenterList.mountMotorReport.ztargetValues track by $index" >{{ztargetValue  | number : 2}}</td></tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+								
+							</div>
+						</div>
+						
+					</div>
+					
+					<div class="col-lg-12" ng-if="ctqParamenterList.ctqParameterId === 0 ">
+						<h2 class="text-center theme-color margin50">Nothing to show, Select/Change filters to find data...</h2>
+					</div>
+					
+				</div>
+				
+			</div>
+		</div>
+	</div>
+</div>

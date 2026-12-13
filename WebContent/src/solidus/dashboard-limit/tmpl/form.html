@@ -1,0 +1,115 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">Dashboard Limits</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='dashboardLimitForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li></ul>
+			</div>
+			<form name="dashboardLimitForm.form" ng-model="dashboardLimitForm.dashboardLimit" ng-submit="dashboardLimitForm.submit()">
+			
+				 <div class="row">
+   					<div class="col-sm-6">
+			 		 	<div class="form-group ">
+			 		   		<input type="radio" ng-value="limitCategory" ng-checked="dashboardLimitForm.category === 'limitCategory'"
+			 		   			ng-model="dashboardLimitForm.category" name="categoryCheckbox"
+			 		   			ng-click="dashboardLimitForm.updateCategorySelection('limitCategory');"  id="categoryCheckbox1" > 
+			 		   		<label class="control-label" for="categoryCheckbox1">Limit Category</label>
+		 		   		</div>
+		 		   	</div>
+		 		   <div class="col-sm-6">
+			 		 	<div class="form-group ">
+			 		   		<input type="radio" ng-value="stageCategory" ng-checked="dashboardLimitForm.category === 'stageCategory'"
+			 		   			ng-model="dashboardLimitForm.category" name="categoryCheckbox"
+			 		   			ng-click="dashboardLimitForm.updateCategorySelection('stageCategory');"  id="categoryCheckbox2" > 
+			 		   		<label class="control-label" for="categoryCheckbox2">Stage Category</label>
+			 		   	</div>
+		 		   	</div>
+	 		   </div>
+	 		   <div class="row">
+   					<div class="col-sm-12">
+						<div ng-show="dashboardLimitForm.category === 'limitCategory'">
+							<div class="form-group">
+								<select ng-change="dashboardLimitForm.changeLimitCategory()" ng-model="dashboardLimitForm.dashboardLimit.limitCategory" class="form-control">
+									<optgroup label="Product Inspection">
+										<option value="PPM_TRENDS">Mfg defect PPM</option>
+										<option value="INSPECTION_DEFECTS">Total No of defects</option>
+									</optgroup>
+									<optgroup label="Process Audit">
+										<option value="PROCESS_AUDIT_TRENDS">Process audit compliance</option>
+										<option value="PROCESS_AUDIT_NCS">Total No of NCs</option>
+									</optgroup>
+									<optgroup label="CTQ/SPC">
+										<option value="SPC_Z_VALUE">Z Value</option>
+										<option value="SPC_CPK">Cpk</option>
+									</optgroup>
+								</select>
+							</div>
+						</div>
+						<div ng-show="dashboardLimitForm.category === 'stageCategory'">
+							<div class="form-group">
+								<select ng-change="dashboardLimitForm.changeStageCategory()" ng-model="dashboardLimitForm.dashboardLimit.stageCategory.id"
+										ng-options="stageCategory.id as stageCategory.name for stageCategory in dashboardLimitForm.stageCategories" class="form-control">
+								</select>
+							</div>
+						</div> 		   					
+   					</div>
+	 		   	</div>
+
+				<div class="row">
+					<div class="col-sm-2">
+			 		 	<div class="form-group ">
+							 <label for="recipient-name" class="control-label">Sr.No.</label>
+						  </div>
+			 		 </div>
+			 		  <div class="col-sm-7">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Factory</label>
+					 	</div>
+					</div>
+					<div class="col-sm-3">
+			 		 	<div class="form-group ">
+							 <label for="recipient-name" class="control-label">Limit<span class="red">*</span></label>
+						  </div>
+			 		 </div>
+		 		</div>
+				<div class="row" ng-repeat="dashboardLimitValue in dashboardLimitForm.dashboardLimit.dashboardLimitValues track by $index">
+					<div class="col-sm-2">
+			 		 	<div class="form-group ">
+							 <span>{{$index +1}}.</span>
+						  </div>
+			 		 </div>
+			 		  <div class="col-sm-7">
+						<div class="form-group ">
+							 <input type="hidden" ng-model="dashboardLimitValue.factory.id">
+							 <input type="text" ng-model="dashboardLimitValue.factory.name" class="form-control" readonly="readonly">
+					 	</div>
+					</div>
+					<div class="col-sm-3">
+			 		 	<div class="form-group ">
+							 <input type="text" maxlength="10" placeholder="Limit" ng-model="dashboardLimitValue.limit" class="form-control">
+						  </div>
+			 		 </div>
+		 		</div>
+				
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="col-lg-12 text-right">
+							<button class="btn btn-info" type="submit">Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	
+	</div>
+</div>

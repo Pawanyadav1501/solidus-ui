@@ -1,0 +1,145 @@
+<div class="heading">
+	<h3>Sub Assembly Integration</h3>
+	<div class="resBtnSearch">
+		<a href="javascript:void(0)"><span
+			class="icon16 icomoon-icon-search-3"></span></a>
+	</div>
+	<div class="search hide">
+		<form id="searchform">
+			<input type="text" id="tipue_search_input" class="top-search"
+				placeholder="Search here ..." /> <input type="button"
+				id="tipue_search_button" class="search-btn" value="" />
+		</form>
+	</div>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li><a href="javascript:void(0)" class="tip"
+			title="back to dashboard"><span
+				class="icon16 icomoon-icon-screen-2"></span></a> <span class="divider"><span
+				class="icon16 icomoon-icon-arrow-right-3"></span></span></li>
+		<li class="active">Sub Assembly Integration</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-2"></div>
+	<div class="col-lg-8">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='subAssemblyIntegartionForm' && errors.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors  track by $index">{{error}}</li>
+			</ul>
+		</div>
+		<div class="alert alert-success"
+			ng-class=" successes.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="success in successes  track by $index">{{success}}</li>
+			</ul>
+		</div>
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4 class="clearfix">
+					<span class="left">Sub Assembly Integration</span>
+				</h4>
+			</div>
+			<div class="panel-body  clearfix">
+				<div class="row">
+					<div class="col-lg-6 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">{{main.environment.type
+								=== 'VND' ? 'Product Part Number' : main.environment.type ===
+								'VND_VTV' ? 'Product Part Code' : main.environment.type ===
+								'VND_TTN' ? 'Material Number' : 'Model Number'}}</label> <input
+								type="text"
+								placeholder="{{main.environment.type === 'VND' ? 'Product Part Number' : main.environment.type === 'VND_VTV' ? 'Product Part Code' : main.environment.type === 'VND_TTN' ? 'Material Number' : 'Model Number'}}"
+								maxlength="100"
+								ng-model="subAssemblyIntegartionForm.subAssemblyIntegartion.productModelNumber"
+								ng-keypress="subAssemblyIntegartionForm.onParentModelNoKeyPress($event)"
+								class="form-control">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">{{
+								main.environment.type === 'VND_TTN' ? 'Material GR/DC/WO/Lot
+								No.' : 'Product Serial No'}}<span class="red">*</span>
+							</label> <input type="text"
+								placeholder="{{main.environment.type === 'VND_TTN' ? 'Material GR/DC/WO/Lot no' : 'Product Serial No'}}"
+								maxlength="12"
+								oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
+								ng-keypress="subAssemblyIntegartionForm.onKeyPress($event, '.sub-assembly-model-no')"
+								ng-model="subAssemblyIntegartionForm.subAssemblyIntegartion.productSerialNumber"
+								class="form-control product-serial-no">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Sub
+								Assembly {{main.environment.type === 'VND' ? 'Part Number' :
+								main.environment.type === 'VND_VTV' ? 'Part Code' :
+								main.environment.type === 'VND_TTN' ? 'Material Number' : 'Model
+								Number'}}<span class="red">*</span>
+							</label> <input type="text"
+								placeholder="Sub Assembly {{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' ? 'Part Code' : main.environment.type === 'VND_TTN' ? 'Material Number' : 'Model Number'}}"
+								maxlength="100"
+								ng-model="subAssemblyIntegartionForm.subAssemblyIntegartion.subAssemblyModelNumber"
+								ng-keypress="subAssemblyIntegartionForm.onChildModelNoKeyPress($event)"
+								class="form-control sub-assembly-model-no">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Sub
+								Assembly {{ main.environment.type === 'VND_TTN' ? 'GR/DC/WO/Lot
+								No.' : 'Serial No'}}<span class="red">*</span>
+							</label> <input type="text"
+								placeholder="Sub Assembly {{ main.environment.type === 'VND_TTN' ? 'GR/DC/WO/Lot no' : 'Serial No'}}"
+								oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
+								maxlength="12"
+								ng-model="subAssemblyIntegartionForm.subAssemblyIntegartion.subAssemblySerialNumber"
+								ng-keypress="subAssemblyIntegartionForm.onKeyPress($event)"
+								class="form-control sub-assembly-serial-no">
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-6">
+						<a class="btn btn-success" ng-href="premytasks">Back</a>
+					</div>
+					<div class="col-lg-6 right">
+						<a class="btn btn-info"
+							ng-click="subAssemblyIntegartionForm.submitt()">Submit</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-lg-2"></div>
+</div>
+
+<script>
+	var options = {
+
+		align : {
+			y : 'top'
+		},
+
+		offset : {
+			top : 15
+		},
+
+		handlers : {
+			click : function(e, data) {
+				/* angular.element(document.getElementById('mainCtrlId')).scope().clickOnHotSpot(data);
+				  this; // the DOM Node
+				  e;    // the Event */
+			},
+			mouseenter : 'show',
+			mouseleave : 'hide'
+		}
+	};
+
+	var data = [];
+
+	taggd = $('.taggd').taggd(options, data);
+</script>
+

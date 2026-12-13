@@ -1,0 +1,62 @@
+  <div class="heading">
+	<h3>Assign Audit Area</h3>                    
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Assign Audit Area</li>
+   </ul>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+   <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+      <div class="panel panel-default gradient">
+        <div class="panel-heading"> <h4 class="clearfix"><span class="left">Filters</span></h4></div>
+        <div class="panel-body clearfix">
+			<div class="row">
+				<div class="col-sm-4">
+					<input type="radio" ng-value="PROCESS_AUDIT"
+						ng-checked="assignAuditAreaList.auditType === 'PROCESS_AUDIT'"
+						ng-model="assignAuditAreaList.auditType" name="auditType"
+						ng-click="assignAuditAreaList.updateProcessAuditSelection('PROCESS_AUDIT');"
+						id="inlineCheckbox1">
+					<label for="inlineCheckbox1" class="control-label">Process Audit</label>
+				</div>
+				<div class="col-sm-4">
+					<input type="radio" ng-value="FIVE_S_AUDIT"
+						ng-checked="assignAuditAreaList.auditType === 'FIVE_S_AUDIT'"
+						ng-model="assignAuditAreaList.auditType" name="auditType"
+						ng-click="assignAuditAreaList.updateProcessAuditSelection('FIVE_S_AUDIT');"
+						id="inlineCheckbox2">
+					<label for="inlineCheckbox2" class="control-label">5S Audit</label>
+				</div>
+			</div>
+			<hr>
+        <div class="row">
+            <div class="col-sm-4">
+	            <div class="form-group">
+					<input type="text" ng-model="assignAuditAreaList.auditAreaSearchQuery" ng-change="assignAuditAreaList.searchTable(1, assignAuditAreaList.auditAreaSearchQuery)" placeholder="Audit Area Name" class="form-control">
+			    </div>
+		    </div>
+		</div>
+       </div>
+      </div>
+  </div>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+      <div class="panel panel-default gradient">
+        <div class="panel-heading"><h4><span>Assign Audit Area</span>
+        		<form class="panel-form right">
+                  <button class="btn btn-info btn-xs" type="button" ng-click="assignAuditAreaList.saveOrUpdate(null)"><span class="icomoon-icon-plus" aria-hidden="true"></span>&nbsp;&nbsp; Assign Audit Area&nbsp;&nbsp;</button>
+               </form>
+        </h4></div>
+        <div class="panel-body noPad clearfix table-responsive">
+        	<table class="dynamicTable display table table-bordered"  datatable="" dt-options="assignAuditAreaList.dtOptions" dt-columns="assignAuditAreaList.dtColumns" dt-instance="assignAuditAreaList.dtInstanceCallback"></table>
+        </div>
+
+      </div>
+	</div>
+</div>

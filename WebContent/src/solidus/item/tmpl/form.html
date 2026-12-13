@@ -1,0 +1,119 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Item</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='itemForm' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<form name="form" ng-model="itemForm.formData" ng-submit="itemForm.submit()" novalidate >
+				<div class="alert alert-danger" ng-show="((form.number.$touched || form.number.$dirty) && form.number.$error.required)
+							|| ((form.partCategoryId.$touched || form.partCategoryId.$dirty) && form.partCategoryId.$error.required)
+							|| ((form.productRatingId.$touched || form.productRatingId.$dirty) && form.productRatingId.$error.required)
+							|| ((form.commodityId.$touched || form.commodityId.$dirty) && form.commodityId.$error.required)
+							|| ((form.productLineId.$touched || form.productLineId.$dirty) && form.productLineId.$error.required)
+							|| ((form.manufacturingPartId.$touched || form.manufacturingPartId.$dirty) && form.manufacturingPartId.$error.required)
+							|| ((form.ManufactureId.$touched || form.ManufactureId.$dirty) && form.ManufactureId.$error.required)
+							|| ((form.description.$touched || form.description.$dirty) && form.description.$error.required)" >
+					<ul class="list-unstyled">
+						<li ng-show="(form.number.$touched || form.number.$dirty) && form.number.$error.required">Item number is required</li>
+						<li ng-show="(form.partCategoryId.$touched || form.partCategoryId.$dirty) && form.partCategoryId.$error.required">Product family is required</li>
+						<li ng-show="(form.productRatingId.$touched || form.productRatingId.$dirty) && form.productRatingId.$error.required">Product rating is required</li>
+						<li ng-show="(form.commodityId.$touched || form.commodityId.$dirty) && form.commodityId.$error.required">ERP Commodity is required</li>
+						<li ng-show="(form.productLineId.$touched || form.productLineId.$dirty) && form.productLineId.$error.required">Product line is required</li>
+						<li ng-show="(form.manufacturingPartId.$touched || form.manufacturingPartId.$dirty) && form.manufacturingPartId.$error.required">Manufacturing part is required</li>
+						<li ng-show="(form.ManufactureId.$touched || form.ManufactureId.$dirty) && form.ManufactureId.$error.required">Manufacturer is required</li>
+						<li ng-show="(form.description.$touched || form.description.$dirty) && form.description.$error.required">Description is required</li>
+					</ul>
+				</div>
+			<div class="row">
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Item Number</label>
+						<input type="text" ng-disabled="itemForm.isUpdate" ng-model="itemForm.formData.number" class="form-control" name="number" required >
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6" ng-if="main.environment.type === 'VND_LEG'">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Drawing Number</label>
+						<input type="text" ng-disabled="itemForm.isUpdate && itemForm.formData.drawingNumber" ng-model="itemForm.formData.drawingNumber" class="form-control" required >
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Product Family</label>
+						<select ng-model="itemForm.formData.partCategory.id" ng-options="option.id as option.name for option in itemForm.partCategories"
+							 class="form-control" name="partCategoryId" required >
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'">
+					<div class="form-group ">
+						<label for="productRatingId" class="control-label required">Product Rating</label>
+						<select ng-model="itemForm.formData.productRating.id" ng-options="option.id as option.name for option in itemForm.productRatings"
+							 class="form-control" name="productRatingId" required >
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'">
+					<div class="form-group ">
+						<label for="commodityId" class="control-label required">ERP Commodity</label>
+						<select ng-model="itemForm.formData.commodity.id" ng-options="option.id as option.name for option in itemForm.commodities"
+							 class="form-control" name="commodityId" required >
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'">
+					<div class="form-group ">
+						<label for="productLineId" class="control-label required">Product Line</label>
+						<select ng-model="itemForm.formData.productLine.id" ng-options="option.id as option.name for option in itemForm.productLines"
+							 class="form-control" name="productLineId" required >
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'">
+					<div class="form-group ">
+						<label for="manufacturingPartId" class="control-label required">Manufacturing Part</label>
+						<select ng-model="itemForm.formData.manufacturingPart.id" ng-options="option.id as option.number for option in itemForm.manufacturingParts"
+							 class="form-control" name="manufacturingPartId" required >
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'">
+					<div class="form-group ">
+						<label for="ManufactureId" class="control-label required">Manufacturer</label>
+						<select ng-model="itemForm.formData.manufacture.id" ng-options="option.id as option.name for option in itemForm.manufactures"
+							 class="form-control" name="ManufactureId" required >
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Description</label>
+						<textarea maxlength="2000" id="textarea2" ng-model="itemForm.formData.description" rows="3"
+							class="form-control limit uniform" name="description" required ></textarea>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="submit" ng-disabled="!itemForm.formData.number.length || (!itemForm.formData.partCategory.id && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG')
+						|| (!itemForm.formData.productRating.id && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG') || (!itemForm.formData.commodity.id && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG') || (!itemForm.formData.productLine.id && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG')
+						|| (!itemForm.formData.manufacturingPart.id && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG') || (!itemForm.formData.manufacture.id && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG') || !itemForm.formData.description.length" >Submit</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

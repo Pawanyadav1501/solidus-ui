@@ -1,0 +1,131 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Form Field</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='formFieldForm' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<form name="formFieldForm.form" ng-model="formFieldForm.formData" ng-submit="formFieldForm.submit()">
+			<div class="row">
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">{{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Commodity' : null}} Category</label>
+						<select ng-model="formFieldForm.formData.spotBuySubCategory.id" ng-options="spotBuySubCategory.id as spotBuySubCategory.name for spotBuySubCategory in formFieldForm.spotBuySubCategories"
+							 class="form-control" ng-disabled="formFieldForm.isUpdate">
+						</select>
+					</div>
+				</div>
+ 		   		<div class="col-lg-6 col-sm-6">
+	 		   		<div class="form-group ">
+						 <label for="recipient-name" class="control-label required">Label / Title</label>
+						 <input type="text" ng-model="formFieldForm.formData.label" class="form-control">
+					  </div>
+			   	</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Field Type</label>
+						<select ng-model="formFieldForm.formData.type" class="form-control" ng-disabled="formFieldForm.isUpdate"
+							ng-options="type.value as type.label for type in formFieldForm.fieldTypes">
+						</select>
+					</div>
+				</div>
+ 		   		<div class="col-lg-6 col-sm-6" ng-if="formFieldForm.formData.type.indexOf('TEXTBOX') !== -1 || formFieldForm.formData.type.indexOf('TEXTAREA') !== -1">
+	 		   		<div class="form-group ">
+						 <label for="recipient-name" class="control-label">Minimum Length</label>
+						 <input type="number" ng-model="formFieldForm.formData.minLength" class="form-control">
+					  </div>
+			   	</div>
+ 		   		<div class="col-lg-6 col-sm-6" ng-if="formFieldForm.formData.type.indexOf('TEXTBOX') !== -1 || formFieldForm.formData.type.indexOf('TEXTAREA') !== -1">
+	 		   		<div class="form-group ">
+						 <label for="recipient-name" class="control-label">Maximum Length</label>
+						 <input type="number" ng-model="formFieldForm.formData.maxLength" class="form-control">
+					  </div>
+			   	</div>
+ 		   		<div class="col-lg-6 col-sm-6" ng-if="formFieldForm.formData.type === 'NUMERIC'">
+	 		   		<div class="form-group ">
+						 <label for="recipient-name" class="control-label">Minimum Value</label>
+						 <input type="number" ng-model="formFieldForm.formData.min" class="form-control">
+					  </div>
+			   	</div>
+ 		   		<div class="col-lg-6 col-sm-6" ng-if="formFieldForm.formData.type === 'NUMERIC'">
+	 		   		<div class="form-group ">
+						 <label for="recipient-name" class="control-label">Maximum Value</label>
+						 <input type="number" ng-model="formFieldForm.formData.max" class="form-control">
+					  </div>
+			   	</div>
+ 		   		<div class="col-lg-6 col-sm-6" ng-if="formFieldForm.formData.type === 'DATE'">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Date Restrictions</label>
+						<select ng-model="formFieldForm.formData.dateRestriction" class="form-control"
+							ng-options="dateRestriction.value as dateRestriction.label for dateRestriction in formFieldForm.dateRestrictions">
+						</select>
+					</div>
+				</div>
+ 		   		<div class="col-lg-6 col-sm-6" ng-if="formFieldForm.formData.type === 'SELECTOR'">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Values</label>
+						<div class="clearfix">
+							<select ng-model="formFieldForm.selectedOption" class="form-control form-field-selector-options"
+								ng-options="option as option.value for option in formFieldForm.formData.options">
+							</select>
+							<i class="fa fa-minus btn btn-danger form-field-selector-button" ng-click="formFieldForm.removeOption()"></i>
+							<i class="fa fa-plus btn btn-success form-field-selector-button" ng-click="formFieldForm.addOption()"></i>
+						</div>
+					</div>
+				</div>
+ 		   		<div class="col-lg-6 col-sm-6" ng-if="formFieldForm.formData.type === 'TEXTBOX'">
+	 		   		<div class="form-group ">
+						 <label for="recipient-name" class="control-label">Default Value</label>
+						 <input type="text" ng-model="formFieldForm.formData.defaultValue" class="form-control">
+					  </div>
+			   	</div>
+ 		   		<div class="col-lg-6 col-sm-6" ng-if="formFieldForm.formData.type === 'NUMERIC'">
+	 		   		<div class="form-group ">
+						 <label for="recipient-name" class="control-label">Default Value</label>
+						 <input type="number" ng-model="formFieldForm.formData.defaultNumeric" class="form-control">
+					  </div>
+			   	</div>
+ 		   		<div class="col-lg-6 col-sm-6" ng-if="formFieldForm.formData.type === 'SELECTOR'">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Default Value</label>
+						<select ng-model="formFieldForm.formData.defaultValue" class="form-control"
+							ng-options="option.value as option.label for option in formFieldForm.selectorOptions">
+						</select>
+					</div>
+				</div>
+ 		   		<div class="col-lg-6 col-sm-6" ng-if="formFieldForm.formData.type === 'YES_NO'">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Default Value</label>
+						<select ng-model="formFieldForm.formData.defaultBoolean" class="form-control"
+							ng-options="option.value as option.label for option in formFieldForm.booleanOptions">
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="row" ng-if="formFieldForm.formData.type === 'TEXTAREA'">
+ 		   		<div class="col-lg-12 col-sm-12">
+	 		   		<div class="form-group ">
+						 <label for="recipient-name" class="control-label">Default Value</label>
+						 <textarea ng-model="formFieldForm.formData.defaultDescription" class="form-control"></textarea>
+					  </div>
+			   	</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="submit">Submit</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

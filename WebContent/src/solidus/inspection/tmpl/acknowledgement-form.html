@@ -1,0 +1,137 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Acknowledgement</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='acknowledgementForm' && errors.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+		</div>
+		<form>
+			<div class="divider"></div>
+			<div class="divider"></div>
+			<div id="uploadProfilePicDiv">
+				<div class="row" ng-if="acknowledgementForm.detail.question.choice">
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="col-sm-12">Picture</div>
+						<div class="col-sm-12">
+							<img src="{{acknowledgementForm.detail.imageUrl}}" id="beforePreviewImage" style="height: 200px; width: 200px"
+									ng-click="acknowledgementForm.openLightboxModal(acknowledgementForm.detail.imageUrl)" class="margin-bottom10">
+						</div>
+					</div>
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Category</label>
+							<p>{{acknowledgementForm.detail.defectCategory}}</p>
+						</div>
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Defect </label>
+							<p>{{acknowledgementForm.detail.defectNote}}
+								<span ng-if="acknowledgementForm.detail.remarks"> (<span class="blue">Remarks: </span>{{acknowledgementForm.detail.remarks}})</span></p>
+						</div>
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Defect Description </label>
+							<p>{{acknowledgementForm.detail.correctionNote}}</p>
+						</div>
+					</div>
+				</div>
+				<div class="row" ng-if="!acknowledgementForm.detail.question.choice">
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="form-group ">
+							<label class="control-label">{{main.environment.type === 'VND_TTN' ? 'Specs' : 'Expected value'}}: </label>
+							<p>{{acknowledgementForm.detail.question.expectedValue}} {{acknowledgementForm.detail.question.unit}}</p>
+						</div>
+						<div ng-if="acknowledgementForm.observation" class="form-group">
+							<label class="control-label">Observed Value: </label>
+							<div ng-repeat="observedValue in acknowledgementForm.observation">
+           					  <p>{{observedValue}} {{acknowledgementForm.detail.question.unit}}</p>
+        					</div>
+						</div>
+					</div>
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="form-group ">
+							<label class="control-label">Tolerance Limit(+ve):</label>
+							<p>{{acknowledgementForm.detail.question.positiveLimit}} {{acknowledgementForm.detail.question.unit}}</p>
+						</div>
+						<div class="form-group ">
+							<label class="control-label">Tolerance Limit(-ve):</label>
+							<p>{{acknowledgementForm.detail.question.negativeLimit}} {{acknowledgementForm.detail.question.unit}}</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label left">Corrected By : </label>
+						<p class="left"> {{acknowledgementForm.detail.inspectedBy}}</p>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label left">Reviewed By : </label>
+						<p class="left"> {{acknowledgementForm.detail.reviewedBy}}</p>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label left">Containment Action : </label>
+						<p class="left"> {{acknowledgementForm.detail.resolvedNote}}</p>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label left">Root Cause : </label>
+						<p class="left"> {{acknowledgementForm.detail.rootCause}}</p>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label left">Corrective Action : </label>
+						<p class="left"> {{acknowledgementForm.detail.correctiveAction}}</p>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label left">Preventive Action : </label>
+						<p class="left"> {{acknowledgementForm.detail.preventiveAction}}</p>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6" ng-if="acknowledgementForm.detail.correctedValue">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label left">Corrected value : </label>
+						<p class="left"> {{acknowledgementForm.detail.correctedValue}}</p>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6" ng-if="acknowledgementForm.detail.actionCriteriaName">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label left">Verdict : </label>
+						<p class="left"> {{acknowledgementForm.detail.actionCriteriaName}}</p>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group margin-top17">
+						<label for="recipient-name" class="control-label ">Acknowledgement Note<span class="red">*</span></label>
+						<textarea maxlength="255" ng-model="acknowledgementForm.form.acknowledgementNote"
+							rows="3" class="form-control"></textarea>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="text-right">
+						<button class="btn btn-success" type="button" ng-click="acknowledgementForm.approve()">Approve</button>
+						<button class="btn btn-danger" type="button" ng-click="acknowledgementForm.reject()">Reject</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

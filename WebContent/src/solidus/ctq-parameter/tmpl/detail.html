@@ -1,0 +1,309 @@
+<div class="heading">
+	<h3>CTQ/SPC</h3>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li>
+			<a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+			<span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+		</li>
+		<li class="active">CTQ/SPC</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='ctqParamenterDetail' && errors.length  ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors  track by $index">{{error}}</li></ul></div>
+		<div class="panel panel-default gradient">
+			<div class="panel-heading"><h4><span>CTQ/SPC</span></h4></div>
+			<div class="panel-body clearfix table-responsive">
+			
+				<div class="row margin-bottom10">
+					<div class="col-sm-4">
+						<input type="radio" ng-value="false" ng-checked="ctqParamenterDetail.showSection === 'controlLimit'" id="ctqCheckbox1"
+							ng-model="ctqParamenterDetail.showSection" name="showSection" ng-click="ctqParamenterDetail.updateSection('controlLimit');"> 
+						<label for="ctqCheckbox1" class="control-label">CTQ Control Limit Report</label>
+					</div>
+					<div class="col-sm-4">
+						<input type="radio" ng-value="true" ng-checked="ctqParamenterDetail.showSection === 'mountMoter'" id="ctqCheckbox2"
+							ng-model="ctqParamenterDetail.showSection" name="showSection" ng-click="ctqParamenterDetail.updateSection('mountMoter');"> 
+						<label for="ctqCheckbox2" class="control-label">CTQ Z Value Report</label>
+					</div>
+				</div>
+				
+				<div class="row">
+				
+					<div class="col-lg-12" id="controlLimitReport" ng-if="ctqParamenterDetail.showSection === 'controlLimit'">
+					
+						<div class="row">
+							<div class="col-lg-12 table-had">
+								<table class="table table-responsive table-bordered margin-buttom-zero">
+									<tbody>
+										<tr>
+											<th>Title : SPC X-Bar /R Chart for {{ctqParamenterDetail.controlLimitReport.ctqParameter.processStage.name}}</th> 
+											<th>Doc No : LO A Q 060</th>
+											<th>Rev : E</th>
+										</tr>
+										<tr>
+											<th>Department : Manufacturing Quality Assurance</th>
+											<th>Reference : PR A Q 079</th>
+											<th>Cell Number : {{ctqParamenterDetail.controlLimitReport.ctqParameter.cellNumber}}</th>
+										</tr>
+										<tr>
+											<th>Parameter : {{ctqParamenterDetail.controlLimitReport.ctqParameter.parameter}}</th>
+											<th>Nominal : {{ctqParamenterDetail.controlLimitReport.ctqParameter.processStage.lowerLimit}} ~ {{ctqParamenterDetail.controlLimitReport.ctqParameter.processStage.upperLimit}} {{ctqParamenterDetail.controlLimitReport.ctqParameter.processStage.unit}}</th>
+											<th>Month/Year: {{ctqParamenterDetail.controlLimitReport.ctqParameter.month}}/{{ctqParamenterDetail.controlLimitReport.ctqParameter.year}}</th>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="clear"></div>
+					
+						<div class="row">
+							<div class="col-lg-10 padding-right-zero">
+								<div class="col-lg-12 padding-zero ctq-report-table margin-bottom10" id="defectReport">
+									<table class="table table-responsive table-bordered margin-buttom-zero">
+										<tbody>
+											<tr>
+												<td class="table_no_cont"></td>
+												<td class="table_no_cont ctq-report-table-th" ng-repeat="dateWaiseParameter in ctqParamenterDetail.controlLimitReport.ctqParameter.dateWaiseParameters track by $index" >{{$index+1}}</td>
+											</tr>
+											<tr>
+												<td class="table_no_cont" ></td>
+												<td class="table_no_cont padding-zero" ng-repeat="dateWaiseParameter in ctqParamenterDetail.controlLimitReport.ctqParameter.dateWaiseParameters track by $index" >
+													<table class="table table-responsive margin-buttom-zero">
+														<tbody>
+															<tr ng-repeat="parameterValue in dateWaiseParameter.parameterValues track by $index">
+																<td class="table_no_cont border-left-zero" >{{parameterValue.value}}</td>
+															</tr>
+														</tbody>
+													</table>
+												</td>
+											</tr>
+											<tr>
+												<th class="table_no_cont" >X</th>
+												<td class="table_no_cont background-yellow" ng-repeat="xChart in ctqParamenterDetail.controlLimitReport.xChart track by $index" >{{xChart}}</td>
+											</tr>
+											<tr>
+												<th class="table_no_cont" >R</th>
+												<td class="table_no_cont background-yellow" ng-repeat="rChart in ctqParamenterDetail.controlLimitReport.rChart track by $index" >{{rChart}}</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+								<div class="col-lg-12" id="defectReport">
+									<div class="control-limit-chart">
+										<canvas tc-chartjs-line chart-data="ctqParamenterDetail.controlLimitReport.data" chart-options="ctqParamenterDetail.controlLimitReport.data.options"></canvas>
+										<div class="chart-horizontal-line"></div>
+									</div>
+								</div>
+								<hr>
+								<div class="col-lg-12">
+									<div class="control-limit-chart">
+										<canvas tc-chartjs-line chart-data="ctqParamenterDetail.controlLimitReport.dataR" chart-options="ctqParamenterDetail.controlLimitReport.dataR.options"></canvas>
+										<div class="chart-horizontal-line"></div>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-2 padding-left-zero">
+								<table class="table table-responsive table-bordered margin-buttom-zero">
+									<tbody>
+										<tr >
+											<th class="table_no_cont" >n</th>
+											<th class="table_no_cont" >d2</th>
+											<th class="table_no_cont" >A2</th>
+											<th class="table_no_cont" >D4</th>
+										</tr>
+										<tr ng-if="ctqParamenterDetail.parameterSize >= 1">
+											<td class="table_no_cont" >1</td>
+											<td class="table_no_cont" >1.123</td>
+											<td class="table_no_cont" >2.66</td>
+											<td class="table_no_cont" >3.27</td>
+										</tr>
+										<tr ng-if="ctqParamenterDetail.parameterSize >= 2">
+											<td class="table_no_cont" >2</td>
+											<td class="table_no_cont" >1.128</td>
+											<td class="table_no_cont" >1.88</td>
+											<td class="table_no_cont" >3.27</td>
+										</tr>
+										<tr ng-if="ctqParamenterDetail.parameterSize >= 3">
+											<td class="table_no_cont" >3</td>
+											<td class="table_no_cont" >1.693</td>
+											<td class="table_no_cont" >1.02</td>
+											<td class="table_no_cont" >2.57</td>
+										</tr>
+										<tr ng-if="ctqParamenterDetail.parameterSize >= 4">
+											<td class="table_no_cont" >4</td>
+											<td class="table_no_cont" >2.059</td>
+											<td class="table_no_cont" >0.73</td>
+											<td class="table_no_cont" >2.29</td>
+										</tr>
+										<tr ng-if="ctqParamenterDetail.parameterSize >= 5">
+											<td class="table_no_cont" >5</td>
+											<td class="table_no_cont" >2.326</td>
+											<td class="table_no_cont" >0.58</td>
+											<td class="table_no_cont" >2.11</td>
+										</tr>
+									</tbody>
+								</table> 
+								<table class="table table-responsive table-bordered">
+									<tbody>
+										<tr ng-repeat="data in ctqParamenterDetail.controlLimitReport.controlLimitParameters track by $index" >
+											<td class="table_no_cont" >{{data.name}}</td>
+											<td class="table_no_cont" >{{data.value | number : 2}}</td>
+										</tr>
+									</tbody>
+								</table> 
+							</div>
+						</div>
+					
+					</div>
+					
+					<div class="col-lg-12" id="mountMotorReport" ng-if="ctqParamenterDetail.showSection === 'mountMoter'">
+
+						<div class="row">
+							<div class="col-lg-12 table-had">
+								<table class="table table-responsive table-bordered margin-buttom-zero">
+									<tbody>
+										<tr>
+											<th>Title : SPC X-Bar /R Chart for {{ctqParamenterDetail.controlLimitReport.ctqParameter.processStage.name}}</th> 
+											<th>Doc No : LO A Q 060</th>
+											<th>Rev : E</th>
+										</tr>
+										<tr>
+											<th>Department : Manufacturing Quality Assurance</th>
+											<th>Reference : PR A Q 079</th>
+											<th>Cell Number : {{ctqParamenterDetail.mountMotorReport.ctqParameter.cellNumber}}</th>
+										</tr>
+										<tr>
+											<th>Parameter : {{ctqParamenterDetail.mountMotorReport.ctqParameter.parameter}}</th>
+											<th>Nominal : {{ctqParamenterDetail.mountMotorReport.ctqParameter.processStage.lowerLimit}} ~ {{ctqParamenterDetail.mountMotorReport.ctqParameter.processStage.upperLimit}} {{ctqParamenterDetail.mountMotorReport.ctqParameter.processStage.unit}}</th>
+											<th>Month/Year: {{ctqParamenterDetail.mountMotorReport.ctqParameter.month}}/{{ctqParamenterDetail.mountMotorReport.ctqParameter.year}}</th>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="clear"></div>
+
+						<div class="row">
+							<div class="col-lg-12" >
+								<div class="mount-motor-chart">
+									<canvas tc-chartjs-line chart-data="ctqParamenterDetail.mountMotorReport.data" chart-options ="ctqParamenterDetail.mountMotorReport.options"></canvas>
+								</div>
+							</div>
+						</div>
+						<div class="clear"></div>
+
+						<div class="ctq-report-table">
+							<div class="row">
+						
+								<div class="col-lg-4 padding-zero"> 
+									<div class="col-lg-12  padding-right-zero" id="defectReport">
+										<table class="table table-responsive table-bordered margin-buttom-zero">
+											<tbody>
+												<tr>
+													<th>Date</th> 
+													<th colspan="6">Sample Data</th>
+												</tr>
+												<tr>
+													<td class="table_no_cont"></td>
+													<td class="table_no_cont padding-zero" ng-repeat="parameterSample in ctqParamenterDetail.mountMotorReport.ctqParameter.parameterSamples track by $index">
+														<table class="table table-responsive margin-buttom-zero ">
+															<tbody>
+																<tr ng-repeat="parameterSampleValue in parameterSample.parameterSampleValues track by $index">
+																	<td class="table_no_cont border-left-zero" >{{parameterSampleValue.value}}</td>
+																</tr>
+															</tbody>
+														</table>
+													</td>
+												</tr>
+												<tr>
+													<th class="table_no_cont">Sum</th>
+													<td class="table_no_cont" ng-repeat="sumSample in ctqParamenterDetail.mountMotorReport.sumSamples track by $index" >{{sumSample}}</td>
+												</tr>
+												<tr>
+													<th class="table_no_cont" >X</th>
+													<td class="table_no_cont" ng-repeat="xSampleValue in ctqParamenterDetail.mountMotorReport.xSampleValues track by $index" >{{xSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th class="table_no_cont" >st</th>
+													<td class="table_no_cont" ng-repeat="stSampleValue in ctqParamenterDetail.mountMotorReport.stSampleValues track by $index" >{{stSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th class="table_no_cont" >lt</th>
+													<td class="table_no_cont" ng-repeat="ltSampleValue in ctqParamenterDetail.mountMotorReport.ltSampleValues track by $index" >{{ltSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th class="table_no_cont" >uZ lt</th>
+													<td class="table_no_cont" ng-repeat="uzltSampleValue in ctqParamenterDetail.mountMotorReport.uzltSampleValues track by $index" >{{uzltSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th class="table_no_cont" >lsl Z lt</th>
+													<td class="table_no_cont" ng-repeat="lslzltSampleValue in ctqParamenterDetail.mountMotorReport.lslzltSampleValues track by $index" >{{lslzltSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th class="table_no_cont" >Zlt</th>
+													<td class="table_no_cont" ng-repeat="zltSampleValue in ctqParamenterDetail.mountMotorReport.zltSampleValues track by $index" >{{zltSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th class="table_no_cont" >Zst</th>
+													<td class="table_no_cont" ng-repeat="zstSampleValue in ctqParamenterDetail.mountMotorReport.zstSampleValues track by $index" >{{zstSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th class="table_no_cont" >u Z st</th>
+													<td class="table_no_cont" ng-repeat="uzstSampleValue in ctqParamenterDetail.mountMotorReport.uzstSampleValues track by $index" >{{uzstSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th class="table_no_cont" >l Z st</th>
+													<td class="table_no_cont" ng-repeat="lzstSampleValue in ctqParamenterDetail.mountMotorReport.lzstSampleValues track by $index" >{{lzstSampleValue  | number : 2}}</td>
+												</tr>
+												<tr>
+													<th class="table_no_cont" >Ztarget</th>
+													<td class="table_no_cont" ng-repeat="ztargetSampleValue in ctqParamenterDetail.mountMotorReport.ztargetSampleValues track by $index" >{{ztargetSampleValue  | number : 2}}</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+								
+								<div class="col-lg-8 padding-zero "> 
+									<div class="col-lg-12 padding-zero " id="defectReport">
+										<table class="table table-responsive table-bordered margin-buttom-zero">
+											<tbody>
+												<tr><td class="table_no_cont ctq-report-table-th" ng-repeat="dateWaiseParameter in ctqParamenterDetail.mountMotorReport.ctqParameter.dateWaiseParameters track by $index" >{{$index+1}}</td></tr>
+												<tr>
+													<td class="table_no_cont padding-zero" ng-repeat="dateWaiseParameter in ctqParamenterDetail.mountMotorReport.ctqParameter.dateWaiseParameters track by $index" >
+														<table class="table table-responsive margin-buttom-zero">
+															<tbody>
+																<tr ng-repeat="parameterValue in dateWaiseParameter.parameterValues track by $index">
+																	<td class="table_no_cont border-left-zero" >{{parameterValue.value}}</td>
+																</tr>
+															</tbody>
+														</table>
+													</td>
+												</tr>
+												<tr><td class="table_no_cont" ng-repeat="sum in ctqParamenterDetail.mountMotorReport.sums track by $index" >{{sum | number : 2}}</td></tr>
+												<tr><td class="table_no_cont" ng-repeat="xValue in ctqParamenterDetail.mountMotorReport.xValues track by $index" >{{xValue  | number : 2}}</td></tr>
+												<tr><td class="table_no_cont" ng-repeat="stValue in ctqParamenterDetail.mountMotorReport.stValues track by $index" >{{stValue  | number : 2}}</td></tr>
+												<tr><td class="table_no_cont" ng-repeat="ltValue in ctqParamenterDetail.mountMotorReport.ltValues track by $index" >{{ltValue  | number : 2}}</td></tr>
+												<tr><td class="table_no_cont" ng-repeat="uzltValue in ctqParamenterDetail.mountMotorReport.uzltValues track by $index" >{{uzltValue  | number : 2}}</td></tr>
+												<tr><td class="table_no_cont" ng-repeat="lslzltValue in ctqParamenterDetail.mountMotorReport.lslzltValues track by $index" >{{lslzltValue  | number : 2}}</td></tr>
+												<tr><td class="table_no_cont" ng-repeat="zltValue in ctqParamenterDetail.mountMotorReport.zltValues track by $index" >{{zltValue  | number : 2}}</td></tr>
+												<tr><td class="table_no_cont" ng-repeat="zstValue in ctqParamenterDetail.mountMotorReport.zstValues track by $index" >{{zstValue  | number : 2}}</td></tr>
+												<tr><td class="table_no_cont" ng-repeat="uzstValue in ctqParamenterDetail.mountMotorReport.uzstValues track by $index" >{{uzstValue  | number : 2}}</td></tr>
+												<tr><td class="table_no_cont" ng-repeat="lzstValue in ctqParamenterDetail.mountMotorReport.lzstValues track by $index" >{{lzstValue  | number : 2}}</td></tr>
+												<tr><td class="table_no_cont" ng-repeat="ztargetValue in ctqParamenterDetail.mountMotorReport.ztargetValues track by $index" >{{ztargetValue  | number : 2}}</td></tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+								
+							</div>
+						</div>
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

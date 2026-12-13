@@ -1,0 +1,47 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Copy Check List</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='copyAuditCheckListForm' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<form name="copyAuditCheckListForm.form" ng-model="copyAuditCheckListForm.checkList" ng-submit="copyAuditCheckListForm.save()">
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Title
+							<span class="red">*</span>
+						</label>
+						<input type="text" maxlength="100" ng-model="copyAuditCheckListForm.checkList.title" class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Audit Area
+							<span class="red">*</span>
+						</label>
+						<select ng-change="copyAuditCheckListForm.changeProduct()" id="productList" ng-model="copyAuditCheckListForm.checkList.auditArea.id"
+							 ng-options="auditArea.id as auditArea.name for auditArea in copyAuditCheckListForm.auditAreas" class="form-control">
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="submit">Submit</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

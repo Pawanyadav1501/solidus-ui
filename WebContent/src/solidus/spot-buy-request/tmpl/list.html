@@ -1,0 +1,102 @@
+<div class="heading">
+  <h3>Spot Buy Requests</h3>
+  <ul class="breadcrumb">
+    <li>You are here:</li>
+    <li>
+      <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a>
+      <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+    </li>
+    <li class="active">Spot Buy Requests</li>
+  </ul>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'">
+      <ul class="list-unstyled">
+        <li ng-repeat="error in errors">{{error}}</li>
+      </ul>
+    </div>
+    <div class="panel panel-default gradient">
+      <div class="panel-heading">
+        <h4 class="clearfix"><span class="left">Filters</span></h4>
+      </div>
+      <div class="panel-body clearfix">
+        <div class="row">
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input date-range-picker type="text" name="daterange6" readonly="readonly" required
+                max="spotBuyRequestList.maxDate" class="form-control date-picker" placeholder="Date Range"
+                ng-model="spotBuyRequestList.date" options="spotBuyRequestList.datePickerOptions" />
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input type="text" ng-model="spotBuyRequestList.spotBuyNumberSearchQuery" placeholder="Spot Buy Number"
+                class="form-control" ng-change="spotBuyRequestList.searchTable(2, spotBuyRequestList.spotBuyNumberSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input type="text" ng-model="spotBuyRequestList.partNumberSearchQuery" placeholder="Part Number"
+                class="form-control" ng-change="spotBuyRequestList.searchTable(3, spotBuyRequestList.partNumberSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input type="text" ng-model="spotBuyRequestList.partDescriptionSearchQuery" placeholder="Part Description"
+                class="form-control" ng-change="spotBuyRequestList.searchTable(4, spotBuyRequestList.partDescriptionSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input type="text" ng-model="spotBuyRequestList.manufactureNameSearchQuery" placeholder="Manufacturer Name"
+                class="form-control" ng-change="spotBuyRequestList.searchTable(5, spotBuyRequestList.manufactureNameSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input type="text" ng-model="spotBuyRequestList.manufacturingPartSearchQuery" placeholder="Manufacturing Part Number"
+                class="form-control" ng-change="spotBuyRequestList.searchTable(6, spotBuyRequestList.manufacturingPartSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input type="text" ng-model="spotBuyRequestList.distributorSearchQuery" placeholder="Distributor"
+                class="form-control" ng-change="spotBuyRequestList.searchTable(7, spotBuyRequestList.distributorSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <input type="text" ng-model="spotBuyRequestList.requesterSearchQuery" placeholder="Requester Name"
+                class="form-control" ng-change="spotBuyRequestList.searchTable(9, spotBuyRequestList.requesterSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="form-group">
+              <select ng-model="spotBuyRequestList.statusSearchQuery" ng-change="spotBuyRequestList.searchTable(10, spotBuyRequestList.statusSearchQuery)"
+                class="form-control" ng-options="status.value as status.label for status in spotBuyRequestList.statuses"></select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="panel panel-default gradient">
+      <div class="panel-heading">
+        <h4><span>Spot Buy Requests</span>
+        </h4>
+        <form class="panel-form panel-form-with-button right">
+              <button class="btn btn-success btn-xs" type="button" ng-click="spotBuyRequestList.exportToExcel()"><span class="icomoon-icon-file-excel" aria-hidden="true"></span> Download</button>
+         </form>
+      </div>
+      <div class="panel-body noPad clearfix table-responsive">
+        <table class="dynamicTable display table table-bordered" datatable="" dt-options="spotBuyRequestList.dtOptions"
+          dt-columns="spotBuyRequestList.dtColumns" dt-instance="spotBuyRequestList.dtInstanceCallback"></table>
+      </div>
+
+    </div>
+  </div>
+</div>

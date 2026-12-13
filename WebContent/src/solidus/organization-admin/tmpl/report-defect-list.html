@@ -1,0 +1,75 @@
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <h4 class="clearfix">
+      <span class="left">Defect List</span>
+      <form class="panel-form right">
+        <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+      </form>
+    </h4>
+  </div>
+  <div class="panel-body">
+    <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='reportDefectList' && errors.length ? 'showDiv' : 'hideDiv'">
+      <ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+    </div>
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="table-responsive">
+          <table class="table table-responsive table-bordered">
+            <thead>
+              <tr>
+                <th>Sr No</th>
+                <th>Date</th>
+                <th>{{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' ? 'Part Code' : 'Model Number'}}</th>
+                <th>Serial Number</th>
+                <th>Defect Group</th>
+                <th>Defect Description</th>
+                <th>Containment Action</th>
+                <th>Root Cause</th>
+                <th>Corrective Action</th>
+                <th>Preventive Action</th>
+                <th>Stage</th>
+                <th>Stage Category</th>
+                <th>100 %</th>
+                <th>200 %</th>
+                <th>QA</th>
+                <th>Defect Info</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-if="reportDefectList.defects.length == 0">
+                <td colspan="16" class="text-center">{{reportDefectList.displayMessage}}</td>
+              </tr>
+              <tr ng-repeat="defect in reportDefectList.defects track by $index" ng-if="defect.defectCategory === 'Critical'">
+                <td>{{defect.id}}</td>
+                <td>{{defect.defectDate | date: 'dd-MM-yyyy'}}</td>
+                <td>{{defect.modelNumber}}</td>
+                <td>{{defect.serialNumber}}</td>
+                <td>{{defect.defectGroup}}</td>
+                <td>{{defect.defectNote}}</td>
+                <td>{{defect.containmentAction}}</td>
+                <td>{{defect.rootCause}}</td>
+                <td>{{defect.correctiveAction}}</td>
+                <td>{{defect.preventiveAction}}</td>
+                <td>{{defect.stageName}}</td>
+                <td>{{defect.stageCategory}}</td>
+                <td>{{defect.firstRoundInspector}}</td>
+                <td>{{defect.secondRoundInspector}}</td>
+                <td>{{defect.revivedBy}}</td>
+                <td>
+                  <a class="cursor-pointer" ng-click="reportDefectList.viewDefectDetail(defect.id)">Report</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="row modal-footer">
+      <div class="form-group">
+        <div class="text-right">
+          <button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

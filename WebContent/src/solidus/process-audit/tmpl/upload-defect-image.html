@@ -1,0 +1,185 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Raise Non Conformance</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+		<!-- <input type="file" id="fileInput" ng-model="answerImage" image-model="file" ng-change="uploadProcessAuditDefectImage.showPreview()" style="display:none"
+		 accept="image/*"> -->
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='uploadProcessAuditDefectImage' && errors.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+		</div>
+		<form name="uploadProcessAuditDefectImage.form" ng-model="uploadProcessAuditDefectImage.nonConformance">
+			<div class="divider"></div>
+
+			<div class="row">
+				<div class="col-sm-4">
+					<div class="form-group ">
+						<button type="button" class="btn btn-success btn-image-upload">
+							<input type="file" id="fileInput" ng-model="answerImage" image-model="file" accept="image/*">
+							<i class="fa fa-plus-square-o left"></i>Upload</button>
+					</div>
+				</div>
+				<div class="col-sm-4">
+					<div class="form-group ">
+						<button type="button" class="btn btn-primary" id="takePhotobtn" ng-click="uploadProcessAuditDefectImage.takePhoto()" style="width: 100%">
+							<i class="fa fa-camera left"></i>Camera</button>
+					</div>
+				</div>
+				<div class="col-sm-4">
+					<div class="form-group ">
+						<button type="button" class="btn btn-danger" id="removePhotobtn" ng-click="uploadProcessAuditDefectImage.removePhoto()" style="width: 100%">
+							<i class="fa fa-times left"></i>Remove</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="divider"></div>
+			<div id="uploadProfilePicDiv">
+				<div class="row">
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="col-sm-12">Picture</div>
+						<div class="col-sm-12">
+							<img src="{{uploadProcessAuditDefectImage.existingImage}}" id="beforePreviewImage" style="height: 200px;width: 200px">
+						</div>
+					</div>
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="col-sm-12">Preview</div>
+						<div class="col-sm-12" id="img-preview" style="overflow: hidden;width:200px;height:250px;"></div>
+						<div id="canvasDiv" style="display: none"></div>
+					</div>
+				</div>
+			</div>
+
+			<div id="takePhotoDiv" style="display: none">
+
+				<div class="row">
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="col-sm-12">Web Camera</div>
+						<div class="col-sm-12">
+							<div id="liveCamera"></div>
+							<div class="col s12 m12 l12">
+								<button type="button" class="btn btn-primary" style="display: none" id="capturebtn" ng-click="uploadProcessAuditDefectImage.capturePhoto()">Capture</button>
+							</div>
+						</div>
+
+					</div>
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="col-sm-12">Preview</div>
+						<div class="col-sm-12" id="webResultDiv">
+							<img id="capturedImage" class="rotate-image" src="">
+							<input type="hidden" id="imageDataUri">
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Category<span class="red">*</span></label>
+						<select ng-model="uploadProcessAuditDefectImage.nonConformance.category" class="form-control">
+							<option value="">Select One</option>
+							<option value="Critical">Critical</option>
+							<option value="Major">Major</option>
+							<option value="Minor">Minor</option>
+							<option value="Observation">Observation</option>
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">NC Group<span class="red">*</span></label>
+						<div isteven-multi-select input-model="uploadProcessAuditDefectImage.defectgroups" output-model="uploadProcessAuditDefectImage.selectedDefectGroup" button-label="name"
+							 item-label="name" max-height="200px" max-label-height="200px" output-properties="id" tick-property="ticked" selection-mode="single"
+							 on-item-click="uploadProcessAuditDefectImage.defectGroupClick( data )" on-select-none="uploadProcessAuditDefectImage.fSelectNoneDefectGroup()" on-reset="uploadProcessAuditDefectImage.defectGroupReset()">
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Stage<span class="red">*</span></label>
+						<select ng-model="uploadProcessAuditDefectImage.nonConformance.ncStage.id" class="form-control"
+							ng-options="ncstage.id as ncstage.name for ncstage in uploadProcessAuditDefectImage.ncstages">
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Department<span class="red">*</span></label>
+						<select ng-model="uploadProcessAuditDefectImage.nonConformance.department.id" class="form-control"
+							ng-options="department.id as department.name for department in uploadProcessAuditDefectImage.departments" ng-change="uploadProcessAuditDefectImage.onDepartmentChange(true)">
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Model Number<span class="red">*</span></label>
+						<input type="text" ng-model="uploadProcessAuditDefectImage.nonConformance.modelNumber" maxlength="100" class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Target Date<span class="red">*</span></label>
+						<input date-range-picker name="daterange6" id="daterange6" readonly="readonly" placeholder="Target Date" min="uploadProcessAuditDefectImage.minDate"
+							 class="form-control date-picker" type="text" ng-model="uploadProcessAuditDefectImage.nonConformance.targetDate" options="{singleDatePicker: true,locale: {format: 'DD-MM-YYYY'}}" required/>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6">
+					<!-- <div class="form-group ">
+						<label for="recipient-name" class="control-label">Responsible Person Name<span class="red">*</span></label>
+						<input type="text" ng-model="uploadProcessAuditDefectImage.nonConformance.responsiblePersonName" maxlength="100" class="form-control">
+					</div> -->
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Responsible Person</label>
+						<div isteven-multi-select  input-model="uploadProcessAuditDefectImage.inspectors"
+								output-model="uploadProcessAuditDefectImage.responsiblePersons"
+							    button-label="name"
+							    item-label="name"
+							    max-height="200px"
+							    max-label-height="200px"
+							    output-properties="id"
+							    tick-property="ticked"
+							    on-item-click="uploadProcessAuditDefectImage.fClickInspector( data )"
+							    on-select-none="uploadProcessAuditDefectImage.fSelectNone()"
+								on-reset="uploadProcessAuditDefectImage.fResetInspector()" >
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">NC Type<span class="red">*</span></label>
+						<select ng-model="uploadProcessAuditDefectImage.nonConformance.type" ng-options="type as type for type in ['New','Repeated']" class="form-control">
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label for="textarea2" class="control-label">Description<span class="red">*</span></label>
+						<textarea maxlength="255" id="textarea2" ng-model="uploadProcessAuditDefectImage.nonConformance.description" rows="3" class="form-control limit uniform"></textarea>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="button" ng-click="isWebUpload ? uploadProcessAuditDefectImage.webUpload() : uploadProcessAuditDefectImage.fileUpload()"
+							 ng-click="uploadProcessAuditDefectImage.webUpload()">Save changes</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

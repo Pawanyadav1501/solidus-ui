@@ -1,0 +1,45 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Organization Details</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <form name="organizationDetail.form" ng-model="organizationDetail.organization" >
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='organizationDetail' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <div class="row">
+ 		  	<div class="col-sm-6">
+			   <ul class="list-unstyled">
+				<li><h4>Name: <strong class="blue">{{organizationDetail.organization.name}}</strong></h4></li>
+				<li><h4>Mobile: <strong class="blue">{{organizationDetail.organization.mobile}}</strong></h4></li>
+				<li><h4>Email: <strong class="blue">{{organizationDetail.organization.email}}</strong></h4></li>
+				<li><h4>Address Line2: <strong class="blue">{{organizationDetail.organization.addressLine2}}</strong></h4></li>
+				<li><h4>City: <strong class="blue">{{organizationDetail.organization.city.name}}</strong></h4></li>
+				<li><h4>Country: <strong class="blue">{{organizationDetail.organization.country.name}}</strong></h4></li>
+			  </ul>
+			 </div>
+			<div class="col-sm-6">
+			   <ul class="list-unstyled">
+				<li><h4>Contact Person Name: <strong class="blue">{{organizationDetail.organization.contactPersonName}}</strong></h4></li>
+				<li><h4>Other Number: <strong class="blue">{{organizationDetail.organization.otherContactNumber}}</strong></h4></li>
+				<li><h4>Address Line1: <strong class="blue">{{organizationDetail.organization.addressLine1}}</strong></h4></li>
+				<li><h4>Area: <strong class="blue">{{organizationDetail.organization.area}}</strong></h4></li>
+				<li><h4>State: <strong class="blue">{{organizationDetail.organization.state.name}}</strong></h4></li>
+				<li><h4>Zip Code: <strong class="blue">{{organizationDetail.organization.zipCode}}</strong></h4></li>
+			  </ul>
+			</div>
+ 		 </div>
+ 		 <div class="clear"></div>
+ 		  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="right">
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+        </form>
+	</div>
+</div>

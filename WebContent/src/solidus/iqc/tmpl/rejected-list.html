@@ -1,0 +1,93 @@
+<div class="heading">
+  <h3>Rejected {{rejectedIQCList.type}}</h3>
+  <ul class="breadcrumb">
+    <li>You are here:</li>
+    <li>
+      <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a>
+      <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+    </li>
+    <li class="active">Rejected {{rejectedIQCList.type}}</li>
+  </ul>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'">
+      <ul class="list-unstyled">
+        <li ng-repeat="error in errors">{{error}}</li>
+      </ul>
+    </div>
+    <div class="panel panel-default gradient">
+      <div class="panel-heading">
+        <h4 class="clearfix"><span class="left">Filters</span></h4>
+      </div>
+      <div class="panel-body clearfix">
+        <div class="row">
+          <div class="col-sm-4">
+            <div class="form-group">
+              <input date-range-picker type="text" name="daterange6" readonly="readonly" required
+                max="rejectedIQCList.maxDate" class="form-control date-picker" placeholder="Date Range"
+                ng-model="rejectedIQCList.date" options="rejectedIQCList.datePickerOptions" />
+            </div>
+          </div>
+          <div ng-if="!rejectedIQCList.isItem" class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="rejectedIQCList.partNumberSearchQuery" placeholder="Part Number"
+                class="form-control" ng-change="rejectedIQCList.searchTable(2, rejectedIQCList.partNumberSearchQuery)">
+            </div>
+          </div>
+          <div ng-if="!rejectedIQCList.isItem" class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="rejectedIQCList.partDescriptionSearchQuery" placeholder="Part Description"
+                class="form-control" ng-change="rejectedIQCList.searchTable(3, rejectedIQCList.partDescriptionSearchQuery)">
+            </div>
+          </div>
+          <div ng-if="rejectedIQCList.isItem" class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="rejectedIQCList.itemNumberSearchQuery" placeholder="Item Number"
+                class="form-control" ng-change="rejectedIQCList.searchTable(4, rejectedIQCList.itemNumberSearchQuery)">
+            </div>
+          </div>
+          <div ng-if="rejectedIQCList.isItem" class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="rejectedIQCList.itemDescriptionSearchQuery" placeholder="Item Description"
+                class="form-control" ng-change="rejectedIQCList.searchTable(5, rejectedIQCList.itemDescriptionSearchQuery)">
+            </div>
+          </div>
+           <div ng-if="rejectedIQCList.isItem" class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="rejectedIQCList.distributorSearchQuery" placeholder="Supplier Name"
+                class="form-control" ng-change="rejectedIQCList.searchTable(6, rejectedIQCList.distributorSearchQuery)">
+            </div>
+          </div>
+          <div ng-if="!rejectedIQCList.isItem" class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="rejectedIQCList.manufactureNameSearchQuery" placeholder="Vendor Name"
+                class="form-control" ng-change="rejectedIQCList.searchTable(7, rejectedIQCList.manufactureNameSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-4" ng-if="main.environment.type !== 'SW_IND'">
+            <div class="form-group">
+              <input type="text" ng-model="rejectedIQCList.manufacturingPartSearchQuery" placeholder="{{main.environment.type === 'VND_VTV' ? 'Preferred Manufacturing Part Number' : 'Manufacturing Part Number'}}"
+                class="form-control" ng-change="rejectedIQCList.searchTable(8, rejectedIQCList.manufacturingPartSearchQuery)">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="panel panel-default gradient">
+      <div class="panel-heading">
+        <h4><span>Rejected {{rejectedIQCList.type}}</span>
+        </h4>
+      </div>
+      <div class="panel-body noPad clearfix table-responsive">
+        <table class="dynamicTable display table table-bordered" datatable="" dt-options="rejectedIQCList.dtOptions"
+          dt-columns="rejectedIQCList.dtColumns" dt-instance="rejectedIQCList.dtInstanceCallback"></table>
+      </div>
+
+    </div>
+  </div>
+</div>

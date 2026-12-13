@@ -1,0 +1,27 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Work Instructions</span>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='workInstruction' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<div class="row">
+			<div class="col-lg-12">
+		
+				<div><p class="work-instruction-text"><span class="blue">{{workInstruction.currentWorkInstructionNo}}/{{workInstruction.totalWorkInstructions}}.</span> {{workInstruction.currentWorkInstruction.text}}
+					<span class="blue right" ng-show="!workInstruction.currentWorkInstruction.cleco"><timer> {{mminutes}}:{{sseconds}}</timer> / {{(workInstruction.currentWorkInstruction.designTime/1000)/60 | number : 0}}:{{(workInstruction.currentWorkInstruction.designTime/1000)%60}}</span>
+					<span class="blue right" ng-show="workInstruction.currentWorkInstruction.cleco">Remaining Torques: {{workInstruction.currentWorkInstruction.operations}}</span>
+				</p></div>
+				<div class="work-instruction-img">
+					<img src="{{workInstruction.currentWorkInstruction.imageUrl}}" />
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

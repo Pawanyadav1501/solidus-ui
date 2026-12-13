@@ -1,0 +1,122 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Defect Details</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='spotBuyDefectDetail' && errors.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<form name="spotBuyDefectDetail.form"
+			ng-model="spotBuyDefectDetail.resolve"
+			ng-submit="spotBuyDefectDetail.save()">
+			<div class="divider"></div>
+			<div class="divider"></div>
+			<div id="uploadProfilePicDiv">
+				<div class="row" ng-if="spotBuyDefectDetail.defect.question.choice">
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="col-sm-12">Picture</div>
+						<div class="col-sm-12">
+							<img ng-if="spotBuyDefectDetail.defect.imageUrl"
+								ng-src="{{spotBuyDefectDetail.defect.imageUrl}}"
+								fallback-src="assets/images/image-not-found.png"
+								loading-src="assets/images/loading-image.png"
+								src="{{spotBuyDefectDetail.defect.imageUrl}}"
+								ng-click="spotBuyDefectDetail.openLightboxModal(spotBuyDefectDetail.defect.imageUrl)"
+								class="inptndrem"> <img
+								ng-if="!spotBuyDefectDetail.defect.imageUrl" class="inptndrem"
+								alt="No Image Available"
+								src="assets/images/no-image-available.png">
+						</div>
+					</div>
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Defect
+							</label>
+							<p>{{spotBuyDefectDetail.defect.defect.name}}</p>
+						</div>
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Defect
+								Description </label>
+							<p>{{spotBuyDefectDetail.defect.defectNote}}</p>
+						</div>
+					</div>
+				</div>
+				<div class="row" ng-if="!spotBuyDefectDetail.defect.question.choice">
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="form-group ">
+							<label class="control-label">Expected Value: </label>
+							<p>{{spotBuyDefectDetail.defect.question.expectedValue}}
+								{{spotBuyDefectDetail.defect.question.unit}}</p>
+						</div>
+						<div class="form-group ">
+							<label class="control-label">Tolerance Limit(+ve):</label>
+							<p>{{spotBuyDefectDetail.defect.question.positiveLimit}}
+								{{spotBuyDefectDetail.defect.question.unit}}</p>
+						</div>
+					</div>
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="form-group ">
+							<label class="control-label">Tolerance Limit(-ve):</label>
+							<p>{{spotBuyDefectDetail.defect.question.negativeLimit}}
+								{{spotBuyDefectDetail.defect.question.unit}}</p>
+						</div>
+						<div ng-if="spotBuyDefectDetail.observation" class="form-group ">
+							<label class="control-label">Observed Value: </label>
+							<div ng-repeat="observedValue in spotBuyDefectDetail.observation">
+								<p>{{observedValue}}
+									{{spotBuyDefectDetail.defect.question.unit}}</p>
+							</div>
+
+						</div>
+					</div>
+				</div>
+				<div class="row" ng-if="!spotBuyDefectDetail.defect.question.choice">
+					<div ng-if="spotBuyDefectDetail.defect.observations.length > 0"
+						class="col-sm-12">
+						<div class="scroll-reviwdiv">
+							<table class="table table-responsive table-bordered">
+								<thead>
+									<tr class="table-bordered">
+										<th>Number</th>
+										<th
+											ng-repeat="data in spotBuyDefectDetail.defect.observations track by $index">{{$index+1}}</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<th>Observation</th>
+										<td
+											ng-repeat="data in spotBuyDefectDetail.defect.observations track by $index">
+											{{data.observation}}
+											<p ng-if="!spotBuyDefectDetail.defect.observationMinMax">{{data.observation}}</p>
+											<p ng-if="spotBuyDefectDetail.defect.observationMinMax">
+												<span><strong class="blue">Min: </strong>{{data.min}}</span><br>
+												<span><strong class="blue">Max: </strong>{{data.max}}</span>
+											</p>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-default" type="button"
+							ng-click="closeThisDialog()">Close</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

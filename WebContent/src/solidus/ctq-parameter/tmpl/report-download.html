@@ -1,0 +1,60 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Download Report</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='reportDownloadForm' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		
+		<form name="reportDownloadForm.form" ng-model="reportDownloadForm.formData" ng-submit="reportDownloadForm.downloadReport()">
+			<div class="row">
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<input type="radio" ng-value="false" ng-checked="reportDownloadForm.dateWise === false" ng-model="reportDownloadForm.dateWise"
+							name="dateWise" > Month Wise
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<input type="radio" ng-value="true" ng-checked="reportDownloadForm.dateWise === true" ng-model="reportDownloadForm.dateWise"
+							name="dateWise" > Date Wise
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Year</label>
+						<select ng-model="reportDownloadForm.formData.year" class="form-control"
+							ng-options="year.value as year.label for year in reportDownloadForm.years" >
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6" ng-show="reportDownloadForm.dateWise">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Month</label>
+						<select ng-model="reportDownloadForm.formData.month" class="form-control"
+							ng-options="month.value as month.label for month in reportDownloadForm.months" >
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="submit">Download</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

@@ -1,0 +1,435 @@
+<div class="heading">
+	<h3>{{preIQCForm.formData.type === 'PDI' ? 'Pre-Dispatch
+		Inspection' : 'IQC'}}</h3>
+	<div class="resBtnSearch">
+		<a href="javascript:void(0)"><span
+			class="icon16 icomoon-icon-search-3"></span> </a>
+	</div>
+	<div class="search hide">
+		<form id="searchform">
+			<input type="text" id="tipue_search_input" class="top-search"
+				placeholder="Search here ..." /> <input type="button"
+				id="tipue_search_button" class="search-btn" value="" />
+		</form>
+	</div>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li><a href="javascript:void(0)" class="tip"
+			title="back to dashboard"><span
+				class="icon16 icomoon-icon-screen-2"></span></a> <span class="divider"><span
+				class="icon16 icomoon-icon-arrow-right-3"></span></span></li>
+		<li class="active">{{preIQCForm.formData.type === 'PDI' ?
+			'Pre-Dispatch Inspection' : 'IQC'}}</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-md-10 col-md-offset-1">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='preIQCForm' && errors.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors  track by $index">{{error}}</li>
+			</ul>
+		</div>
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4 class="clearfix">
+					<span class="left">{{preIQCForm.formData.type === 'PDI' ?
+						'Pre-Dispatch Inspection' : 'IQC'}}</span>
+				</h4>
+			</div>
+			<div class="panel-body  clearfix">
+				<div ng-if="preIQCForm.isItem" class="row">
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Item Number</label>
+							<div isteven-multi-select class="max-control-height"
+								input-model="preIQCForm.items"
+								output-model="preIQCForm.selectedItems" button-label="number"
+								item-label="number" max-height="200px" max-labels="1"
+								output-properties="id" tick-property="ticked"
+								on-item-click="preIQCForm.itemClick(data)"
+								on-reset="preIQCForm.itemReset()"
+								on-search-change="preIQCForm.itemSearchChange(data)"
+								selection-mode="single" is-disabled="preIQCForm.isUpdate">
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6"
+						ng-if="main.environment.type === 'VND_LEG'">
+						<div class="form-group">
+							<label class="control-label required">Drawing Number</label> <input
+								type="text" placeholder="Drawing Description"
+								class="form-control"
+								ng-model="preIQCForm.selectedItem.drawingNumber"
+								ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Item Description</label> <input
+								type="text" placeholder="Item Description" class="form-control"
+								title="{{preIQCForm.selectedItem.description}}"
+								ng-model="preIQCForm.selectedItem.description"
+								ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6"
+						ng-if="main.environment.type === 'VND_LEG'">
+						<div class="form-group ">
+							<label class="control-label required">Product Family</label> <select
+								ng-model="preIQCForm.formData.productFamily"
+								class="form-control"
+								ng-options="productFamily.value as productFamily.label for productFamily in preIQCForm.productFamilies">
+							</select>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6"
+						ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'">
+						<div class="form-group ">
+							<label class="control-label required">Product Family</label> <input
+								type="text" placeholder="Product Family" class="form-control"
+								ng-model="preIQCForm.formData.spotBuyRequest.partCategory.name"
+								ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6"
+						ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'">
+						<div class="form-group ">
+							<label class="control-label required">Product Rating</label> <input
+								type="text" placeholder="Product Rating" class="form-control"
+								ng-model="preIQCForm.formData.spotBuyRequest.productRating.name"
+								ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6"
+						ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'">
+						<div class="form-group ">
+							<label class="control-label required">ERP Commodity</label> <input
+								type="text" placeholder="ERP Commodity" class="form-control"
+								ng-model="preIQCForm.formData.spotBuyRequest.commodity.name"
+								ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6"
+						ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'">
+						<div class="form-group ">
+							<label class="control-label required">Product Line</label> <input
+								type="text" placeholder="Product Line" class="form-control"
+								ng-model="preIQCForm.formData.spotBuyRequest.productLine.name"
+								ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6"
+						ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'">
+						<div class="form-group ">
+							<label class="control-label required">{{main.environment.type
+								=== 'VND_VTV' || main.environment.type === 'SW_IND' ||
+								main.environment.type === 'TFC' ? 'Preferred Manufacturing Part'
+								: 'Manufacturing Part'}}</label> <input type="text"
+								placeholder="{{main.environment.type === 'VND_VTV' ? 'Preferred Manufacturing Part' : 'Manufacturing Part'}}"
+								class="form-control"
+								ng-model="preIQCForm.formData.spotBuyRequest.manufacturingPart.number"
+								ng-disabled="true">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6"
+						ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'">
+						<div class="form-group ">
+							<label class="control-label required">{{main.environment.type
+								=== 'VND_VTV' || main.environment.type === 'SW_IND' ||
+								main.environment.type === 'TFC' ? 'Preferred Manufacturer' :
+								'Manufacturer'}}</label> <input type="text"
+								placeholder="{{main.environment.type === 'VND_VTV' ? 'Preferred Manufacturer' : 'Manufacturer'}}"
+								class="form-control"
+								ng-model="preIQCForm.formData.spotBuyRequest.manufacture.name"
+								ng-disabled="true">
+						</div>
+					</div>
+				</div>
+				<div ng-if="preIQCForm.isPart || preIQCForm.isVendor" class="row">
+					<div class="col-lg-6 col-sm-6" ng-if="!preIQCForm.isVendor">
+						<div class="form-group">
+							<label class="control-label required">{{preIQCForm.isVendor
+								? 'SE' : ''}} Part Number</label>
+							<div isteven-multi-select class="max-control-height"
+								input-model="preIQCForm.parts"
+								output-model="preIQCForm.selectedParts" button-label="number"
+								item-label="number" max-height="200px" max-labels="1"
+								output-properties="id" tick-property="ticked"
+								on-item-click="preIQCForm.partClick(data)"
+								on-reset="preIQCForm.partReset()"
+								on-search-change="preIQCForm.partSearchChange(data)"
+								selection-mode="single"></div>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6" ng-if="!preIQCForm.isVendor">
+						<div class="form-group ">
+							<label class="control-label required">Part Description</label> <input
+								type="text" placeholder="Part Description" class="form-control"
+								title="{{preIQCForm.selectedPart.description}}"
+								ng-model="preIQCForm.selectedPart.description"
+								ng-disabled="true">
+						</div>
+					</div>
+					<div ng-if="preIQCForm.isVendor" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Supplier Part
+								Number</label> <input type="text" placeholder="Supplier Part Number"
+								class="form-control"
+								ng-model="preIQCForm.formData.spotBuyRequest.supplierMpn">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">{{preIQCForm.isVendor
+								? 'Part' : 'Star'}} Category</label> <select
+								ng-model="preIQCForm.formData.spotBuyRequest.partCategory.id"
+								ng-options="partCategory.id as partCategory.name for partCategory in preIQCForm.partCategories"
+								class="form-control">
+							</select>
+						</div>
+					</div>
+					<div ng-if="!preIQCForm.isVendor" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Vendor</label> <select
+								ng-model="preIQCForm.formData.spotBuyRequest.manufacture.id"
+								class="form-control"
+								ng-options="manufacture.id as manufacture.name for manufacture in preIQCForm.manufactures"></select>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div ng-if="preIQCForm.isPart" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Manufacturing Part
+								No.(MPN)</label>
+							<div isteven-multi-select class="max-control-height"
+								input-model="preIQCForm.manufacturingParts"
+								output-model="preIQCForm.selectedManufacturingParts"
+								button-label="number" item-label="number" max-height="200px"
+								max-labels="1" output-properties="id" tick-property="ticked"
+								on-item-click="preIQCForm.mpnClick(data)"
+								on-reset="preIQCForm.mpnReset()"
+								on-search-change="preIQCForm.mpnSearchChange(data)"
+								selection-mode="single"></div>
+						</div>
+					</div>
+
+					<div class="col-lg-6 col-sm-6"
+						ng-if="preIQCForm.isCategory && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND' && main.environment.type !== 'VND_LEG'">
+						<div class="form-group ">
+							<label class="control-label required">{{preIQCForm.isItem
+								? 'Commodity Category' : 'Category'}}</label> <select
+								ng-model="preIQCForm.formData.spotBuySubCategory.id"
+								class="form-control" ng-disabled="preIQCForm.isUpdate"
+								ng-options="spotBuySubCategory.id as spotBuySubCategory.name for spotBuySubCategory in preIQCForm.spotBuySubCategories"
+								ng-change="preIQCForm.onCategoryChange()">
+							</select>
+						</div>
+					</div>
+					<div
+						ng-if="preIQCForm.formData.type === 'IQC' && main.environment.type === 'VND_LMNS'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Material Group</label> <select
+								ng-model="preIQCForm.materialGroup.id" class="form-control"
+								ng-disabled="preIQCForm.isUpdate"
+								ng-change="preIQCForm.onMaterialGroupChange()"
+								ng-options="option.id as option.name for option in preIQCForm.materialGroups">
+							</select>
+						</div>
+					</div>
+					<div
+						ng-if="main.environment.type === 'VND_LMNS' || main.environment.type === 'VND' || main.environment.type === 'VND_LEG'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">{{main.environment.type
+								== 'VND' ? 'Part' : main.environment.type === 'VND_LEG' ? 'SAC
+								Number' : 'Model Number'}}</label>
+							<div isteven-multi-select class="max-control-height"
+								input-model="preIQCForm.spotBuySubCategories"
+								output-model="preIQCForm.selectedCategories" button-label="name"
+								item-label="name" max-height="200px" max-labels="1"
+								output-properties="id" tick-property="ticked"
+								on-item-click="preIQCForm.categoryClick(data)"
+								on-reset="preIQCForm.categoryReset()" selection-mode="single"
+								is-disabled="preIQCForm.isUpdate"></div>
+						</div>
+					</div>
+
+					<div
+						ng-if="main.environment.type === 'VND_VTV' || main.environment.type === 'VND_LEG'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label"
+								ng-class="main.environment.type === 'VND_VTV' ? 'required' : null">Revision
+								Number</label> <select ng-model="preIQCForm.formData.revisionNumber"
+								class="form-control"
+								ng-options="option as option for option in [] | range: 26"
+								ng-disabled="preIQCForm.isUpdate"></select>
+						</div>
+					</div>
+					<div
+						ng-if="main.userRole!=='ROLE_SUPPLIER_INSPECTOR' && main.environment.type !== 'VND_LMNS'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label"
+								ng-class="main.environment.type !== 'VND' ? 'required' : null">{{(preIQCForm.isItem
+								|| preIQCForm.isVendor) ? 'Supplier' : 'Distributor'}}</label>
+							<div isteven-multi-select class="max-control-height"
+								input-model="preIQCForm.distributors"
+								output-model="preIQCForm.selectedDistributors"
+								button-label="name" item-label="name" max-height="200px"
+								max-labels="1" output-properties="id" tick-property="ticked"
+								on-item-click="preIQCForm.distributorClick(data)"
+								on-reset="preIQCForm.distributorReset()" selection-mode="single"
+								is-disabled="preIQCForm.isUpdate"></div>
+						</div>
+					</div>
+					<div
+						ng-if="main.userRoles.indexOf('ROLE_SUPPLIER_INSPECTOR')!== -1 && main.environment.type === 'VND_VTV'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Supplier</label>
+							<div isteven-multi-select class="max-control-height"
+								input-model="preIQCForm.suppliers"
+								output-model="preIQCForm.selectedDistributors"
+								button-label="name" item-label="name" max-height="200px"
+								max-labels="1" output-properties="id" tick-property="ticked"
+								on-item-click="preIQCForm.distributorClick(data)"
+								on-reset="preIQCForm.distributorReset()" selection-mode="single"
+								is-disabled="preIQCForm.isUpdate"></div>
+						</div>
+					</div>
+					<div ng-if="preIQCForm.isVendor" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label"
+								ng-class="main.environment.type !== 'VND' ? 'required' : null">PO
+								Number</label> <input type="text" placeholder="PO Number"
+								class="form-control"
+								ng-model="preIQCForm.formData.purchaseOrderNumber">
+						</div>
+					</div>
+					<div ng-if="preIQCForm.isItem || preIQCForm.isVendor"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label"
+								ng-class="preIQCForm.formData.type !== 'PDI' ? 'required' : null">Invoice
+								Number</label> <input type="text" placeholder="Invoice Number"
+								class="form-control"
+								ng-model="preIQCForm.formData.invoiceNumber">
+						</div>
+					</div>
+					<div ng-if="preIQCForm.isItem" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label">{{main.environment.type ===
+								'VND_LEG' ? 'GRN' : 'GAR'}} Number</label> <input type="text"
+								placeholder="{{main.environment.type === 'VND_LEG' ? 'GRN' : 'GAR'}} Number"
+								class="form-control" ng-model="preIQCForm.formData.garNumber"
+								ng-disabled="preIQCForm.formData.type === 'PDI'">
+						</div>
+					</div>
+					<div
+						ng-if="preIQCForm.isPart || preIQCForm.isVendor || main.environment.type === 'VND_LMNS'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">{{main.environment.type
+								=== 'VND_LMNS' ? 'Lot Number' : main.environment.type === 'VND'
+								? 'Batch Number' : 'Date Code'}}</label> <input type="text"
+								placeholder="{{main.environment.type === 'VND_LMNS' ? 'Lot Number' : main.environment.type === 'VND' ? 'Batch Number' : 'Date Code'}}"
+								class="form-control" ng-model="preIQCForm.formData.lotCode"
+								ng-disabled="preIQCForm.isUpdate">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Lot Quantity</label> <input
+								type="number" placeholder="Lot Quantity" class="form-control"
+								ng-model="preIQCForm.formData.receivedQuantity" min="0"
+								ng-disabled="preIQCForm.isUpdate"
+								ng-blur="preIQCForm.onLotQuantityBlur()">
+						</div>
+					</div>
+					<div
+						ng-if="preIQCForm.isItem && main.environment.type !== 'VND_LEG'"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Inspection Criteria</label>
+							<select ng-model="preIQCForm.formData.inspectionCriteria"
+								class="form-control" ng-disabled="preIQCForm.isUpdate"
+								ng-options="option.value as option.label for option in preIQCForm.inspectionCriterias"
+								ng-change="preIQCForm.onInspectionCriteriaChange()"></select>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group">
+							<label class="control-label required">Sample Quantity</label> <input
+								type="number" placeholder="Sample Quantity" class="form-control"
+								ng-model="preIQCForm.formData.sampleQuantity" min="0"
+								ng-disabled="preIQCForm.isUpdate || main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' || main.environment.type === 'VND_LMNS' || main.environment.type === 'VND_LEG'">
+						</div>
+					</div>
+					<div
+						ng-if="preIQCForm.isItem || (preIQCForm.formData.type === 'PDI' && main.environment.type === 'VND_LMNS')"
+						class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label"
+								ng-class="main.environment.type === 'VND_LEG' ? null : 'required'">Serial
+								Number</label> <input ng-if="preIQCForm.serialNumbers.length === 0"
+								type="text" placeholder="Serial Number" class="form-control"
+								ng-model="preIQCForm.formData.serialNumber"> <select
+								ng-if="preIQCForm.serialNumbers.length > 0"
+								ng-model="preIQCForm.formData.serialNumber" class="form-control"
+								ng-options="option as option for option in preIQCForm.serialNumbers"></select>
+						</div>
+					</div>
+					<div ng-if="preIQCForm.isPart" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Reference Document</label>
+							<input type="text" placeholder="Reference Document"
+								class="form-control"
+								ng-model="preIQCForm.formData.referenceDocument">
+						</div>
+					</div>
+					<div ng-if="preIQCForm.isPart" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Equipment Use</label> <input
+								type="text" placeholder="Equipment Use" class="form-control"
+								ng-model="preIQCForm.formData.equipmentUse">
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6"
+						ng-if="main.environment.type === 'VND_LEG'">
+						<div class="form-group ">
+							<label class="control-label required">Commodity</label> <select
+								ng-model="preIQCForm.formData.commodity" class="form-control"
+								ng-options="commodity.value as commodity.label for commodity in preIQCForm.commodities">
+							</select>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-12 col-sm-12">
+						<hr>
+					</div>
+					<div ng-if="preIQCForm.isPart" class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Origin</label> <select
+								ng-model="preIQCForm.formData.origin" class="form-control"
+								ng-options="origin.value as origin.label for origin in preIQCForm.origins">
+							</select>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="right">
+							<button class="btn btn-info" ng-click="preIQCForm.submitt()">Submit</button>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

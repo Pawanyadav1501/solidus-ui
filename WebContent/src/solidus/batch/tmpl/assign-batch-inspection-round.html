@@ -1,0 +1,53 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Assign</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='assignBatchInspectionForm' && errors.length  ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <form name="assignBatchInspectionForm.form" ng-model="assignBatchInspectionForm.assign" ng-submit="assignBatchInspectionForm.save()">
+ 		 <div class="row" ng-repeat="answer in assignBatchInspectionForm.assignBatches track by $index">
+ 		 <!-- <div class="col-sm-3">
+ 		 	<div class="form-group ">
+				<label for="recipient-name" class="control-label">Stage</label>
+				<input type="text" ng-readonly="true" ng-model="assignBatchInspectionForm.assignBatches[$index].stage.stageName" value="{{assignBatchInspectionForm.assignBatches[$index].stage.stageName}}" class="form-control">
+				<select  ng-model="assignBatchInspectionForm.assignBatches[$index].stage.id" ng-options="stage.id as stage.stageName for stage in assignBatchInspectionForm.stages" class="form-control">
+								</select>		
+			</div>
+ 		 </div> -->
+ 		 <div class="col-sm-6">
+ 		 	<div class="form-group ">
+				<label for="recipient-name" class="control-label">Inspection Round</label>
+				<input type="text" ng-readonly="true" ng-model="assignBatchInspectionForm.assignBatches[$index].assemblyInspectionRound.inspectionRound.name" value="{{assignBatchInspectionForm.assignBatches[$index].assemblyInspectionRound.inspectionRound.name}}" class="form-control">
+			</div>
+ 		 </div>
+ 		  <div class="col-sm-6">
+			<div class="form-group ">
+				<label for="recipient-name" class="control-label">Inspector</label>
+				<select  ng-model="assignBatchInspectionForm.assignBatches[$index].inspector.id" ng-options="appuser.id as appuser.name  for appuser in assignBatchInspectionForm.appusers" class="form-control">
+								</select>		
+		 	</div>
+		</div>
+ 		 </div>
+ 		  <div class="row" ng-show="assignBatchInspectionForm.allStageAssigned == 'true'" >
+	 		 <div class="col-sm-12">
+	 		 	<div class="form-group ">
+					<label for="recipient-name" class="control-label">All stages already assigned.</label>
+				</div>
+	 		 </div>
+ 		 </div>
+ 		  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-offset-8 col-lg-4">
+					<button class="btn btn-info" type="submit" ng-show="assignBatchInspectionForm.allStageAssigned == 'false'">Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+        </form>
+	</div>
+</div>

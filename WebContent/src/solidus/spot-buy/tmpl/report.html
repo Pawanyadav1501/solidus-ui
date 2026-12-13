@@ -1,0 +1,158 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Spot Buy Report</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="spotBuyReport.form" ng-model="spotBuyReport.report" ng-submit="spotBuyReport.save()">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='spotBuyReport' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="row">
+				<div class="col-sm-4">
+					<ul class="list-unstyled">
+						<li><h4>Spot Buy No. : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.spotBuyNumber}}</strong></h4></li>
+						<li><h4>Product Name : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.productName}}</strong></h4></li>
+						<li><h4>Commodity : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.commodity.name}}</strong></h4></li>
+						<li><h4>Manufacturer Name : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.manufacture.name}}</strong></h4></li>
+						<li><h4>Requester Name : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.requesterName}}</strong></h4></li>
+						<li><h4>Receipt Date(GRN) : <strong class="blue">{{spotBuyReport.report.receiptDate | date : 'dd-MM-yyyy'}}</strong></h4></li>
+						<li><h4>Requested Lot Code / Date Code : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.lotCode}}</strong></h4></li>
+						<li><h4>Request Quantity : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.requestQuantity}}</strong></h4></li>
+						<li><h4>MSL Level : <strong class="blue">{{spotBuyReport.report.mslLevel}}</strong></h4></li>
+						<li><h4>MPN available with Supplier : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.supplierMpn}}</strong></h4></li>
+						<li ng-if="spotBuyReport.report.manufacturingPartRemark"><h4>Received MPN Remark : <strong class="blue">{{spotBuyReport.report.manufacturingPartRemark}}</strong>
+							<i class="minia-icon-download green cursor-pointer" ng-if="spotBuyReport.report.mpnPath" ng-click="spotBuyReport.downloadFile(spotBuyReport.report.mpnPath)" title="{{spotBuyReport.report.mpnPath}}"></i></h4></li>
+						<li><h4>Authorised Distributor : <strong class="blue">{{spotBuyReport.isAuthorisedDistributor ? 'Yes' : 'No'}}</strong></h4></li>
+					</ul>
+				</div>
+				<div class="col-sm-4">
+					<ul class="list-unstyled">
+						<li><h4>Duration : <strong class="blue">{{spotBuyReport.report.formatedTime}}</strong></h4></li>
+						<li><h4>Part Number(SE) : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.part.number}}</strong></h4></li>
+						<li><h4>Star Commodity : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.commodity.starCommodity}}</strong></h4></li>
+						<li><h4>Distributor Name : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.distributor.name}}</strong></h4></li>
+						<li><h4>PO No. : <strong class="blue">{{spotBuyReport.report.purchaseOrderNumber}}</strong></h4></li>
+						<li><h4>COC : <strong class="blue">{{spotBuyReport.report.coc}}</strong>
+							<i class="minia-icon-download green cursor-pointer" ng-if="spotBuyReport.report.coc === 'Yes'" ng-click="spotBuyReport.downloadFile(spotBuyReport.report.cocPath)" title="{{spotBuyReport.report.cocPath}}"></i></h4></li>
+						<li><h4>Lot Code / Date Code : <strong class="blue">{{spotBuyReport.report.lotCode}}</strong></h4></li>
+						<li><h4>Received Quantity : <strong class="blue">{{spotBuyReport.report.receivedQuantity}}</strong></h4></li>
+						<li><h4>Inspector Name : <strong class="blue">{{spotBuyReport.report.inspectorName}}</strong></h4></li>
+						<li ng-if="spotBuyReport.report.spotBuyRequest.mpnRemark"><h4>Requested MPN Remark : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.mpnRemark}}</strong></h4></li>
+						<li ng-if="spotBuyReport.report.spotBuyRequest.mpnPath"><h4>MPN - Attachment : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.mpnPath}}</strong>
+							<i class="minia-icon-download green cursor-pointer" ng-if="spotBuyReport.report.spotBuyRequest.mpnPath" ng-click="spotBuyReport.downloadFile(spotBuyReport.report.spotBuyRequest.mpnPath)" title="{{spotBuyReport.report.spotBuyRequest.mpnPath}}"></i></h4></li>
+					</ul>
+				</div>
+				<div class="col-sm-4">
+					<ul class="list-unstyled">
+						<li><h4>Inspected Date : <strong class="blue">{{spotBuyReport.report.createdOn | date : 'dd-MM-yyyy h:mm a'}}</strong></h4></li>
+						<li><h4>Part Description : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.part.description}}</strong></h4></li>
+						<li><h4>Part Category : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.partCategory.name}}</strong></h4></li>
+						<li><h4>Cost Impact : <strong class="blue"> <span ng-bind-html="spotBuyReport.report.spotBuyRequest.currency"></span> {{spotBuyReport.report.spotBuyRequest.costImpact}}</strong></h4></li>
+						<li><h4>Invoice No. : <strong class="blue">{{spotBuyReport.report.invoiceNumber}}</strong></h4></li>
+						<li><h4>Distributor Report : <strong class="blue">{{spotBuyReport.report.distributorReport}}</strong>
+							<i class="minia-icon-download green cursor-pointer" ng-if="spotBuyReport.report.distributorReport === 'Yes'" ng-click="spotBuyReport.downloadFile(spotBuyReport.report.distributorReportPath)" title="{{spotBuyReport.report.distributorReportPath}}"></i></h4></li>
+						<li><h4>Lot Code / Date Code Remark : <strong class="blue">{{spotBuyReport.report.lotCodeRemark}}</strong></h4></li>
+						<li><h4>Quantity Remark : <strong class="blue">{{spotBuyReport.report.quantityRemark}}</strong></h4></li>
+						<li><h4>MPN  as per PSS : <strong class="blue">{{spotBuyReport.report.spotBuyRequest.manufacturingPart.number}}</strong></h4></li>
+						<li><h4>Received MPN : <strong class="blue">{{spotBuyReport.report.manufacturingPartNumber}}</strong></h4></li>
+					</ul>
+				</div>
+			</div>
+			<div class="row" ng-if="spotBuyReport.isVisibleEdit">
+				<div class="col-sm-12">
+					<button type="button" class="btn btn-info marginB10" ng-click="spotBuyReport.editDetail()">Edit</button>
+				</div>
+			</div>
+	 		 <div class="row" ng-if="spotBuyReport.isVisibleExport">
+				<div class="col-sm-12">
+					<button class="btn btn-success btn-sm margin-bottom10" type="button" ng-click="spotBuyReport.downloadReport()"><span class="icomoon-icon-file-excel" aria-hidden="true"></span> Download Excel Report</button>
+					<button class="btn btn-success btn-sm margin-bottom10" type="button" ng-click="spotBuyReport.downloadPdfReport()"><span class="icomoon-icon-file-pdf" aria-hidden="true"></span> Download PDF Report</button>
+				</div>
+	 		 </div>
+			<div class="clear"></div>
+			<div class="row">
+				<div class="scroll-reviwdiv">
+					<div class="col-sm-12">
+						<uib-tabset active="active">
+							<uib-tab index="$index" ng-repeat="tab in tabs" select="currentTabClick(tab.title)" heading="{{tab.title}}"
+							 disable="tab.disabled">
+								<div class="scroll-report-div">
+									<table class="table table-responsive">
+										<thead>
+											<tr class="table-bordered">
+												<th>S.No</th>
+												<th>Sample Attribute / Variable</th>
+												<th>Specs / Data</th>
+												<th>Criteria / Tolerance</th>
+												<th>Golden Image</th>
+												<!-- <th>Observations</th> -->
+												<th ng-repeat="n in [] | range: spotBuyReport.observationsLength">Sample {{$index+1}}</th>
+												<th>Attachment</th>
+												<th>Result</th>
+												<th ng-if="spotBuyReport.isVisibleEdit"></th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr ng-repeat="data in tab.content track by $index">
+												<td>{{$index+1}}</td>
+												<td>{{data.question.sampleAttribute}}</td>
+												<td><pre class="question-text">{{data.question.questionText ? data.question.questionText : data.questionSpecs}}</pre></td>
+												<td>{{data.question.tolerance ? data.question.tolerance : data.questionTolerance}}</td>
+												<td>
+													<div class="inptndrem cursor-pointer">
+														<img class="inptndrem" ng-click="spotBuyReport.openLightboxModal(data.question.imgUrl)" ng-src="{{data.question.imgUrl}}"
+															fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png" src="{{data.question.imgUrl}}" />
+														 <img ng-if="!data.question.imgUrl" alt="No Image Available" src="assets/images/no-image-available.png">
+													</div>
+												</td>
+												<!-- <td><a ng-if="data.observations.length > 0" ng-click="spotBuyReport.viewObservationsList($index)">View Observations</a></td> -->
+												<td ng-repeat="n in [] | range: spotBuyReport.observationsLength">
+													<div ng-if="data.observations[$index]">
+														<img ng-if="data.observations[$index].imgUrl" class="inptndrem cursor-pointer" ng-src="{{data.observations[$index].imgUrl}}"
+															ng-click="spotBuyReport.openLightboxModal(data.observations[$index].imgUrl)"
+															fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png" />
+														<br>{{data.observations[$index].observation}}
+													</div>
+												</td>
+												<td>
+													<i class="minia-icon-download green cursor-pointer" ng-if="data.attachment" ng-click="spotBuyReport.downloadFile(data.attachment)" title="{{data.attachment}}"></i>
+												</td>
+												<td>
+													<img ng-if="data.result=='OK'" class="pass-img" src="assets/images/passed.png" />
+													<img ng-if="data.result=='Defect'" class="pass-img cursor-pointer" ng-click="spotBuyReport.viewDefectDetail(data.id)" src="assets/images/defect.png" />
+													<img ng-if="data.result=='Resolved'" class="pass-img cursor-pointer" ng-click="spotBuyReport.viewDefectDetail(data.id)" src="assets/images/resolved.png" />
+													<img ng-if="data.result=='NA'" class="pass-img cursor-pointer" src="assets/images/na.png"
+														ng-bootbox-title="Not Applicable Reason" ng-bootbox-custom-dialog="{{data.notApplicableReason}}" ng-bootbox-buttons="{ main: { label: 'OK', className: 'btn-primary', callback: function() }}" />
+													<br>{{data.inspectedBy.firstName}} {{data.inspectedBy.lastName}}
+												</td>
+												<td ng-if="spotBuyReport.isVisibleEdit"><a ng-click="spotBuyReport.editAnswer(data.id)">Edit</a></td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</uib-tab>
+						</uib-tabset>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="col-lg-12 text-right">
+						<button class="btn btn-info" type="button" ng-if="spotBuyReport.isVisibleNotes" ng-click="spotBuyReport.viewNotessList()">View Notes</button>
+						<button class="btn btn-success" type="button" ng-if="spotBuyReport.isVisibleApprove" ng-click="spotBuyReport.approveSpotBuy()">Approve</button>
+						<button class="btn btn-danger" type="button" ng-if="spotBuyReport.isVisibleReject" ng-click="spotBuyReport.rejectSpotBuy()">Reject</button>
+						<button class="btn btn-success" type="button" ng-if="spotBuyReport.isVisibleEdit" ng-click="spotBuyReport.reSubmit()">Re Submit</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

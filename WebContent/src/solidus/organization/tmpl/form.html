@@ -1,0 +1,154 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Organization</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='organizationForm' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<form name="organizationForm.form" ng-model="organizationForm.organization" ng-submit="organizationForm.submit()">
+			<div class="row">
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Name</label>
+						<input type="text" ng-model="organizationForm.organization.name" maxlength="100"
+							class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Contact Person Name</label>
+						<input type="text" ng-model="organizationForm.organization.contactPersonName" maxlength="100"
+							class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Email</label>
+						<input type="text" ng-model="organizationForm.organization.email" maxlength="100"
+							class="form-control">
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Mobile</label>
+						<input type="text" ng-model="organizationForm.organization.mobile" maxlength="10"
+							class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label">Other Number</label>
+						<input type="text" ng-model="organizationForm.organization.otherContactNumber" maxlength="10"
+							class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Address Line1</label>
+						<input type="text" ng-model="organizationForm.organization.addressLine1" maxlength="100"
+							class="form-control">
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label">Address Line2</label>
+						<input type="text" ng-model="organizationForm.organization.addressLine2" maxlength="100"
+							class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Area</label>
+						<input type="text" ng-model="organizationForm.organization.area" maxlength="100"
+							class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Zip Code</label>
+						<input type="text" ng-model="organizationForm.organization.zipCode" maxlength="6"
+							class="form-control">
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">Country</label>
+						<select ng-model="organizationForm.organization.country.id"
+							ng-change="organizationForm.changeCountry()"
+							ng-options="country.id as country.name for country in organizationForm.countries"
+							class="form-control">
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">State</label>
+						<select ng-model="organizationForm.organization.state.id"
+							ng-change="organizationForm.changeState()"
+							ng-options="state.id as state.name for state in organizationForm.states"
+							class="form-control">
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label required">City</label>
+						<select ng-model="organizationForm.organization.city.id"
+							ng-options="city.id as city.name for city in organizationForm.cities" class="form-control">
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label">Color</label>
+						<color-picker ng-model="organizationForm.organization.themeColor" options="organizationForm.options">
+						</color-picker>
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label">Logo</label><br>
+						<div class="uploader uploader-full"><input type="file" accept="image/*"
+								title="{{organizationForm.organization.logoPath}}" file-model="logoPath"
+								name="fileinput"><span class="filename newfile" id="file-name"
+								style="-moz-user-select: none;">{{organizationForm.organization.logoPath}}</span>
+								<span class="action" style="-moz-user-select: none;">Choose File</span></div>
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group">
+						<label class="control-label">Environment Type</label>
+						<input type="text" ng-model="organizationForm.organization.environmentType" maxlength="100"
+							class="form-control" >
+					</div>
+				</div>
+			</div>
+
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="submit">Submit</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

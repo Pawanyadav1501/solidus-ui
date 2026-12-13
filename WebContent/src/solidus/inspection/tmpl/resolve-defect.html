@@ -1,0 +1,149 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Resolve Defect</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='resolveDefect' && errors.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+		</div>
+		<form name="resolveDefect.form" ng-model="resolveDefect.resolve" ng-submit="resolveDefect.save()">
+			<div class="divider"></div>
+			<div class="divider"></div>
+			<div id="uploadProfilePicDiv">
+				<div class="row" ng-if="resolveDefect.defect.question.choice">
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="col-sm-12">Picture</div>
+						<div class="col-sm-12">
+							<img ng-if="resolveDefect.defect.imageUrl" class="inptndrem margin-bottom10" src="{{resolveDefect.defect.imageUrl}}"
+									ng-click="resolveDefect.openLightboxModal(resolveDefect.defect.imageUrl)" ng-src="{{resolveDefect.defect.imageUrl}}"
+									loading-src="assets/images/loading-image.png" fallback-src="assets/images/image-not-found.png">
+							<img ng-if="!resolveDefect.defect.imageUrl" alt="No Image Available" src="assets/images/no-image-available.png">
+						</div>
+					</div>
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Category</label>
+							<p>{{resolveDefect.defect.defectCategory}}</p>
+						</div>
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Defect </label>
+							<p>{{resolveDefect.defect.defectNote}}
+								<span ng-if="resolveDefect.defect.remarks"> (<span class="blue">Remarks: </span>{{resolveDefect.defect.remarks}})</span></p>
+						</div>
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Defect Description </label>
+							<p>{{resolveDefect.defect.correctionNote}}</p>
+						</div>
+					</div>
+				</div>
+				<div class="row" ng-if="!resolveDefect.defect.question.choice">
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="form-group ">
+							<label class="control-label">{{main.environment.type === 'VND_TTN' ? 'Specs' : 'Expected value'}}: </label>
+							<p>{{resolveDefect.defect.question.expectedValue}} {{resolveDefect.defect.question.unit}}</p>
+						</div>
+						<div ng-if="resolveDefect.observation" class="form-group">
+							<label class="control-label">Observed Value: </label>
+							<div ng-repeat="observedValue in resolveDefect.observation">
+           					  <p>{{observedValue}} {{resolveDefect.defect.question.unit}}</p>
+        					</div>
+						</div>
+					</div>
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="form-group ">
+							<label class="control-label">Tolerance Limit(+ve):</label>
+							<p>{{resolveDefect.defect.question.positiveLimit}} {{resolveDefect.defect.question.unit}}</p>
+						</div>
+						<div class="form-group ">
+							<label class="control-label">Tolerance Limit(-ve):</label>
+							<p>{{resolveDefect.defect.question.negativeLimit}} {{resolveDefect.defect.question.unit}}</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row" ng-if="resolveDefect.defect.acknowledgementNote">
+				<div class="col-lg-6 col-sm-6 margin-bottom10 margin-top17">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label left">Acknowledgement Note : </label>
+						<p class="left"> {{resolveDefect.defect.acknowledgementNote}}</p>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label" ng-class="main.environment.type !== 'VND_TTN' ? 'required' : null" >Corrected By</label>
+						<input type="text" maxlength="100" ng-model="resolveDefect.resolve.inspectedBy" class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label" ng-class="main.environment.type !== 'VND_TTN' ? 'required' : null" >Reviewed By</label>
+						<input type="text" maxlength="100" ng-model="resolveDefect.resolve.reviewedBy" class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label" ng-class="main.environment.type !== 'VND_TTN' ? 'required' : null" >Containment Action</label>
+						<input type="text" maxlength="255" ng-model="resolveDefect.resolve.resolvedNote" class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label" ng-class="main.environment.type !== 'VND_TTN' ? 'required' : null" >Root Cause</label>
+						<input type="text" maxlength="255" ng-model="resolveDefect.resolve.rootCause" class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label" ng-class="main.environment.type !== 'VND_TTN' ? 'required' : null" >Corrective Action</label>
+						<input type="text" maxlength="255" ng-model="resolveDefect.resolve.correctiveAction" class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label" ng-class="main.environment.type !== 'VND_TTN' ? 'required' : null" >Preventive Action</label>
+						<input type="text" maxlength="255" ng-model="resolveDefect.resolve.preventiveAction" class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label" ng-class="main.environment.type === 'SE_VDD' ? 'required' : null" >Defect Owner</label>
+						<input type="text" maxlength="255" ng-model="resolveDefect.resolve.defectOwnerName" class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label" ng-class="main.environment.type === 'SE_VDD' ? 'required' : null" >Rework Time (in minutes)</label>
+						<input type="number" maxlength="255" ng-model="resolveDefect.resolve.reworkTime" class="form-control" min="0">
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Corrected value</label>
+						<input type="number" maxlength="255" ng-model="resolveDefect.resolve.correctedValue" class="form-control" min="0" ng-pattern="/^[0-9]+(\.[0-9]{1,2})?$/" step="0.01">
+					</div>
+				</div>
+				<div ng-if="main.environment.type === 'VND_TTN'" class="col-lg-6 col-sm-6">
+					<label class="control-label">Verdict</label>
+					<select ng-model="resolveDefect.resolve.actionCriteria" class="form-control"
+						ng-options="option.value as option.label for option in resolveDefect.actionTypes">
+					</select>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="col-lg-12 text-right">
+						<button class="btn btn-info" type="button" ng-click="resolveDefect.save()">Save changes</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

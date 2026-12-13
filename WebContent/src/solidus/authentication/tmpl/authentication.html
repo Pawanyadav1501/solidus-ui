@@ -1,0 +1,116 @@
+<html>
+<head>
+<style>
+	body{
+  margin:0;
+}
+
+#background{
+  display:block;
+  position:fixed;
+  width:100%;
+  height:100%;
+  background-color: #ffffff;
+}
+
+#logocontainer{
+  display:block;
+  position:fixed;
+  top:50%;
+  left:50%;
+  width:34vh;
+  height:34vh;
+  margin-left:-17vh;
+  margin-top:-17vh;
+  overflow:hidden;
+  transition:background-color 500ms;
+  cursor:pointer;
+}
+
+#pelogo{
+  display: block;
+  position: absolute;
+  left: 2vh;
+  top: 2vh;
+  width: 30vh;
+  height: 30vh;
+  background: #FFFFFF;
+  background-size: contain;
+  font-family: Trebuchet MS, sans-serif;
+  font-size: 20vh;
+  font-weight: bold;
+  color: #3ebffa;
+  text-align: center;
+  line-height: 30vh;
+}
+
+#pelogo img { width:80%; margin: 0;}
+
+
+.loader{
+  display:block;
+  position:absolute;
+  background-color:#7bd36d;
+}
+
+.para-cont { position:relative; text-align:center;margin: 14em 0 0 0;}
+.para-cont p{ font-size:16px; color: #ea0808; font-family:Arial, Helvetica, sans-serif;}
+.para-cont p a{ font-size:16px; color: #000000; font-family:Arial, Helvetica, sans-serif;}
+/*Pretty complex animation, so each side needs its own @keyframes.*/
+
+@keyframes slide1{
+  50%{width:32vh; margin-left:0;}
+  100%{margin-left:32vh;}
+}
+
+@keyframes slide2{
+  50%{height:32vh; margin-top:0;}
+  100%{margin-top:32vh;}
+}
+
+@keyframes slide3{
+  50%{width:32vh; margin-right:0;}
+  100%{margin-right:32vh;}
+}
+
+@keyframes slide4{
+  50%{height:32vh; margin-bottom:0}
+  100%{margin-bottom:32vh;}
+}
+</style>
+
+<script>
+/*
+*   A simple loading icon based on my 
+*   own logo that I use for reddit and
+*   GitHub. Made entirely with CSS components
+*   with no external resources. Click the
+*   loader to view the original logo.
+*
+*   Yes, it's based on the Photoshop logo.
+*/
+
+var full=false;
+
+function fill(){
+  full=!full;
+  document.getElementById("logocontainer").style.backgroundColor=full?"#3ebffa":"transparent";
+}
+</script>
+
+</head>
+  <body>
+    <div id=""></div>
+    <div id="logocontainer" style="display: none;" onclick=fill()>
+      <div id="pelogo"><img src="assets/images/qdisc_loader.png"></div>
+      <div class="loader" style="left:2vh; top:0; height:2vh; width:0; animation:slide1 1s linear forwards infinite"></div>
+      <div class="loader" style="right:0; top:2vh; width:2vh; height:0; animation:slide2 1s linear forwards infinite; animation-delay:0.5s"></div>
+      <div class="loader" style="right:2vh; bottom:0; height:2vh; width:0; animation:slide3 1s linear forwards infinite"></div>
+      <div class="loader" style="left:0; bottom:2vh; width:2vh; height:0; animation:slide4 1s linear forwards infinite; animation-delay:0.5s"></div>
+    </div>
+    <div id="invalid" style="display: none;" class="para-cont col-md-6">
+		<p>{{authentication.error}}</p>
+		<p><a ng-click="authentication.backButton()" href="#">Back to Login</a></p>
+	</div>
+  </body>
+</html>

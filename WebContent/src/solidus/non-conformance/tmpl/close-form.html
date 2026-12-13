@@ -1,0 +1,74 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Non Conformance Resolve</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="closeForm.form" ng-model="closeForm.nonConformance" ng-submit="closeForm.closeNC()">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='closeForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+			</div>
+			<div class="row">
+				<div class="col-sm-6">
+					<ul class="list-unstyled">
+						<li><h4>Category : <strong class="blue">{{closeForm.nonConformance.category}}</strong></h4></li>
+						<li><h4>Stage : <strong class="blue">{{closeForm.nonConformance.ncStage.name}}</strong></h4></li>
+						<li><h4>Department : <strong class="blue">{{closeForm.nonConformance.department.name}}</strong></h4></li>
+						<li><h4>Raised By : <strong class="blue">{{closeForm.nonConformance.raisedBy.firstName}}
+								{{closeForm.nonConformance.raisedBy.lastName}}</strong></h4></li>
+						<li><h4>Target Date : <strong class="blue">{{closeForm.nonConformance.targetDate | date: 'dd-MM-yyyy'}}</strong></h4></li>
+						<li><h4>Containment Action : <strong class="blue">{{closeForm.nonConformance.containingAction}}</strong></h4></li>
+						<li><h4>Corrective Action : <strong class="blue">{{closeForm.nonConformance.correctiveAction}}</strong></h4></li>
+						<li><h4>Type : <strong class="blue">{{closeForm.nonConformance.type}}</strong></h4></li>
+						<li ng-if="closeForm.nonConformance.shift">
+							<h4>Shift : <strong class="blue">{{closeForm.nonConformance.shift.name}}</strong></h4>
+						</li>
+						<li ng-repeat="nonConformanceNote in closeForm.nonConformance.nonConformanceNotes track by $index">
+							<h4>Comment - {{$index+1}} :
+								<strong class="blue">{{nonConformanceNote.note}} - By {{nonConformanceNote.performer.firstName}}
+									{{nonConformanceNote.performer.lastName}}</strong></h4>
+						</li>
+					</ul>
+				</div>
+				<div class="col-sm-6">
+					<ul class="list-unstyled">
+						<li><h4>NC group : <strong class="blue">{{closeForm.nonConformance.defectGroup.name}}</strong></h4></li>
+						<li><h4>Model Number : <strong class="blue">{{closeForm.nonConformance.modelNumber}}</strong></h4></li>
+						<li><h4>Description : <strong class="blue">{{closeForm.nonConformance.description}}</strong></h4></li>
+						<li><h4>Responsible PersonName : <strong class="blue">{{closeForm.nonConformance.responsiblePersonName}}</strong></h4></li>
+						<li><h4>Status : <strong class="blue">{{closeForm.nonConformance.status}}</strong></h4></li>
+						<li><h4>Root Cause : <strong class="blue">{{closeForm.nonConformance.rootCause}}</strong></h4></li>
+						<li><h4>Preventive Action : <strong class="blue">{{closeForm.nonConformance.preventiveAction}}</strong></h4></li>
+						<li><h4>Image : <strong class="blue">
+							<img ng-if="closeForm.nonConformance.answer.imgPath" ng-click="closeForm.openLightboxModal(closeForm.nonConformance.answer.imgPath)" src="{{closeForm.nonConformance.answer.imgPath}}"
+								class="cursor-pointer inptndrem" ng-src="{{closeForm.nonConformance.answer.imgPath}}" fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png" />
+							<img ng-if="closeForm.nonConformance.id && !closeForm.nonConformance.answer.imgPath" class="inptndrem" alt="No Image Available" src="assets/images/no-image-available.png"></strong></h4>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="clear"></div>
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label for="textarea2" class="control-label">Comment<span class="red">*</span></label>
+						<textarea maxlength="1000" id="textarea2" ng-model="closeForm.nonConformanceForm.note" rows="4" class="form-control limit uniform"></textarea>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-danger" type="button" ng-click="closeForm.reject()">Reject NC</button>
+						<button class="btn btn-info" type="button" ng-click="closeForm.closeNC()">Close NC</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

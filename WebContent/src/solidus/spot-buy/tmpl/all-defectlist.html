@@ -1,0 +1,60 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">All Defects</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="currentChecklist.form" ng-model="allSpotBuyDefectList.checkList">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='allSpotBuyDefectList' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="row">
+				<div class="scroll-reviwdiv">
+					<div class="col-sm-12">
+						<table class="table table-responsive table-bordered">
+							<thead>
+								<tr class="table-bordered">
+									<th>Number </th>
+									<th>Sample Attribute / Variable</th>
+									<th>Specs / Data</th>
+									<th>Criteria / Tolerance</th>
+									<th>Defect</th>
+									<th>Defect Description</th>
+									<th>Defect Image</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr ng-repeat="data in allSpotBuyDefectList.defects track by $index">
+									<td>{{$index+1}}</td>
+									<td>{{data.question.sampleAttribute}}</td>
+									<td><pre class="question-text">{{data.question.questionText ? data.question.questionText : data.questionSpecs}}</pre></td>
+									<td>{{data.question.tolerance ? data.question.tolerance : data.questionTolerance}}</td>
+									<td>{{data.defect.name}}</td>
+									<td>{{data.defectNote}}</td>
+									<td>
+										<div ng-if="data.question.choice" class="inptndrem cursor-pointer">
+											<img class="inptndrem" ng-click="allSpotBuyDefectList.openLightboxModal(data.imageUrl)" src="{{data.imageUrl}}" />
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="col-lg-12 text-right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

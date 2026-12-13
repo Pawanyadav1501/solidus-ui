@@ -1,0 +1,32 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Pre Inspection</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='preInspectionChoiceForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors track by $index">{{error}}</li></ul></div>
+ 		 <form name="preInspectionChoiceForm.form" ng-model="preInspectionChoiceForm.assignAssembly" ng-submit="preInspectionChoiceForm.save()">
+ 		  <div class="row">
+ 		    <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Choose an option <span class="red">*</span></label>
+				<select  id="productList"  ng-model="preInspectionChoiceForm.assignAssembly.assignAssembly" ng-options="assignAssembly as assignAssembly.name for assignAssembly in preInspectionChoiceForm.assignAssemblies" class="form-control">
+				</select>
+			 </div>
+ 		   </div>
+ 		  </div>
+       	  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-offset-7 col-lg-7">
+					<button class="btn btn-info" type="submit">Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+      </form>
+	</div>
+</div>

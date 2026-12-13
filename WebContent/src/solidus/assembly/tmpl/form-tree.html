@@ -1,0 +1,75 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Sub Assembly</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='assemblyForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <form name="assemblyForm.form" ng-model="assemblyForm.assembly" >
+ 		   <div class="row">
+ 		    <div class="col-lg-6 col-sm-6">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Sub Assembly Name<span class="red">*</span></label>
+				 <input type="text" ng-model="assemblyForm.assembly.name" class="form-control">
+			  </div>
+		    </div>
+		    <div class="col-lg-6 col-sm-6">
+			  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Product Family<span class="red">*</span></label>
+				 <select ng-model="assemblyForm.assembly.product.id" ng-change="assemblyForm.changeProductFamily()" ng-options="product.id as product.name for product in assemblyForm.products" class="form-control">
+				 </select>
+			  </div>
+ 		    </div>
+ 		   </div>
+ 		   <div class="row">
+ 		   <div class="col-lg-6 col-sm-6">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">{{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' ? 'Part Code' : 'Model Number'}}<span class="red">*</span></label>
+				 <input type="text" ng-model="assemblyForm.assembly.drawingNumber"  class="form-control">
+			  </div>
+		    </div>
+ 		    <div class="col-lg-6 col-sm-6">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Check List Revision</label>
+				 <input type="text" ng-model="assemblyForm.assembly.revisionNumber"  class="form-control">
+			  </div>
+		    </div>
+ 		   </div>
+ 		   <div class="row">
+ 		   <div class="col-lg-6 col-sm-6">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Serial Number Length</label>
+				 <input type="text" ng-model="assemblyForm.assembly.serialNumberLength" maxlength="2" class="form-control">
+			  </div>
+		    </div>
+		    <div class="col-lg-6 col-sm-6" ng-show="parentDiv">
+			  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Parent</label>
+				 <select ng-model="assemblyForm.assembly.parent.id" ng-change="assemblyForm.changeAssembly()" ng-options="assembly.id as assembly.name for assembly in assemblyForm.assemblies" class="form-control">
+				 </select>
+			  </div>
+ 		    </div>
+		    </div>
+ 		   <div class="row">
+ 		      <div class="col-lg-6 col-sm-6" ng-show="assemblyForm.isSubAssembly">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Inspection Round<span class="red">*</span></label>
+				 <div ng-dropdown-multiselect="" options="assemblyForm.inspectionrounds" selected-model="assemblyForm.assembly.inspectionRounds" extra-settings="assemblyForm.inspectionroundsettings"></div>
+			  </div>
+		    </div>
+ 		   </div>
+       	  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-offset-8 col-lg-4">
+					<button class="btn btn-info" ng-click="assemblyForm.submitTree()" type="button">Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+      </form>
+	</div>
+</div>

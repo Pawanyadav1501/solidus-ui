@@ -1,0 +1,118 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Final inspection check sheet</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="reportUncompletedInspection.form" ng-model="reportUncompletedInspection.review" ng-submit="reportUncompletedInspection.save()">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='reportUncompletedInspection' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+			</div>
+			<div class="row">
+				<div class="col-sm-4">
+					<ul class="list-unstyled">
+						<li><h4>Date : <strong class="blue">{{reportUncompletedInspection.review.date | date:"dd-MM-yyyy h:mm a"}}</strong></h4></li>
+						<li><h4>Inspection Number : <strong class="blue">{{reportUncompletedInspection.review.number}}</strong></h4></li>
+						<li ng-if="reportUncompletedInspection.review.jobOrderNumber"><h4>JO Number : <strong class="blue">{{reportUncompletedInspection.review.jobOrderNumber}}</strong></h4></li>
+						<li ng-if="reportUncompletedInspection.review.customerName"><h4>Customer Name : <strong class="blue">{{reportUncompletedInspection.review.customerName}}</strong></h4></li>
+						<li><h4>Inspection Duration : <strong class="blue">{{reportUncompletedInspection.review.formatedTime}}</strong></h4></li>
+					</ul>
+				</div>
+				<div class="col-sm-4">
+					<ul class="list-unstyled">
+						<li><h4>{{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' ? 'Part Code' : 'Model Number'}}: <strong class="blue">{{reportUncompletedInspection.review.modelNumber}}</strong></h4></li>
+						<li><h4>Product Family : <strong class="blue">{{reportUncompletedInspection.review.assignAssembly.product.name}}</strong></h4></li>
+						<li ng-if="reportUncompletedInspection.review.quantity"><h4>Quantity : <strong class="blue">{{reportUncompletedInspection.review.quantity}}</strong></h4></li>
+					</ul>
+				</div>
+				<div class="col-sm-4">
+					<ul class="list-unstyled">
+						<li><h4>{{main.environment.type === 'VND' ? 'Job Card No./Batch No.' : 'Serial Number'}} : <strong class="blue">{{reportUncompletedInspection.review.serialNumber}}</strong></h4></li>
+						<li><h4>Sub Assembly Name : <strong class="blue">{{reportUncompletedInspection.review.assignAssembly.assembly.name}}</strong></h4></li>
+						<li ng-if="reportUncompletedInspection.review.upsNumber"><h4>No.of Ups : <strong class="blue">{{reportUncompletedInspection.review.upsNumber}}</strong></h4></li>
+					</ul>
+				</div>
+			</div>
+			<div class="clear"></div>
+			<div class="row">
+				<div class="scroll-reviwdiv">
+					<div class="col-sm-12">
+						<uib-tabset active="active">
+							<uib-tab index="$index" ng-repeat="tab in tabs" select="reportUncompletedInspection.onTabSelect($index)" heading="{{tab.title}}">
+								<div class="scroll-report-div">
+									<table class="table table-responsive">
+										<thead>
+											<tr class="table-bordered">
+												<th>S.No</th>
+												<th>Check Point</th>
+												<th>Criteria/Specs Image</th>
+												<th ng-repeat="inspectionround in tab.content.inspectionRounds track by $index">Observations
+													<span ng-if="inspectionround.name">({{inspectionround.name}})</span>
+												</th>
+												<th ng-repeat="inspectionround in tab.content.inspectionRounds track by $index">OK Image
+													<span ng-if="inspectionround.name">({{inspectionround.name}})</span>
+												</th>
+												<th ng-repeat="inspectionround in tab.content.inspectionRounds track by $index">Attachment
+													<span ng-if="inspectionround.name">({{inspectionround.name}})</span>
+												</th>
+												<th ng-repeat="inspectionround in tab.content.inspectionRounds track by $index">Result
+													<span ng-if="inspectionround.name">({{inspectionround.name}})</span>
+												</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr ng-repeat="data in tab.content.stageInspectionQuestions track by $index">
+												<td>{{$index+1}}</td>
+												<td>{{data.question.questionText}}</td>
+												<td>
+													<div class="inptndrem cursor-pointer">
+														<img class="inptndrem" ng-click="reportUncompletedInspection.openLightboxModal(data.question.imgUrl)" ng-src="{{data.question.imgUrl}}"
+															 fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png" src="{{data.question.imgUrl}}" />
+														 <img ng-if="!data.question.imgUrl" alt="No Image Available" src="assets/images/no-image-available.png">
+													</div>
+												</td>
+												<td ng-repeat="stageInspectionAnswer in data.stageInspectionAnswers track by $index">
+													<a ng-if="stageInspectionAnswer.answer.observations.length > 0" class="cursor-pointer" ng-click="reportUncompletedInspection.viewObservationsList(stageInspectionAnswer.answer.observations)">View Observations</a><br>
+													{{stageInspectionAnswer.answer.answerText}}<br>
+													<span ng-if="!data.question.choice && stageInspectionAnswer.answer.observedValue">
+														<strong class="blue">Observed Value:</strong> {{stageInspectionAnswer.answer.observedValue}} {{data.question.unit}}</span>
+												</td>
+												<td ng-repeat="stageInspectionAnswer in data.stageInspectionAnswers track by $index">
+													<img class="inptndrem cursor-pointer" ng-if="stageInspectionAnswer.answer.imgUrl" ng-click="reportUncompletedInspection.openLightboxModal(stageInspectionAnswer.answer.imgUrl)"
+														 ng-src="{{stageInspectionAnswer.answer.imgUrl}}" fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png"/>
+												</td>
+												<td ng-repeat="stageInspectionAnswer in data.stageInspectionAnswers track by $index">
+													<i class="minia-icon-download green cursor-pointer" ng-if="stageInspectionAnswer.answer.attachment" ng-click="reportUncompletedInspection.downloadFile(stageInspectionAnswer.answer.attachment)" title="{{stageInspectionAnswer.answer.attachment}}"></i>
+												</td>
+												<td ng-repeat="stageInspectionAnswer in data.stageInspectionAnswers track by $index">
+													<img ng-if="stageInspectionAnswer.answer.result=='OK'" class="pass-img" src="assets/images/passed.png" />
+													<img ng-if="stageInspectionAnswer.answer.result=='Defect'" class="pass-img cursor-pointer" ng-click="reportUncompletedInspection.resolveDefect(stageInspectionAnswer.answer.id)"
+														 src="assets/images/defect.png" />
+													<img ng-if="stageInspectionAnswer.answer.result=='Resolved'" class="pass-img cursor-pointer" ng-click="reportUncompletedInspection.viewDefectDetail(stageInspectionAnswer.answer.id)"
+														 src="assets/images/resolved.png" />
+													<img ng-if="stageInspectionAnswer.answer.result=='NA'" class="pass-img cursor-pointer" src="assets/images/na.png" ng-bootbox-title="Not Applicable Reason" ng-bootbox-custom-dialog="{{stageInspectionAnswer.answer.notApplicableReason}}" ng-bootbox-buttons="{ main: { label: 'OK', className: 'btn-primary', callback: function() }}" />	 
+													<br>{{stageInspectionAnswer.answer.answeredBy.firstName}} {{stageInspectionAnswer.answer.answeredBy.lastName}}
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</uib-tab>
+						</uib-tabset>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="col-lg-12">
+						<button class="btn btn-default right" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

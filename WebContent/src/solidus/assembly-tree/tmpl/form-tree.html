@@ -1,0 +1,53 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Assembly</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='assemblyTreeForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <form name="assemblyTreeForm.form" ng-model="assemblyTreeForm.assembly" ng-submit="assemblyTreeForm.submit()">
+ 		   <div class="row">
+ 		    <div class="col-lg-6 col-sm-6">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Name<span class="red">*</span></label>
+				 <input type="text" ng-model="assemblyTreeForm.assembly.name" class="form-control">
+			  </div>
+		    </div>
+		    <div class="col-lg-6 col-sm-6">
+			  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Product<span class="red">*</span></label>
+				 <select ng-model="assemblyTreeForm.assembly.product.id" ng-options="product.id as product.name for product in assemblyTreeForm.products" class="form-control">
+				 </select>
+			  </div>
+ 		    </div>
+ 		   </div>
+ 		   <div class="row">
+ 		    <!-- <div class="col-lg-6 col-sm-6">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Number Of Stage<span class="red">*</span></label>
+				 <input type="text" ng-model="assemblyTreeForm.assembly.numberOfStages"  class="form-control">
+			  </div>
+		    </div> -->
+		    <div class="col-lg-6 col-sm-6" ng-show="parentDiv">
+			  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Parent</label>
+				 <select ng-model="assemblyTreeForm.assembly.parent.id" ng-options="assembly.id as assembly.name for assembly in assemblyTreeForm.assemblies" class="form-control">
+				 </select>
+			  </div>
+ 		    </div>
+ 		   </div>
+       	  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-offset-8 col-lg-4">
+					<button class="btn btn-info" type="submit">Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+      </form>
+	</div>
+</div>

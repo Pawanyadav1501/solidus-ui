@@ -1,0 +1,61 @@
+<div class="heading">
+	<h3>Organization Admin</h3>                    
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Organization Admin</li>
+   </ul>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+   <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+      <div class="panel panel-default gradient">
+        <div class="panel-heading"> <h4 class="clearfix"><span class="left">Filters</span></h4></div>
+        <div class="panel-body clearfix">
+         <div class="row">
+         	<div class="col-sm-3">
+         	<div class="form-group ">
+				<input type="text" ng-model="organizationAdminList.nameSearchQuery" ng-change="organizationAdminList.nameSearchTable()" placeholder="Name" class="form-control">
+			</div>
+			</div>
+			<div class="col-sm-3">
+			<div class="form-group ">
+				<input type="text" ng-model="organizationAdminList.emailSearchQuery" ng-change="organizationAdminList.emailSearchTable()" placeholder="Email" class="form-control">
+			</div>
+			</div>
+			<div class="col-sm-3">
+			<div class="form-group ">
+				<input type="text" ng-model="organizationAdminList.mobileSearchQuery" ng-change="organizationAdminList.mobileSearchTable()" placeholder="Mobile" class="form-control">
+			</div>
+			</div>
+         	<div class="col-sm-3">
+	         	<div class="form-group ">
+					<input type="text" ng-model="organizationAdminList.organizationSearchQuery" ng-change="organizationAdminList.organizationSearchTable()" placeholder="Organization" class="form-control">
+				</div>
+			</div>
+		</div>
+       </div>
+      </div>
+  </div>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+      <div class="panel panel-default gradient">
+       <div class="panel-heading">
+        	 <h4 class="clearfix">
+          	   <span class="left">Organization Admin</span>
+               <form class="panel-form right">
+                  <button class="btn btn-info btn-xs" type="button" ng-click="organizationAdminList.saveOrUpdate(null)"><span class="icomoon-icon-plus" aria-hidden="true"></span>&nbsp;&nbsp; New&nbsp;&nbsp;</button>
+               </form>
+        	</h4>
+       </div>
+        <div class="panel-body noPad clearfix table-responsive">
+        	<table class="dynamicTable display table table-bordered" datatable="" dt-options="organizationAdminList.dtOptions" dt-columns="organizationAdminList.dtColumns" dt-instance="organizationAdminList.dtInstanceCallback"></table>
+        </div>
+
+      </div>
+	</div>
+</div>

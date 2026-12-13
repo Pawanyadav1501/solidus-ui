@@ -1,0 +1,56 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">Defect Team</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='defectTeamForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<form name="defectTeamForm.form" ng-model="defectTeamForm.defectTeam" ng-submit="defectTeamForm.submit()">
+				<div class="row">
+					<!-- <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Department<span class="red">*</span></label>
+				<select ng-model="defectTeamForm.defectTeam.department.id"  ng-options="department.id as department.name for department in defectTeamForm.departments" class="form-control">
+				 </select>
+			 </div>
+ 		   </div> -->
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Name
+								<span class="red">*</span>
+							</label>
+							<input type="text" ng-model="defectTeamForm.defectTeam.name" class="form-control">
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Member
+								<span class="red">*</span>
+							</label>
+							<div isteven-multi-select input-model="defectTeamForm.appusers" output-model="defectTeamForm.defectTeam.members" button-label="name"
+							 item-label="name" max-label-height="200px" output-properties="id" tick-property="ticked">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit">Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,68 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Batches</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='batchForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <form name="batchForm.form" ng-model="batchForm.batch" ng-submit="batchForm.submit()">
+ 		 <div class="row">
+			<div class="col-lg-6"> 
+				<div class="form-group ">
+					<label for="recipient-name" class="control-label">Assembly<span class="red">*</span></label>
+					<select ng-model="batchForm.batch.assembly.id" ng-options="assembly.id as assembly.name for assembly in batchForm.assemblies" class="form-control">
+					 </select>
+				</div>
+			</div>
+			<div class="col-lg-6"> 
+				<div class="form-group ">
+					<label for="recipient-name" class="control-label">Work Order<span class="red">*</span></label>
+					<select ng-model="batchForm.batch.workOrder.id" ng-options="workOrder.id as workOrder.name for workOrder in batchForm.workOrders" class="form-control">
+					 </select>
+				</div>
+			</div>
+ 		 </div>
+ 		 <div class="row">
+ 		 	<div class="col-sm-6">
+				<div class="form-group ">
+					<label for="recipient-name" class="control-label">Client</label>
+					<select ng-model="batchForm.batch.client.id" ng-options="client.id as client.name for client in batchForm.clients" class="form-control">
+		   			 </select>
+				</div>
+			</div>
+			 <div class="col-sm-6">
+		    	<div class="form-group ">
+					<label for="recipient-name" class="control-label">Batch No.<span class="red">*</span></label>
+					<input type="text" ng-model="batchForm.batch.batchNumber" class="form-control">
+			    </div>
+		    </div>
+		</div>
+		<div class="row">
+		<div class="col-sm-6">
+			<div class="form-group ">
+				<label for="recipient-name" class="control-label">Qty. <span class="red">*</span></label>
+				<input type="text" ng-model="batchForm.batch.quantity" class="form-control">
+			</div>
+		 </div>
+		  <div class="col-sm-6">
+			<div class="form-group ">
+				<label for="recipient-name" class="control-label">Sample size<span class="red">*</span></label>
+				<input type="text" ng-readonly="batchForm.isReadOnlySampleSize == true" ng-model="batchForm.batch.sampleSize" class="form-control">
+			</div>	
+		  </div>
+		</div>
+	     <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-offset-8 col-lg-4">
+					<button class="btn btn-info" type="submit">Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+        </form>
+	</div>
+</div>

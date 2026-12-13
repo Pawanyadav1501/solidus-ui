@@ -1,0 +1,1 @@
+angular.module('Solidus.MigrateData', ['Solidus.Common']);

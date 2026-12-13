@@ -1,0 +1,143 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Spot Buy Request</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="spotBuyRequestDetail.form" ng-model="spotBuyRequestDetail.data" ng-submit="spotBuyRequestDetail.save()">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='spotBuyRequestDetail' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="row">
+				<div class="col-sm-6">
+					<ul class="list-unstyled">
+						<li>
+							<h4>Requested Date : <strong class="blue">{{spotBuyRequestDetail.data.createdOn | date: 'dd-MM-yyyy h:mm a'}}</strong></h4>
+						</li>
+						<li>
+							<h4>Product Name : <strong class="blue">{{spotBuyRequestDetail.data.productName}}</strong></h4>
+						</li>
+						<li>
+							<h4>Part Description : <strong class="blue">{{spotBuyRequestDetail.data.part.description}}</strong></h4>
+						</li>
+						<li>
+							<h4>Star Commodity : <strong class="blue">{{spotBuyRequestDetail.data.commodity.starCommodity}}</strong></h4>
+						</li>
+						<li>
+							<h4>Manufacturer Name : <strong class="blue">{{spotBuyRequestDetail.data.manufacture.name}}</strong></h4>
+						</li>
+						<li>
+							<h4>Lot Code / Date Code : <strong class="blue">{{spotBuyRequestDetail.data.lotCode}}</strong></h4>
+						</li>
+						<li>
+							<h4>Cost Impact : <strong class="blue"> <span ng-bind-html="spotBuyRequestDetail.data.currency"></span> {{spotBuyRequestDetail.data.costImpact}}</strong></h4>
+						</li>
+						<li>
+							<h4>MPN as per PSS : <strong class="blue">{{spotBuyRequestDetail.data.manufacturingPart.number}}</strong></h4>
+						</li>
+						<li ng-if="spotBuyRequestDetail.data.mpnRemark">
+							<h4>MPN Remark : <strong class="blue">{{spotBuyRequestDetail.data.mpnRemark}}</strong></h4>
+						</li>
+						<li ng-if="spotBuyRequestDetail.data.mpnPath"><h4>MPN Attachment (Requested) : <strong class="blue">{{spotBuyRequestDetail.data.mpnPath}}</strong>
+						<i class="minia-icon-download green cursor-pointer" ng-if="spotBuyRequestDetail.data.mpnPath" ng-click="spotBuyRequestDetail.downloadFile(spotBuyRequestDetail.data.mpnPath)" title="{{spotBuyRequestDetail.data.mpnPath}}"></i></h4></li>
+						<li ng-if="spotBuyRequestDetail.data.spotBuyReason">
+							<h4>Reason for SpotBuy : <strong class="blue">{{spotBuyRequestDetail.data.spotBuyReason}}</strong></h4>
+						</li>
+					</ul>
+				</div>
+				<div class="col-sm-6">
+					<ul class="list-unstyled">
+						<li>
+							<h4>Spot Buy Number : <strong class="blue">{{spotBuyRequestDetail.data.spotBuyNumber}}</strong></h4>
+						</li>
+						<li>
+							<h4>Part Number (SE) : <strong class="blue">{{spotBuyRequestDetail.data.part.number}}</strong></h4>
+						</li>
+						<li>
+							<h4>Commodity : <strong class="blue">{{spotBuyRequestDetail.data.commodity.name}}</strong></h4>
+						</li>
+						<li>
+							<h4>Part Category : <strong class="blue">{{spotBuyRequestDetail.data.partCategory.name}}</strong></h4>
+						</li>
+						<li>
+							<h4>Distributor : <strong class="blue">{{spotBuyRequestDetail.data.distributor.name}}</strong></h4>
+						</li>
+						<li>
+							<h4>Request Quantity : <strong class="blue">{{spotBuyRequestDetail.data.requestQuantity}}</strong></h4>
+						</li>
+						<li>
+							<h4>Requester Name : <strong class="blue">{{spotBuyRequestDetail.data.requesterName}}</strong></h4>
+						</li>
+						<li>
+							<h4>MPN available with Supplier : <strong class="blue">{{spotBuyRequestDetail.data.supplierMpn}}</strong></h4>
+						</li>
+						<li ng-if="spotBuyRequestDetail.data.responsiblePersonName">
+							<h4>Responsible Person Name : <strong class="blue">{{spotBuyRequestDetail.data.responsiblePersonName}}</strong></h4>
+						</li>
+						<li ng-if="spotBuyRequestDetail.data.specifyReasonForOther">
+							<h4>Specify Reason For Other : <strong class="blue">{{spotBuyRequestDetail.data.specifyReasonForOther}}</strong></h4>
+						</li>
+						<li ng-if="spotBuyRequestDetail.data.alternatePartManufacturer">
+							<h4>Alternate Part Manufacturer : <strong class="blue">{{spotBuyRequestDetail.data.alternatePartManufacturer}}</strong></h4>
+						</li>
+						<li ng-if="spotBuyRequestDetail.data.spotBuy.mpnPath"><h4>MPN Attachment (Inspected) : <strong class="blue">{{spotBuyRequestDetail.data.spotBuy.mpnPath}}</strong>
+						<i class="minia-icon-download green cursor-pointer" ng-if="spotBuyRequestDetail.data.spotBuy.mpnPath" ng-click="spotBuyRequestDetail.downloadFile(spotBuyRequestDetail.data.spotBuy.mpnPath)" title="{{spotBuyRequestDetail.data.spotBuy.mpnPath}}"></i></h4></li>
+					</ul>
+				</div>
+			</div>
+			<div class="row" ng-if="spotBuyRequestDetail.data.notes.length > 0">
+				<div class="scroll-reviwdiv">
+					<div class="col-sm-12">
+						<a class="mytask-details-btn cursor-pointer" ng-click="showNotes = !showNotes">
+							<span ng-if="!showNotes">Show notes</span>
+							<span ng-if="showNotes">Hide notes</span>
+						</a>
+					</div>
+					<div class="col-sm-12" ng-if="showNotes">
+						<table class="table table-responsive table-bordered">
+							<thead>
+								<tr class="table-bordered">
+									<th>Sr. No.</th>
+									<th>Approval Date</th>
+									<th>Lead Time(in hrs)</th>
+									<th>Note</th>
+									<th>Next Level Responsible Person</th>
+									<th>Action Taken</th>
+									<th>Performed By</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr ng-repeat="data in spotBuyRequestDetail.data.notes track by $index">
+									<td>{{$index+1}}</td>
+									<td>{{data.createdOn}}</td>
+									<td>{{data.leadTime}}</td>
+									<td><span ng-if="data.defect" class="strong"><span class="blue">Defect: </span>{{data.defect.name}}<br></span>{{data.note}}</td>
+									<td>{{data.nextLevelResponsiblePersonName}}</td>
+									<td><span class="item-status {{data.cssClass}}" ng-class="">{{data.actionTaken}}</span></td>
+									<td>{{data.performerName}}</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="button" ng-if="spotBuyRequestDetail.isVisibleUpdate" ng-click="spotBuyRequestDetail.edit()">Edit &amp; Submit Again</button>
+						<button class="btn btn-info" type="button" ng-if="spotBuyRequestDetail.isVisibleInspect" ng-click="spotBuyRequestDetail.inspect()">Inspect</button>
+						<button class="btn btn-success" type="button" ng-if="spotBuyRequestDetail.isVisibleApprove" ng-click="spotBuyRequestDetail.approve()">Approve</button>
+						<button class="btn btn-danger" type="button" ng-if="spotBuyRequestDetail.isVisibleReject" ng-click="spotBuyRequestDetail.reject()">Reject</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Close</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

@@ -1,0 +1,73 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Answer Image</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+        <!-- <input type="file" id="fileInput" ng-model="answerImage" image-model="file" ng-change="uploadAnswerImage.showPreview()" style="display:none" accept="image/*"> -->
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='assignBatchForm' && errors.length  ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <form>
+ 		 	<div class="divider"></div>
+      	 	 	
+      	 	 	<div class="row">
+				  <div class="col-sm-4"> <div class="form-group ">
+				  	<button type="button" class="btn btn-success btn-image-upload" >
+				        <input type="file" id="fileInput" ng-model="answerImage" image-model="file" accept="image/*">
+					  	<i class="fa fa-plus-square-o left"></i>Upload</button>
+			  	</div></div> 
+				 <div class="col-sm-4"> <div class="form-group "><button type="button" class="btn btn-primary" id="takePhotobtn" ng-click="uploadAnswerImage.takePhoto()" style="width: 100%"  ><i class="fa fa-camera left"></i>Camera</button></div></div>
+				 <div class="col-sm-4"> <div class="form-group "><button type="button" class="btn btn-danger" id="removePhotobtn" ng-click="uploadAnswerImage.removePhoto()" style="width: 100%"  ><i class="fa fa-times left"></i>Remove</button></div></div>
+      	 		 </div>
+      	 		 
+      	  		 <div class="divider"></div>
+      	  		 <div id="uploadProfilePicDiv">
+      	   		 	<div class="row">
+      	   		 		<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6" >
+      	   		 			<div class="col-sm-12" >Picture</div>
+      	  					<div class="col-sm-12" ><img src="{{uploadAnswerImage.existingImage}}" id="beforePreviewImage" style="height: 200px;width: 200px" ></div>
+      	   		 		</div>
+      	   		 		<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6" >
+      	  				 	 <div class="col-sm-12" >Preview</div>
+      	  					 <div class="col-sm-12" id="img-preview" style="overflow: hidden;width:200px;height:250px;" ></div>
+      	  					 <div id="canvasDiv" style="display: none"></div>
+      	  			   </div>
+      	  		 	</div>
+      	  		</div>
+      	  		 
+      	  		  <div id="takePhotoDiv" style="display: none">
+      	  		  
+      	  		  <div class="row">
+      	   		 		<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6" >
+      	   		 		 	<div class="col-sm-12" >Web Camera</div>
+      	   		 		 	<div class="col-sm-12" > 
+      	  					  <div id="liveCamera"></div>
+	      						<div class="col s12 m12 l12">
+	      							<button type="button" class="btn btn-primary" style="display: none" id="capturebtn" ng-click="uploadAnswerImage.capturePhoto()" >Capture</button>
+	     						</div>
+	     				      </div>
+      	  					
+      	   		 		</div>
+      	   		 		<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6" >
+      	   		 			 <div class="col-sm-12" >Preview</div>
+      	   		 			 <div class="col-sm-12" id="webResultDiv">
+      	  					  	<img id="capturedImage" class="rotate-image" src="" >
+	      						<input type="hidden" id="imageDataUri">
+	      					</div>
+      	   		 		</div>
+      	   		 </div>
+      	  	</div>
+ 		  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-12 text-right">
+					<button class="btn btn-info" type="button" ng-click="isWebUpload ? uploadAnswerImage.webUpload() : uploadAnswerImage.fileUpload()"  ng-click="uploadAnswerImage.webUpload()">Save changes</button>
+					<button class="btn btn-default" type="button" ng-click="uploadAnswerImage.cancel()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+        </form>
+	</div>
+</div>

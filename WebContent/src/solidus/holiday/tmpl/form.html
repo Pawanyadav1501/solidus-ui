@@ -1,0 +1,53 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">Holiday</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='holidayForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li></ul>
+			</div>
+			<form name="form" ng-model="holidayForm.holiday" ng-submit="holidayForm.submit()" novalidate >
+				<div class="alert alert-danger" ng-show="((form.date.$touched || form.date.$dirty) && form.date.$error.required)
+							|| ((form.note.$touched || form.note.$dirty) && form.note.$error.required)" >
+					<ul class="list-unstyled">
+						<li ng-show="(form.date.$touched || form.date.$dirty) && form.date.$error.required">Date is required</li>
+						<li ng-show="(form.note.$touched || form.note.$dirty) && form.note.$error.required">Note is required</li>
+					</ul>
+				</div>
+				<div class="row">
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Date<span class="red">*</span></label>
+							<input date-range-picker name="date" readonly="readonly" placeholder="Date"  max="holidayForm.holiday.maxDate" class="form-control date-picker" type="text"  ng-model="holidayForm.holiday.date"
+								options="holidayForm.datePickerOptions" required >
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Note</label>
+							<textarea maxlength="255" id="textarea2" ng-model="holidayForm.holiday.note"  rows="3"
+								class="form-control limit uniform" name="note" required ></textarea>
+						</div>
+					</div>
+				</div>
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit" ng-disabled="!holidayForm.holiday.date || !holidayForm.holiday.note.length" >Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	
+	</div>
+</div>

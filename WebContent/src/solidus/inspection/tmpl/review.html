@@ -1,0 +1,136 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Final inspection check sheet</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <form name="reviewInspectionForm.form" ng-model="reviewInspectionForm.review" ng-submit="reviewInspectionForm.save()">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='reviewInspectionForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <div class="row">
+ 		  <div class="col-sm-6">
+			   <ul class="list-unstyled">
+				<li><h4>Client name: <strong class="blue">{{reviewInspectionForm.review.batch.client.name}}</strong></h4></li>
+				<li><h4>Inspection Duration: <strong class="blue">{{reviewInspectionForm.review.time}}</strong></h4></li>
+				<li><h4>Assembly Id: <strong class="blue">{{reviewInspectionForm.review.assemblyNumber}}</strong></h4></li>
+			  </ul>
+			 </div>
+			<div class="col-sm-6">
+			   <ul class="list-unstyled">
+				<li><h4>Batch Number: <strong class="blue">{{reviewInspectionForm.review.batch.batchNumber}}</strong></h4></li>
+				<li><h4>Inspection Number: <strong class="blue">{{reviewInspectionForm.review.number}}</strong></h4></li>
+				<li><h4>Assembly Name: <strong class="blue">{{reviewInspectionForm.review.batch.assembly.name}}</strong></h4></li>
+			  </ul>
+			</div>
+ 		 </div>
+ 		 <div class="clear"></div>
+ 		 <div class="row">
+ 		 <div class="scroll-reviwdiv">
+	 		 <div class="col-sm-12">
+			  <uib-tabset active="active">
+			    <uib-tab index="$index" ng-repeat="tab in tabs" select="currentTabClick(tab.title)" heading="{{tab.title}}" disable="tab.disabled">
+			      <table class="table table-responsive">
+					 <thead>
+						 <tr class="table-bordered">
+							 <th class="table_no ccmspoll newpoles">Parameters</th>
+							 <th class="ccmspoll">Inspection observations</th>
+							 <th class="ccmspoll">Remarks</th>
+						 </tr>
+					 </thead>
+					 <tbody>
+						 <tr ng-repeat="data in tab.content track by $index">
+							 <td class="table_no_cont">{{data.question.questionText}}</td>
+							 <td>
+								 <div class="inptndimg" ng-if="data.question.choice == true">
+									 <label class="checkbox-inline">
+							                <i ng-if="data.result == 'Yes'" class="fa fa-check-square-o" aria-hidden="true"></i><i ng-if="data.result == 'No'" class="fa fa-square-o" aria-hidden="true"></i>
+							                <i ng-if="data.result == null" class="fa fa-square-o" aria-hidden="true"></i> OK
+							         </label>
+							         <label class="checkbox-inline">
+							                 <i ng-if="data.result == 'Yes'" class="fa fa-square-o" aria-hidden="true"></i><i ng-if="data.result == 'No'" class="fa fa-check-square-o" aria-hidden="true"></i>
+							                 <i ng-if="data.result == null" class="fa fa-square-o" aria-hidden="true"></i> Defect
+							          </label>
+								 </div>
+								 <div class="inptndimg" ng-if="data.question.choice == false">
+									 <label class="checkbox-inline">
+							                 expected value : {{data.question.expectedValue}} {{data.question.unit}} tolerance limit +ve : {{data.question.positiveLimit}} {{data.question.unit}} -ve : {{data.question.negativeLimit}} {{data.question.unit}}<br>
+							                  actual value : {{data.observedValue}} {{data.question.unit}}
+							         </label>
+								 </div>
+								 <div class="clear"></div>
+								 <div class="inptndrem">
+									 <img class="inptndrem" src="{{data.imgUrl}}" />
+								 </div>
+								 <hr>
+								 <p>Inspected By-  &nbsp  &nbsp {{data.stageInspection.inspector.firstName}} {{data.stageInspection.inspector.lastName}}</p>
+							 </td>
+							 <td>{{data.answerText}}</td>
+						 </tr>
+						 <!-- <tr>
+						 <td>Status <span class="red">*</span> :</td>
+						 <td>
+							 <div class="inptndimg">
+								 <label class="checkbox-inline" ng-repeat="checkbox in reviewInspectionForm.checkboxes">
+							        <input type="checkbox" ng-true-value="'{{checkbox.status}}'" ng-false-value="''" ng-model="reviewInspectionForm.selected" ng-click="reviewInspectionForm.updateSelection(checkbox.id)"> {{checkbox.name}}
+							      </label>
+							 </div>
+						 </td>
+						 <td></td>
+						 </tr>  -->
+						  <!-- <tr ng-show="reviewInspectionForm.isRemark">
+						 <td>Remark <span class="red">*</span> :</td>
+						 <td colspan="2">
+							 <div class="inptndimg">
+								 <div class="form-group ">
+									 <textarea maxlength="100" id="textarea2" ng-model="reviewInspectionForm.remark"  rows="3" class="form-control limit uniform"></textarea>
+								  </div>
+							 </div>
+						 </td>
+						 </tr>  -->
+				 </tbody>
+			  </table> 
+			  </uib-tab>
+			  </uib-tabset>
+	 		 </div>
+ 		 </div>
+ 		 <div class="col-sm-12">
+ 		 	<table class="table table-responsive">
+					 <tbody>
+						 <tr>
+						 <td>Status <span class="red">*</span> :</td>
+						 <td colspan="2">
+							 <div class="inptndimg">
+								 <label class="checkbox-inline" ng-repeat="checkbox in reviewInspectionForm.checkboxes">
+							        <input type="checkbox" ng-true-value="'{{checkbox.status}}'" ng-false-value="''" ng-model="reviewInspectionForm.selected" ng-click="reviewInspectionForm.updateSelection(checkbox.id)"> {{checkbox.name}}
+							      </label>
+							 </div>
+						 </td>
+						 </tr> 
+						  <tr ng-show="reviewInspectionForm.isRemark">
+						 <td>Remark <span class="red">*</span> :</td>
+						 <td colspan="2">
+							 <div class="inptndimg">
+								 <div class="form-group ">
+									 <textarea maxlength="100" id="textarea2" ng-model="reviewInspectionForm.remark"  rows="3" class="form-control limit uniform"></textarea>
+								  </div>
+							 </div>
+						 </td>
+						 </tr> 
+				 </tbody>
+			  </table> 
+ 		 </div>
+ 		 </div>
+ 		  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-offset-8 col-lg-4">
+					<button class="btn btn-info" type="submit">Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+        </form>
+	</div>
+</div>

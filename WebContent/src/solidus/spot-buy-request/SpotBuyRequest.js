@@ -1,0 +1,1 @@
+angular.module('Solidus.SpotBuyRequest', [ 'Solidus.Common' ]);

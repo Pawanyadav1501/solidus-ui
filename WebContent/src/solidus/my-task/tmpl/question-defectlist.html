@@ -1,0 +1,63 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Question Defects</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <form name="questionDefectList.form" ng-model="questionDefectList.checkList" >
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='questionDefectList' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <div class="row">
+ 		 <div class="scroll-reviwdiv">
+	 		 <div class="col-sm-12">
+			  <table class="table table-responsive table-bordered">
+					 <thead>
+						 <tr class="table-bordered">
+							 <th class="table_no ccmspoll newpoles">Number </th>
+							 <th class="ccmspoll">Question/Specs</th>
+							 <th class="ccmspoll" ng-if="questionDefectList.isChoice">Category</th>
+							 <th class="ccmspoll" ng-if="questionDefectList.isChoice">Defect</th>
+							 <th class="ccmspoll" ng-if="questionDefectList.isChoice">Defect Description</th>
+							 <th class="ccmspoll" ng-if="questionDefectList.isChoice">Image</th>
+							 <th class="ccmspoll" ng-if="!questionDefectList.isChoice">{{main.environment.type === 'VND_TTN' ? 'Specs' : 'Expected value'}}</th>
+							 <th class="ccmspoll" ng-if="!questionDefectList.isChoice">Tolerance limit(+ve &amp; -ve)</th>
+							 <th class="ccmspoll" ng-if="!questionDefectList.isChoice">Observed Value</th>
+						 </tr>
+					 </thead>
+					 <tbody>
+						 <tr ng-repeat="data in questionDefectList.defects track by $index" >
+						  	<td class="table_no_cont">{{$index+1}}</td>
+						  	<td class="tabl_no_cont" >{{data.question.questionText}}</td>
+						  	<td class="tabl_no_cont" ng-if="questionDefectList.isChoice">{{data.defectCategory}}</td>
+						  	<td class="tabl_no_cont" ng-if="questionDefectList.isChoice">{{data.defectNote}}
+						  		<span ng-if="data.remarks"> (<span class="blue">Remarks: </span>{{data.remarks}})</span></td>
+						  	<td class="tabl_no_cont" ng-if="questionDefectList.isChoice">{{data.correctionNote}}</td>
+							<td class="table_no_cont" ng-if="questionDefectList.isChoice">
+								<div class="inptndrem cursor-pointer">
+									 <img ng-if="data.imageUrl" class="inptndrem" ng-click="questionDefectList.openLightboxModal(data.imageUrl)" src="{{data.imageUrl}}"
+									     loading-src="assets/images/loading-image.png" fallback-src="assets/images/image-not-found.png" ng-src="{{data.imageUrl}}" />
+								     <img ng-if="!data.imageUrl" alt="No Image Available" src="assets/images/no-image-available.png">
+								 </div>
+							</td>
+						  	<td class="tabl_no_cont" ng-if="!questionDefectList.isChoice">{{data.question.expectedValue}} {{data.question.unit}}</td>
+						  	<td class="tabl_no_cont" ng-if="!questionDefectList.isChoice">{{data.question.positiveLimit}} {{data.question.unit}} &amp; {{data.question.negativeLimit}} {{data.question.unit}}</td>
+							<td class="table_no_cont" ng-if="!questionDefectList.isChoice">{{data.observedValue}} {{data.question.unit}}</td>
+						 </tr>
+				 </tbody>
+			  </table> 
+	 		 </div>
+ 		 </div>
+ 		 </div>
+ 		  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-12 text-right">
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+        </form>
+	</div>
+</div>

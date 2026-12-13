@@ -1,0 +1,45 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">State/UT/Territory</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv"
+				ng-class="errorContainer.name=='stateForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<form name="stateForm.form" ng-model="stateForm.state" ng-submit="stateForm.submit()">
+				<div class="row">
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">Country</label>
+							<select ng-model="stateForm.state.country.id" class="form-control" ng-disabled="stateForm.isUpdate"
+								ng-options="country.id as country.name for country in stateForm.countries"></select>
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Name<span class="red">*</span></label>
+							<input type="text" ng-model="stateForm.state.name" class="form-control">
+						</div>
+					</div>
+				</div>
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit">Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

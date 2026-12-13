@@ -1,0 +1,64 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">Spot Buy Team</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv"
+				ng-class="errorContainer.name=='spotBuyTeamForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<form name="spotBuyTeamForm.form" ng-model="spotBuyTeamForm.formData"
+				ng-submit="spotBuyTeamForm.submit()">
+				<div class="row">
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">Name</label>
+							<input type="text" ng-model="spotBuyTeamForm.formData.name"
+								class="form-control">
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">Type</label>
+							<select ng-model="spotBuyTeamForm.formData.type" class="form-control" ng-change="spotBuyTeamForm.onTypeChange()"
+								ng-options="type.value as type.label for type in spotBuyTeamForm.types" ng-disabled="spotBuyTeamForm.isUpdate"></select>
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">Level</label>
+							<select ng-model="spotBuyTeamForm.formData.level" class="form-control" ng-disabled="spotBuyTeamForm.isUpdate"
+								ng-options="level.value as level.label for level in spotBuyTeamForm.levels"></select>
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Members<span class="red">*</span></label>
+							<div isteven-multi-select input-model="spotBuyTeamForm.appusers"
+								output-model="spotBuyTeamForm.formData.members" button-label="name"
+								item-label="name" max-label-height="200px" output-properties="id"
+								tick-property="ticked">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit">Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

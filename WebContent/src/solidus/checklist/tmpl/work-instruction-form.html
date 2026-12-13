@@ -1,0 +1,112 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Configure Work Instructions</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="workInstructionsForm.formData" ng-model="workInstructionsForm.formData"
+			ng-submit="workInstructionsForm.submit()">
+			<div class="alert alert-danger hideDiv"
+				ng-class="errorContainer.name=='workInstructionsForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors track by $index">{{error}}</li>
+				</ul>
+			</div>
+
+			<div class="row">
+				<div class="col-sm-12">
+
+					<div ng-repeat="workInstruction in workInstructionsForm.formData.workInstructions track by $index">
+						<div class="row">
+							<div class="col-sm-1">
+								<div class="form-group ">
+									<label for="recipient-name" class="control-label required">Ordering</label>
+									<input type="text" placeholder="Ordering" ng-model="workInstruction.ordering"
+										class="form-control">
+								</div>
+							</div>
+							<div class="col-sm-3">
+								<div class="form-group ">
+									<label for="recipient-name" class="control-label required">Text</label>
+									<input type="text" placeholder="Text" ng-model="workInstruction.text"
+										class="form-control">
+								</div>
+							</div>
+							<div class="col-sm-2">
+								<div class="form-group ">
+									<label for="recipient-name" class="control-label required">Image</label><br>
+									<div class="uploader "><input type="file" id="11"
+											ng-click="workInstructionsForm.onImageClick($index)" accept="image/*"
+											title="{{workInstruction.path}}" file-model="workInstructionImage"
+											name="fileinput" class=""><span class="filename newfile" id="file-name"
+											style="-moz-user-select: none;">{{workInstruction.path}}</span><span
+											class="action" style="-moz-user-select: none;">Choose File</span></div>
+								</div>
+							</div>
+							<div class="col-sm-1">
+								<div class="form-group ">
+									<label for="recipient-name" class="control-label required">Cleco</label>
+									<select ng-model="workInstruction.cleco"
+										ng-options="confirmationOption.value as confirmationOption.label  for confirmationOption in workInstructionsForm.confirmationOptions"
+										class="form-control">
+									</select>
+								</div>
+							</div>
+							<div class="col-sm-2" ng-if="workInstruction.cleco">
+								<div class="form-group ">
+									<label for="recipient-name" class="control-label required">No. of operations</label>
+									<input type="text" placeholder="No. of operations"
+										ng-model="workInstruction.operations" class="form-control">
+								</div>
+							</div>
+							<div class="col-sm-2" ng-if="workInstruction.cleco">
+								<div class="form-group ">
+									<label for="recipient-name" class="control-label required">Stage Id</label>
+									<input type="text" placeholder="Stage Id" ng-model="workInstruction.stageId"
+										class="form-control">
+								</div>
+							</div>
+							<div class="col-sm-4" ng-if="!workInstruction.cleco">
+								<div class="form-group ">
+									<label for="recipient-name" class="control-label required">Design Time (in seconds)</label>
+									<input type="text" placeholder="Design Time" ng-model="workInstruction.designTime"
+										class="form-control">
+								</div>
+							</div>
+
+							<div class="col-lg-1 col-sm-1 col-xs-1">
+								<div class="form-group ">
+									<label for="recipient-name" class="control-label"></label><br>
+									<a href="javascript:void(0)"
+										ng-click="workInstructionsForm.deleteWorkInstruction($index)"><span
+											class="icomoon-icon-remove-3 red" aria-hidden="true"></span></a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-12 col-sm-12 right">
+					<div class="form-group ">
+						<button type="button" class="btn btn-success btn-xs pull-right"
+							ng-click="workInstructionsForm.addWorkInstruction()">Add More</button>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="submit">Submit</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

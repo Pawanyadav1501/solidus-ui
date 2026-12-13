@@ -1,0 +1,98 @@
+<script type="text/ng-template" id="tree_node">
+        <tr tt-node  is-branch="node.childrens.length>0">
+            <td ><span ng-bind="node.modelNumber"></span></td>
+            <td ng-bind="node.name"></td>
+            <td ng-bind="node.serialNumber"></td>
+			<td ng-bind="node.status"></td>
+			<td><a href="javascript:void(0)" ng-click="report(node.inspectionId)">Report</a></td>
+        </tr>
+</script>
+
+<div class="heading">
+	<h3>Product Detail</h3>                    
+	<div class="resBtnSearch">
+    	<a href="javascript:void(0)"><span class="icon16 icomoon-icon-search-3"></span></a>
+	</div>
+    <div class="search hide">
+         <form id="searchform">
+            <input type="text" id="tipue_search_input" class="top-search" placeholder="Search here ..." />
+            <input type="button" id="tipue_search_button" class="search-btn" value=""/>
+         </form>
+   </div>
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Product Detail</li>
+   </ul>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+      <div class="panel panel-default gradient">
+        <div class="panel-heading"><h4><span>Product Detail</span></h4></div>
+        <div class="panel-body">
+ 		 <form name="integrationReport.form" ng-model="integrationReport.review" ng-submit="integrationReport.save()">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='integrationReport' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 
+ 		  <div class="row">
+            <div class="col-sm-4">
+            <div class="form-group">
+				<input type="text" ng-model="integrationReport.request.modelNumber"  placeholder="{{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' ? 'Part Code' : 'Model Number'}}" class="form-control">
+		    </div>
+		    </div>
+			<div class="col-sm-4">
+			<div class="form-group">
+				<input type="text" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" ng-model="integrationReport.request.serialNumber" maxlength="12"  placeholder="Serial Number" class="form-control">
+			</div>
+			</div>
+			<div class="col-sm-4">
+			<div class="form-group">
+				<button class="btn btn-success" type="button" ng-click="integrationReport.submit()">Submit</button>
+			</div>
+			</div>
+		</div>
+ 		 <div class="row" ng-show="integrationReport.report.showDetail">
+ 		  <div class="col-sm-4">
+			   <ul class="list-unstyled">
+				<li><h4>{{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' ? 'Part Code' : 'Model Number'}}: <strong class="blue">{{integrationReport.report.productModelNumber}}</strong></h4></li>
+				<li><h4>Serial Number: <strong class="blue">{{integrationReport.report.productSerialNumber}}</strong></h4></li>
+			  </ul>
+			 </div>
+			<div class="col-sm-4">
+			   <ul class="list-unstyled">
+				<li><h4>Date : <strong class="blue">{{integrationReport.report.date  | date:'dd-MM-yyyy' }}</strong></h4></li>
+				<li><h4>Shift: <strong class="blue">{{integrationReport.report.shiftName}}</strong></h4></li>
+			  </ul>
+			</div>
+			<div class="col-sm-4">
+			   <ul class="list-unstyled">
+				<li><h4>Final Product Status : <strong class="blue">{{integrationReport.report.status}}</strong></h4></li>
+				<li><h4>No Of Defect: <strong class="blue">{{integrationReport.report.totalDefect}}</strong></h4></li>
+			  </ul>
+			</div>
+ 		 </div>
+ 		 <div class="clear"></div>
+ 		 <div class="row" ng-show="integrationReport.report.showDetail">
+ 		 <div class="col-sm-12">
+	 		  	<table class="table table-responsive table-bordered" tt-table tt-params="integrationReport.dynamic_params">
+			        <thead>
+			            <tr class="table-bordered">
+			                <th>Assembly {{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' ? 'Part Code' : 'Model Number'}}</th>
+			                <th>Assembly Name</th>
+			                <th>Serial Number</th>
+			                <th>Final Result</th>
+			                <th>Report</th>
+			            </tr>
+			        </thead>
+			        <tbody></tbody>
+			    </table>
+		  </div>  
+ 		 </div>
+        </form>
+	</div>
+</div>
+</div>
+</div>
+

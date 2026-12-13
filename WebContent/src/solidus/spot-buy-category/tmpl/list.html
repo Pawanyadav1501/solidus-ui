@@ -1,0 +1,53 @@
+<div class="heading">
+  <h3>Category</h3>
+  <ul class="breadcrumb">
+    <li>You are here:</li>
+    <li>
+      <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a>
+      <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+    </li>
+    <li class="active">Categories</li>
+  </ul>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'">
+      <ul class="list-unstyled">
+        <li ng-repeat="error in errors">{{error}}</li>
+      </ul>
+    </div>
+    <div class="panel panel-default gradient">
+      <div class="panel-heading">
+        <h4 class="clearfix"><span class="left">Filters</span></h4>
+      </div>
+      <div class="panel-body clearfix">
+        <div class="row">
+          <div class="col-sm-4">
+            <input type="text" ng-model="spotBuyCategoryList.nameSearchQuery"
+            	ng-change="spotBuyCategoryList.searchTable(1, spotBuyCategoryList.nameSearchQuery)" placeholder="Name" class="form-control">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="panel panel-default gradient">
+      <div class="panel-heading">
+        <h4 class="clearfix">
+          <span class="left">Categories</span>
+          <form class="panel-form right">
+            <button class="btn btn-info btn-xs" type="button" ng-click="spotBuyCategoryList.saveOrUpdate(null)"><span class="icomoon-icon-plus"
+                aria-hidden="true"></span>&nbsp;&nbsp; New&nbsp;&nbsp;</button>
+          </form>
+        </h4>
+      </div>
+      <div class="panel-body noPad clearfix table-responsive">
+        <table class="dynamicTable display table table-bordered" datatable="" dt-options="spotBuyCategoryList.dtOptions"
+          dt-columns="spotBuyCategoryList.dtColumns" dt-instance="spotBuyCategoryList.dtInstanceCallback"></table>
+      </div>
+
+    </div>
+  </div>
+</div>

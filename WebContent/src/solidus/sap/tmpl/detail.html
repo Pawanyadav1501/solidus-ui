@@ -1,0 +1,43 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Details</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+			<div class="alert alert-danger hideDiv"
+				ng-class="errorContainer.name=='sapDetail' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="row">
+				<div class="col-sm-6"><h4>ID: <strong class="blue">{{sapDetail.data.id}}</strong></h4></div>
+				<div class="col-sm-6"><h4>Date: <strong class="blue">{{sapDetail.data.date | date : 'dd-MM-yyyy'}}</strong></h4></div>
+				<div class="col-sm-6"><h4>Inspection Lot: <strong class="blue">{{sapDetail.data.lotNumber}}</strong></h4></div>
+				<div class="col-sm-6"><h4>Material Group: <strong class="blue">{{sapDetail.data.materialGroup}}</strong></h4></div>
+				<div class="col-sm-6"><h4>Material Number: <strong class="blue">{{sapDetail.data.materialNumber}}</strong></h4></div>
+				<div class="col-sm-6"><h4>Material Description: <strong class="blue">{{sapDetail.data.materialDescription}}</strong></h4></div>
+				<div class="col-sm-6"><h4>Lot Quantity: <strong class="blue">{{sapDetail.data.lotQuantity}}</strong></h4></div>
+				<div class="col-sm-6"><h4>Vendor: <strong class="blue">{{sapDetail.data.vendorCode}}</strong></h4></div>
+				<div class="col-sm-6"><h4>Lot Status: <strong class="blue">{{sapDetail.data.lotStatus}}</strong></h4></div>
+				<div class="col-sm-6"><h4>Skip Lot: <strong class="blue">{{sapDetail.data.skipLot}}</strong></h4></div>
+				<div class="col-sm-6"><h4>Dyn mod rule: <strong class="blue">{{sapDetail.data.modRule}}</strong></h4></div>
+				<div class="col-sm-6"><h4>DC Number: <strong class="blue">{{sapDetail.data.dcNumber}}</strong></h4></div>
+				<div class="col-sm-6"><h4>Total lead time(in days): <strong class="blue">{{sapDetail.data.leadTime}}</strong></h4></div>
+				<div class="col-sm-6"><h4>QDisc Number: <strong class="blue">{{sapDetail.data.referenceNumber}}</strong></h4></div>
+			</div>
+			<div class="clear"></div>
+
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Close</button>
+					</div>
+				</div>
+			</div>
+	</div>
+</div>

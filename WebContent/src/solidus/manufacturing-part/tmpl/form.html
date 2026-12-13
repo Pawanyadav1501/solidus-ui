@@ -1,0 +1,45 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">manufacturing Part</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='manufacturingPartForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<form name="form" ng-model="manufacturingPartForm.formData" ng-submit="manufacturingPartForm.submit()" novalidate >
+				<div class="alert alert-danger" ng-show="(form.number.$touched || form.number.$dirty) && form.number.$error.required" >
+					<ul class="list-unstyled">
+						<li ng-show="(form.number.$touched || form.number.$dirty) && form.number.$error.required">Number is required</li>
+					</ul>
+				</div>
+				<div class="row">
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">Number</label>
+							<input type="text" ng-model="manufacturingPartForm.formData.number" class="form-control" name="number" required >
+						</div>
+					</div>
+				</div>
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit" ng-disabled="!manufacturingPartForm.formData.number.length" >Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+
+	</div>
+</div>

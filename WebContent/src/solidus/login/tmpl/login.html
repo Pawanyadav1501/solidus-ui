@@ -1,0 +1,131 @@
+<div class="bg_img login-wrapper" ng-class="login.bgClass">
+ <div class="container" ng-show="login.showLogin">
+    <div class="row newpos">
+        <div class="col-md-4 col-md-offset-8 newposinner margin-top17">
+            <form class="margin-top17" id="loginForm"  name=login.form ng-model="login.user" ng-submit="login.userLogin()">
+           		 <div class="alert alert-danger" ng-show="login.form.$error.server"><ul class="list-unstyled"><li ng-repeat="error in login.errors track by $index">{{error}}</li></ul></div>
+                    <div ng-if="login.showUserPassLogin" class="form-group">
+                        <input type="text" ng-model="login.user.userName"class="form-control"
+                        	ng-keypress="login.onKeyPress($event, '.login-password')" placeholder="Enter username" />
+                    </div>
+
+                    <div ng-if="login.showUserPassLogin" class="form-group">
+                        
+                        <input ng-model="login.user.password" type="password" class="form-control login-password marginB5"
+                        	ng-keypress="login.onKeyPress($event)" placeholder="Enter Password" autocomplete="off" />
+                        <a ng-click="login.showForgotPassword()" href="#" ng-class="login.bgClass === 'bg_img_cmn' ? 'white' : null">Forgot your password?</a>
+                    </div>
+
+					<div class="row">
+	                    <div class="form-group col-lg-4">
+	                        <input ng-if="login.showUserPassLogin" type="button" name="login"  id="loginBtn" ng-click="login.userLogin()" value="Login" class="btn btn-primary newbtnn" />
+	                    </div>
+	                    <div class="form-group col-lg-8">
+	                        <a ng-if="login.showSSO" ng-click="login.redirectsso()" class="btn btn-primary newbtnn" >Continue with SSO</a>
+	                    </div>
+					</div>
+            
+            </form>
+            <span class="text-danger"></span>
+        </div>
+	</div>
+</div>
+
+ <div class="container" ng-show="login.showOtpLogin">
+    <div class="row newpos">
+        <div class="col-md-4 col-md-offset-8 newposinner margin-top17">
+            <form class="margin-top17" name=login.form ng-model="login.otpUser" ng-submit="login.otpUserLogin()">
+           		 <div class="alert alert-danger" ng-show="login.form.$error.server"><ul class="list-unstyled"><li ng-repeat="error in login.errors track by $index">{{error}}</li></ul></div>
+
+                    <div class="form-group">
+                        <input ng-model="login.otpUser.otp" type="password" class="form-control login-password"
+                        	placeholder="Enter your OTP ..." autocomplete="off" />
+                    </div>
+
+					<div class="row">
+	                    <div class="form-group col-lg-6">
+	                        <input type="submit" name="login" value="Login" class="btn btn-primary newbtnn" />
+	                    </div>
+	                    <div class="form-group col-lg-6">
+	                        <a class="btn btn-danger newbtnn2" ng-click="login.showLoginForm()"><span class="fa fa-times white"></span> Cancel</a>
+	                    </div>
+					</div>
+            </form>
+        </div>
+	</div>
+</div>
+
+ <div class="container" ng-show="login.showforgetpassword">
+    <div class="row newpos">
+        <div class="col-md-4 col-md-offset-8 newposinner margin-top17">
+            <form class="margin-top17" id="forgotPasswordForm"  name=login.form ng-model="login.forgotPassword" ng-submit="login.sendForgotPasswordRequest()">
+           		 <div class="alert alert-info" ng-show="login.form.$error.server"><ul class="list-unstyled"><li ng-repeat="error in login.errors">{{error}}</li></ul></div>
+                    <div class="form-group">
+                        <input type="text" ng-model="login.forgotPassword.email"class="form-control"  placeholder="Enter Registered Email Id ..." />
+                    </div>
+                    <div class="form-group">
+	                    <div class="clearfix form-actions">
+	                        <a class="btn btn-danger right" ng-click="login.showLoginForm()"><span class="fa fa-times white"></span> Cancel</a>
+	                        <button type="submit" ng-show="login.showforgetpasswordsendbtn" class="btn btn-info right marginR10" id="forgotPasswordBtn"><span class="icon16 icomoon-icon-enter white"></span> Send</button>
+	                    </div>
+                	</div>
+            </form>
+            <span class="text-danger"></span>
+        </div>
+	</div>
+</div>
+</div>
+<!--     <div class="row" ng-show="login.showLogin">
+         <div class="loginContainer" style="margin-top: 70px">
+            <form id="loginForm" class="form-horizontal" name=login.form ng-model="login.user" ng-submit="login.userLogin()">
+            <div class="alert alert-danger" ng-show="login.form.$error.server"><ul class="list-unstyled"><li ng-repeat="error in login.errors">{{error}}</li></ul></div>
+                <div class="form-group">
+                    <label class="col-lg-12 control-label" for="username">Username:</label>
+                    <div class="col-lg-12">
+                        <input type="text" ng-model="login.user.userName"class="form-control"  placeholder="Enter your username ...">
+                        <span class="icon16 icomoon-icon-user right gray marginR10"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-12 control-label" for="password">Password:</label>
+                    <div class="col-lg-12">
+                        <input ng-model="login.user.password" type="password" class="form-control" placeholder="Enter your Password ...">
+                        <span class="icon16 icomoon-icon-lock right gray marginR10"></span>
+                        <span class="forgot help-block"><a ng-click="login.showForgotPassword()" href="#">Forgot your password?</a></span>
+                    </div>
+                </div>End .form-group 
+                <div class="form-group">
+                    <div class="col-lg-12 clearfix form-actions">
+                        <button type="submit" class="btn btn-info right" id="loginBtn"><span class="icon16 icomoon-icon-enter white"></span> Login</button>
+                    </div>
+                </div>End .form-group 
+            </form>
+        </div>
+    </div>End .row -->
+    
+<!--      <div class="row" ng-show="login.showforgetpassword">
+         <div class="loginContainer" style="margin-top: 70px">
+            <form id="loginForm" class="form-horizontal" ng-model="login.forgotPassword" ng-submit="login.sendForgotPasswordRequest()">
+            <div class="alert alert-danger" ng-show="login.form.$error.server"><ul class="list-unstyled"><li ng-repeat="error in login.errors">{{error}}</li></ul></div>
+            <div class="row">
+	                 <div class="alert alert-success col s12" id="success" ng-show="login.showforgetpasswordSucess">
+	                            Please check your email for password reset instructions.
+	                  </div>
+	            </div>
+                <div class="form-group">
+                    <label class="col-lg-12 control-label" for="username">Email:</label>
+                    <div class="col-lg-12">
+                        <input type="text" ng-model="login.forgotPassword.email"class="form-control"  placeholder="Enter Registered Email Id ...">
+                        <span class="icon16 fa fa-envelope-o right gray marginR10"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-lg-12 clearfix form-actions">
+                        <a class="btn btn-danger right" ng-click="login.showLoginForm()"><span class="fa fa-times white"></span> Cancel</a>
+                        <button type="submit" ng-show="login.showforgetpasswordsendbtn" class="btn btn-info right marginR10" id="loginBtn"><span class="icon16 icomoon-icon-enter white"></span> Send</button>
+                    </div>
+                </div>End .form-group 
+            </form>
+        </div>
+    </div>End .row  -->
+    

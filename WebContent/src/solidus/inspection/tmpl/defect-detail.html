@@ -1,0 +1,97 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Defect Detail</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="defectDetail.form" ng-model="defectDetail.defect">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='defectDetail' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+			</div>
+			<div class="row">
+				<div class="col-sm-12">
+					<div class="scroll-dfectdetaildiv">
+						<table class="table table-responsive table-bordered">
+							<thead>
+								<tr class="table-bordered">
+									<th ng-if="defectDetail.isChoice">Defect</th>
+									<th ng-if="defectDetail.isChoice">Category</th>
+									<th ng-if="defectDetail.isChoice">Severity</th>
+									<th ng-if="defectDetail.isChoice">Fault Type</th>
+									<th ng-if="defectDetail.isChoice">Defect Description</th>
+									<th ng-if="!defectDetail.isChoice">{{main.environment.type === 'VND_TTN' ? 'Specs' : 'Expected value'}}</th>
+									<th ng-if="!defectDetail.isChoice">Tolerance limit(+ve)</th>
+									<th ng-if="!defectDetail.isChoice">Tolerance limit(-ve)</th>
+									<th>Date</th>
+									<th ng-if="defectDetail.isChoice">Image</th>
+									<th ng-if="!defectDetail.isChoice">Observed Value</th>
+									<th>Inspector</th>
+									<th>Corrected By</th>
+									<th>Reviewed By</th>
+									<th ng-if="defectDetail.isActionCriteria" >Verdict</th>
+									<th>Containment Action</th>
+									<th>Root Cause</th>
+									<th>Corrective Action</th>
+									<th>Preventive Action</th>
+									<th>Defect Owner</th>
+									<th>Rework Time (in minutes)</th>
+									<th>Corrected value</th>
+									<th>Acknowledgement Note</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr ng-repeat="data in defectDetail.defect.defects track by $index">
+									<td ng-if="defectDetail.isChoice">{{data.defectNote}}
+										<span ng-if="data.remarks"> (<span class="blue">Remarks: </span>{{data.remarks}})</span></td>
+									<td ng-if="defectDetail.isChoice">{{data.defectCategory}}</td>
+									<td ng-if="defectDetail.isChoice">{{data.severity}}</td>
+									<td ng-if="defectDetail.isChoice">{{data.faultType}}</td>
+									<td ng-if="defectDetail.isChoice">{{data.correctionNote}}</td>
+									<td ng-if="!defectDetail.isChoice">{{data.question.expectedValue}} {{data.question.unit}}</td>
+									<td ng-if="!defectDetail.isChoice">{{data.question.positiveLimit}} {{data.question.unit}}</td>
+									<td ng-if="!defectDetail.isChoice">{{data.question.negativeLimit}} {{data.question.unit}}</td>
+									<td ng-bind="data.createdOn | date:'dd-MM-yyyy'"></td>
+									<td ng-if="defectDetail.isChoice">
+										<div class="inptndrem cursor-pointer">
+											<img ng-if="data.imageUrl" class="inptndrem" ng-click="defectDetail.openLightboxModal(data.imageUrl)" src="{{data.imageUrl}}"
+												loading-src="assets/images/loading-image.png" fallback-src="assets/images/image-not-found.png" ng-src="{{data.imageUrl}}" />
+											 <img ng-if="!data.imageUrl" class="inptndrem" alt="No Image Available" src="assets/images/no-image-available.png">
+										</div>
+									</td>
+									<td ng-if="!defectDetail.isChoice">
+										<div ng-repeat="observedValue in defectDetail.observation">
+	           					 		 <p>{{observedValue}} {{data.question.unit}}</p>
+	        							</div>
+        							</td>
+									<td>{{data.stageInspection.inspector.firstName}} {{data.stageInspection.inspector.lName}}</td>
+									<td>{{data.inspectedBy}}</td>
+									<td>{{data.reviewedBy}}</td>
+									<td ng-if="defectDetail.isActionCriteria" >{{defectDetail.defect.actionCriteriaName}}</td>
+									<td>{{data.resolvedNote}}</td>
+									<td>{{data.rootCause}}</td>
+									<td>{{data.correctiveAction}}</td>
+									<td>{{data.preventiveAction}}</td>
+									<td>{{data.defectOwnerName}}</td>
+									<td>{{data.reworkTime}}</td>
+									<td>{{data.correctedValue}}</td>
+									<td>{{data.acknowledgementNote}}</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="text-right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

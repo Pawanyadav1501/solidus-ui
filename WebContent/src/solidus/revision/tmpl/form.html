@@ -1,0 +1,48 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Revision</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='revisionForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <form name="form" ng-model="revisionForm.revision" ng-submit="revisionForm.submit()" novalidate >
+				<div class="alert alert-danger" ng-show="((form.productId.$touched || form.productId.$dirty) && form.productId.$error.required)
+							|| ((form.revisionNumber.$touched || form.revisionNumber.$dirty) && form.revisionNumber.$error.required)" >
+					<ul class="list-unstyled">
+						<li ng-show="(form.productId.$touched || form.productId.$dirty) && form.productId.$error.required">Product family is required</li>
+						<li ng-show="(form.revisionNumber.$touched || form.revisionNumber.$dirty) && form.revisionNumber.$error.required">Revision number is required</li>
+					</ul>
+				</div>
+ 		  <div class="row">
+ 		  <div class="col-lg-12 col-sm-12">
+			  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">{{main.environment.type === 'VND_TTN' ? 'Material Group' : 'Product Family'}}<span class="red">*</span></label>
+				 <select ng-model="revisionForm.revision.product.id" ng-options="product.id as product.name for product in revisionForm.products"
+				 	class="form-control" name="productId" required >
+				 </select>
+			  </div>
+ 		    </div>
+ 		  </div>
+ 		  <div class="row">
+ 		    <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">{{main.environment.type === 'VND_TTN' ? 'Material Revision Number' : 'Product Revision Number'}}<span class="red">*</span></label>
+				<input type="text" ng-model="revisionForm.revision.revisionNumber" class="form-control" name="revisionNumber" required >
+			 </div>
+ 		   </div>
+ 		  </div>
+       	  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="right">
+					<button class="btn btn-info" type="submit" ng-disabled="!revisionForm.revision.product.id || !revisionForm.revision.revisionNumber.length" >Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+      </form>
+	</div>
+</div>

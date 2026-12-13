@@ -1,0 +1,197 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">File Defect</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+		<!-- <input type="file" id="fileInput" ng-model="answerImage" image-model="file" ng-change="uploadDefectImage.showPreview()" style="display:none"
+		 accept="image/*"> -->
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='assignBatchForm' && errors.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+		</div>
+		<form name="assignBatchForm.form" ng-model="assignBatchForm.assign" ng-submit="assignBatchForm.save()">
+			<div class="divider"></div>
+
+			<div class="row">
+				<div class="col-sm-4">
+					<div class="form-group ">
+						<button type="button" class="btn btn-success btn-image-upload" >
+							<input type="file" id="fileInput" ng-model="answerImage" image-model="file" accept="image/*">
+							<i class="fa fa-plus-square-o left"></i>Upload</button>
+					</div>
+				</div>
+				<div class="col-sm-4">
+					<div class="form-group ">
+						<button type="button" class="btn btn-primary" id="takePhotobtn" ng-click="uploadDefectImage.takePhoto()" style="width: 100%">
+							<i class="fa fa-camera left"></i>Camera</button>
+					</div>
+				</div>
+				<div class="col-sm-4">
+					<div class="form-group ">
+						<button type="button" class="btn btn-danger" id="removePhotobtn" ng-click="uploadDefectImage.removePhoto()" style="width: 100%">
+							<i class="fa fa-times left"></i>Remove</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="divider"></div>
+			<div id="uploadProfilePicDiv">
+				<div class="row">
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="col-sm-12">Picture</div>
+						<div class="col-sm-12">
+							<img src="{{uploadDefectImage.existingImage}}" id="beforePreviewImage" style="height: 200px;width: 200px">
+						</div>
+					</div>
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="col-sm-12">Preview</div>
+						<div class="col-sm-12" id="img-preview" style="overflow: hidden;width:200px;height:250px;"></div>
+						<div id="canvasDiv" style="display: none"></div>
+					</div>
+				</div>
+			</div>
+
+			<div id="takePhotoDiv" style="display: none">
+
+				<div class="row">
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="col-sm-12">Web Camera</div>
+						<div class="col-sm-12">
+							<div id="liveCamera"></div>
+							<div class="col s12 m12 l12">
+								<button type="button" class="btn btn-primary" style="display: none" id="capturebtn" ng-click="uploadDefectImage.capturePhoto()">Capture</button>
+							</div>
+						</div>
+
+					</div>
+					<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+						<div class="col-sm-12">Preview</div>
+						<div class="col-sm-12" id="webResultDiv">
+							<img id="capturedImage" class="rotate-image" src="">
+							<input type="hidden" id="imageDataUri">
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label" ng-class="main.environment.type !== 'VND_VTV' ? 'required' : null">Category</label>
+						<select ng-model="defectCategory" class="form-control">
+							<option value="">Select One</option>
+							<option value="Critical">Critical</option>
+							<option value="Major">Major</option>
+							<option value="Minor">Minor</option>
+							<option value="Observation">Observation</option>
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Defect<span class="red">*</span></label>
+						<select ng-model="defect.id" class="form-control" ng-options="defect.id as defect.name for defect in uploadDefectImage.defects"
+							ng-change="uploadDefectImage.onDefectChange(defect.id)">
+						</select>
+					</div>
+				</div>
+				<!-- <div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Defect <span class="red">*</span></label>
+						<select ng-model="defectNote" class="form-control">
+							<option value="">Select One</option>
+							<option value="Missing parts">Missing parts</option>
+							<option value="Wire interchange">Wire interchange</option>
+							<option value="Wrong part">Wrong part</option>
+							<option value="Part damage">Part damage</option>
+							<option value="Foreign particles">Foreign particles</option>
+							<option value="Hardware loose">Hardware loose</option>
+							<option value="Connector locking issue">Connector locking issue</option>
+							<option value="Pin bend">Pin bend</option>
+							<option value="Label interchange">Label interchange</option>
+							<option value="Reverse assy">Reverse assy</option>
+							<option value="Connection missed">Connection missed</option>
+							<option value="CC issue">CC issue</option>
+							<option value="Wire routing issue">Wire routing issue</option>
+							<option value="Improper assy">Improper assy</option>
+							<option value="Other">Other</option>
+						 </select>
+					</div>
+				</div> -->
+			</div>
+			<div class="row">
+				<div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label" ng-class="main.environment.type === 'VND_VTV' ? 'required' : null">Severity</label>
+						<select ng-model="severity" class="form-control">
+							<option value="">Select One</option>
+							<option value="High">High</option>
+							<option value="Medium">Medium</option>
+							<option value="Informative">Informative</option>
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label" ng-class="main.environment.type === 'VND_VTV' ? 'required' : null">Fault type</label>
+						<select ng-model="faultType" class="form-control">
+							<option value="">Select One</option>
+							<option value="Process">Process</option>
+							<option value="Design">Design</option>
+							<option value="Supplier">Supplier</option>
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="row" ng-show="uploadDefectImage.showRemarks">
+				<div class="col-lg-12">
+					<div class="form-group">
+						<label for="recipient-name" class="control-label">Remarks <span class="red">*</span></label>
+						<textarea maxlength="255" ng-model="remarks" rows="3" class="form-control limit uniform"></textarea>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Stage Operator<span class="red">*</span></label>
+						<div isteven-multi-select input-model="uploadDefectImage.appusers" output-model="uploadDefectImage.inspectors" button-label="name"
+							 item-label="name" max-height="200px" max-label-height="200px" output-properties="id" tick-property="ticked" selection-mode="single"
+							 on-item-click="uploadDefectImage.fClickInspector( data )" on-select-none="uploadDefectImage.fSelectNoneInspector()"
+							 on-reset="uploadDefectImage.fResetInspector()">
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Stage<span class="red">*</span></label>
+						<div isteven-multi-select input-model="uploadDefectImage.stages" output-model="uploadDefectImage.selectedStages" button-label="stageName"
+							 item-label="stageName" max-height="200px" max-label-height="200px" output-properties="id" tick-property="ticked" selection-mode="single"
+							 on-item-click="uploadDefectImage.fClickStage( data )" on-select-none="uploadDefectImage.fSelectNoneStage()" on-reset="uploadDefectImage.fResetStage()">
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label for="textarea2" class="control-label">Defect Description<span class="red">*</span></label>
+						<textarea maxlength="255" id="textarea2" ng-model="correctionNote" rows="3" class="form-control limit uniform"></textarea>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="col-lg-12 text-right">
+						<button class="btn btn-info" type="button" ng-click="isWebUpload ? uploadDefectImage.webUpload() : uploadDefectImage.fileUpload()"
+						  ng-click="uploadDefectImage.webUpload()" ng-disabled="!defect.id || !severity || !faultType || !correctionNote">Save changes</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

@@ -1,0 +1,48 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Factory Details</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <form name="factoryDetail.form" ng-model="factoryDetail.factory" >
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='factoryDetail' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <div class="row">
+ 		  	<div class="col-sm-4">
+			   <ul class="list-unstyled">
+				<li><h4>Name: <strong class="blue">{{factoryDetail.factory.name}}</strong></h4></li>
+				<li><h4>Mobile: <strong class="blue">{{factoryDetail.factory.mobile}}</strong></h4></li>
+				<li><h4>Address Line2: <strong class="blue">{{factoryDetail.factory.addressLine2}}</strong></h4></li>
+				<li><h4>Country: <strong class="blue">{{factoryDetail.factory.country.name}}</strong></h4></li>
+			  </ul>
+			 </div>
+			<div class="col-sm-4">
+			   <ul class="list-unstyled">
+				<li><h4>Contact Person Name: <strong class="blue">{{factoryDetail.factory.contactPersonName}}</strong></h4></li>
+				<li><h4>Other Number: <strong class="blue">{{factoryDetail.factory.otherContactNumber}}</strong></h4></li>
+				<li><h4>Area: <strong class="blue">{{factoryDetail.factory.area}}</strong></h4></li>
+				<li><h4>State: <strong class="blue">{{factoryDetail.factory.state.name}}</strong></h4></li>
+			  </ul>
+			</div>
+			<div class="col-sm-4">
+			   <ul class="list-unstyled">
+				<li><h4>Email: <strong class="blue">{{factoryDetail.factory.email}}</strong></h4></li>
+				<li><h4>Address Line1: <strong class="blue">{{factoryDetail.factory.addressLine1}}</strong></h4></li>
+				<li><h4>City: <strong class="blue">{{factoryDetail.factory.city.name}}</strong></h4></li>
+				<li><h4>Zip Code: <strong class="blue">{{factoryDetail.factory.zipCode}}</strong></h4></li>
+			  </ul>
+			</div>
+ 		 </div>
+ 		  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-offset-9 col-lg-5">
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+        </form>
+	</div>
+</div>

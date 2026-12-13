@@ -1,0 +1,266 @@
+<div class="heading">
+	<h3>Spot Buy</h3>
+	<div class="resBtnSearch">
+		<a href="javascript:void(0)">
+			<span class="icon16 icomoon-icon-search-3"></span>
+		</a>
+	</div>
+	<div class="search hide">
+		<form id="searchform">
+			<input type="text" id="tipue_search_input" class="top-search" placeholder="Search here ..." />
+			<input type="button" id="tipue_search_button" class="search-btn" value="" />
+		</form>
+	</div>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li>
+			<a href="javascript:void(0)" class="tip" title="back to dashboard">
+				<span class="icon16 icomoon-icon-screen-2"></span>
+			</a>
+			<span class="divider">
+				<span class="icon16 icomoon-icon-arrow-right-3"></span>
+			</span>
+		</li>
+		<li class="active">Spot Buy</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<div class="row">
+					<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+						<div class="panel panel-default gradient">
+						<form class="form-horizontal">
+							<div>
+									<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+										<a class="mytask-details-btn cursor-pointer" ng-click="showDetails = !showDetails">
+											<span ng-if="!showDetails">Show details</span>
+											<span ng-if="showDetails">Hide details</span>
+										</a>
+									</div>
+								<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 set_time">
+										<label for="stage" class="timer-font-size right margin-0">
+											<timer auto-start="false"> {{hhours}}:{{mminutes}}:{{sseconds}}</timer>
+										</label>
+										<div class="col-lg-5"></div>
+								</div>
+							</div>
+							<div ng-show="showDetails">
+								<div class="col-xs-6 col-sm-6 col-md-4 col-lg-4">
+									<ul class="list-unstyled list-form-detail">
+										<li><h4>Checklist No. : <strong class="blue">{{spotBuyForm.checklistNumber}}</strong></h4></li>
+										<li><h4>Spot Buy No. : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.spotBuyNumber}}</strong></h4></li>
+										<li><h4>Part Number(SE) : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.part.number}}</strong></h4></li>
+										<li><h4>Star Commodity : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.commodity.starCommodity}}</strong></h4></li>
+										<li><h4>Distributor Name : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.distributor.name}}</strong></h4></li>
+										<li><h4>PO No. : <strong class="blue">{{spotBuyForm.spotBuyDetails.purchaseOrderNumber}}</strong></h4></li>
+										<li><h4>COC : <strong class="blue">{{spotBuyForm.spotBuyDetails.coc}}</strong>
+											<i class="minia-icon-download green cursor-pointer" ng-if="spotBuyForm.spotBuyDetails.coc === 'Yes'" ng-click="spotBuyForm.downloadFile(spotBuyForm.spotBuyDetails.cocPath)" title="{{spotBuyForm.spotBuyDetails.cocPath}}"></i></h4></li>
+										<li><h4>Requested Lot Code / Date Code : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.lotCode}}</strong></h4></li>
+										<li><h4>Request Quantity : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.requestQuantity}}</strong></h4></li>
+										<li><h4>MPN as per PSS : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.manufacturingPart.number}}</strong></h4></li>
+										<li><h4>Received MPN : <strong class="blue">{{spotBuyForm.spotBuyDetails.manufacturingPartNumber}}</strong></h4></li>
+									</ul>
+								</div>
+								<div class="col-xs-6 col-sm-6 col-md-4 col-lg-4">
+									<ul class="list-unstyled list-form-detail">
+										<li><h4>Revision : <strong class="blue">{{spotBuyForm.checklistRevision.revisionNumber}}</strong></h4></li>
+										<li><h4>Date : <strong class="blue">{{spotBuyForm.spotBuyDetails.createdOn | date : 'dd-MM-yyyy'}}</strong></h4></li>
+										<li><h4>Part Description : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.part.description}}</strong></h4></li>
+										<li><h4>Part Category : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.partCategory.name}}</strong></h4></li>
+										<li><h4>Cost Impact : <strong class="blue"> <span ng-bind-html="spotBuyForm.spotBuyDetails.spotBuyRequest.currency"></span> {{spotBuyForm.spotBuyDetails.spotBuyRequest.costImpact}}</strong></h4></li>
+										<li><h4>Invoice No. : <strong class="blue">{{spotBuyForm.spotBuyDetails.invoiceNumber}}</strong></h4></li>
+										<li><h4>Distributor Report : <strong class="blue">{{spotBuyForm.spotBuyDetails.distributorReport}}</strong>
+											<i class="minia-icon-download green cursor-pointer" ng-if="spotBuyForm.spotBuyDetails.distributorReport === 'Yes'" ng-click="spotBuyForm.downloadFile(spotBuyForm.spotBuyDetails.distributorReportPath)" title="{{spotBuyForm.spotBuyDetails.distributorReportPath}}"></i></h4></li>
+										<li><h4>Lot Code / Date Code : <strong class="blue">{{spotBuyForm.spotBuyDetails.lotCode}}</strong></h4></li>
+										<li><h4>Received Quantity : <strong class="blue">{{spotBuyForm.spotBuyDetails.receivedQuantity}}</strong></h4></li>
+										<li><h4>MPN available with Supplier : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.supplierMpn}}</strong></h4></li>
+										<li ng-if="spotBuyForm.spotBuyDetails.manufacturingPartRemark"><h4>Received MPN Remark : <strong class="blue">{{spotBuyForm.spotBuyDetails.manufacturingPartRemark}}</strong>
+											<i class="minia-icon-download green cursor-pointer" ng-if="spotBuyForm.spotBuyDetails.mpnPath" ng-click="spotBuyForm.downloadFile(spotBuyForm.spotBuyDetails.mpnPath)" title="{{spotBuyForm.spotBuyDetails.mpnPath}}"></i></h4></li>
+									</ul>
+								</div>
+								<div class="col-xs-6 col-sm-6 col-md-4 col-lg-4">
+									<ul class="list-unstyled list-form-detail">
+										<li><h4>Revision Date : <strong class="blue">{{spotBuyForm.checklistRevision.revisionDate | date : 'dd-MM-yyyy'}}</strong></h4></li>
+										<li><h4>Product Name : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.productName}}</strong></h4></li>
+										<li><h4>Commodity : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.commodity.name}}</strong></h4></li>
+										<li><h4>Manufacturer Name : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.manufacture.name}}</strong></h4></li>
+										<li><h4>Requester Name : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.requesterName}}</strong></h4></li>
+										<li><h4>Receipt Date(GRN) : <strong class="blue">{{spotBuyForm.spotBuyDetails.receiptDate | date : 'dd-MM-yyyy'}}</strong></h4></li>
+										<li><h4>MSL Level : <strong class="blue">{{spotBuyForm.spotBuyDetails.mslLevel}}</strong></h4></li>
+										<li><h4>Lot Code / Date Code Remark : <strong class="blue">{{spotBuyForm.spotBuyDetails.lotCodeRemark}}</strong></h4></li>
+										<li><h4>Quantity Remark : <strong class="blue">{{spotBuyForm.spotBuyDetails.quantityRemark}}</strong></h4></li>
+										<li><h4 ng-if="spotBuyForm.spotBuyDetails.spotBuyRequest.mpnRemark">Requested MPN Remark : <strong class="blue">{{spotBuyForm.spotBuyDetails.spotBuyRequest.mpnRemark}}</strong></h4></li>
+									</ul>
+								</div>
+							</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="panel-body  clearfix">
+				<div class="row">
+					<div class="col-xs-12 col-sm-12 col-md-8 col-lg-8 col-lg-offset-2">
+						<div>
+							<div class="panel-heading">
+								<h4>
+									<span>Parameter(Checkpoint)</span>
+									<!-- <span ng-disabled="spotBuyForm.isSubmittDisabled" ng-click="spotBuyForm.submitt()" class=" cursor-pointer fc-button fc-button-next fc-state-default fc-corner-right pull-right">
+										<span class="icon24 icomoon-icon-arrow-right-3"></span>
+									</span>
+									<span ng-click="spotBuyForm.previousQuestion()" class=" cursor-pointer fc-button fc-button-prev fc-state-default fc-corner-left pull-right">
+										<span class="icon24 icomoon-icon-arrow-left-2"></span>
+									</span> -->
+								</h4>
+							</div>
+							<div class="panel-body clearfix" ng-repeat="answer in spotBuyForm.answers track by $index">
+								<div class="">
+									<div class="clear"></div>
+									<div>
+										<img class="spot-buy-defect-hand" ng-show="spotBuyForm.isDefectHand" ng-click="spotBuyForm.viewQuestionDefectList(answer.question.id)"
+											 src="assets/images/defect-hand-sign.png" />
+										<div class="row">
+											<div class="col-md-12">
+											
+												<p class="marginB10"><span class="question-sequence-no">{{answer.checklistQuestion.questionNumber}} / {{spotBuyForm.totalQuestion}}.</span>
+													<span class="blue">Sample Attribute / Variable: </span>{{answer.question.sampleAttribute}}
+												</p>
+												
+												<pre ng-if="answer.question.questionText" class="question-text que-font marginB10"><span class="blue question-property-label">Specs / Data: </span>{{answer.question.questionText}}</pre>
+												<input ng-if="!answer.question.questionText" class="form-control marginB10" type="text" ng-model="answer.questionSpecs" placeholder="Specs / Data*" />
+												
+												<p ng-if="answer.question.tolerance && answer.question.choice"><span class="blue">Criteria / Tolerance: </span>{{answer.question.tolerance}}</p>
+												<input ng-if="!answer.question.tolerance && answer.question.choice" class="form-control" type="text" ng-model="answer.questionTolerance" placeholder="Criteria / Tolerance*" />
+
+												<p style="font-size: 15px; font-weight: bold;" ng-if="!answer.question.choice">
+													<span class="blue">Tolerance limit(-ve &amp; +ve): </span>{{answer.question.negativeLimit}}
+													{{answer.question.unit}} &amp; {{answer.question.positiveLimit}}
+													{{answer.question.unit}}
+													<br>
+													<span class="blue">Expected value: </span> {{answer.question.expectedValue}} {{answer.question.unit}}</p>
+													
+											</div>
+											<div class="col-md-12"><hr></div>
+											<div class="col-md-12 clearfix" ng-repeat="observation in answer.observations track by $index">
+												<input class="form-control spot-buy-observation" type="text" ng-model="observation.observation" placeholder="Observation {{$index + 1}}"
+													 maxlength="255" />
+												<button type="button" ng-click="spotBuyForm.uploadObservationImage($index, $parent.$index)"
+													class="btn btn-xs spot-buy-answer-image" ng-class="observation.path ? 'btn-success' : 'btn-default'">
+													<i class="fa fa-camera"></i>
+												</button>
+												<a ng-show="answer.question.choice || answer.observations.length > 1" class="spot-buy-answer-image" href="javascript:void(0)" ng-click="spotBuyForm.deleteObservation($index, $parent.$index)">
+													<span class="icomoon-icon-remove-3 red" aria-hidden="true"></span></a>
+											</div>
+											<div class="col-md-12 clearfix">
+												<div class="form-group">
+													<button type="button" ng-click="spotBuyForm.addObservation($index)"
+															class="btn btn-success right btn-xs">
+														<span ng-if="answer.observations.length == 0">Add Observation</span>
+														<span ng-if="answer.observations.length > 0">Add More</span>
+													</button>
+													<button type="button" ng-click="spotBuyForm.viewObservationsList($index)"
+															ng-if="answer.observations.length > 0" class="btn btn-info right btn-xs marginR5">
+														<span>View Observations</span>
+													</button>
+												</div>
+											</div>
+											<div class="col-md-8 col-sm-7 col-xs-12">
+												<input type="hidden" ng-model="answer.result" value="{{answer.result}}">
+												<label class="cus-checkbox green" ng-if="answer.question.choice == true">
+													<input type="radio" class="hide" ng-value="Yes" name="chackbox{{$index}}" ng-checked="answer.result === 'Yes'"
+													 ng-model="answer.result" ng-click="spotBuyForm.updateSelection($index,'Yes'); spotBuyForm.removeImage($index); spotBuyForm.clearNAReason($index)"
+													 id="inlineCheckbox1">
+													<img ng-show="!answer.result || answer.result === 'No' || answer.result === 'NA'" class="cursor-pointer inspection-action-img"
+													 src="assets/images/ok3.png" />
+													<img ng-show="answer.result === 'Yes'" class="cursor-pointer inspection-action-img"  src="assets/images/ok2.png" />
+												</label>
+												<label class="cus-checkbox red" ng-if="answer.question.choice == true">
+													<input type="radio" class="hide" ng-value="No" ng-checked="answer.result === 'No'"
+													 name="chackbox{{$index}}" ng-model="answer.result" ng-click="spotBuyForm.updateSelection($index,'No'); spotBuyForm.uploadDefectImage($index); spotBuyForm.clearNAReason($index)"
+													 id="inlineCheckbox1">
+													<img ng-show="!answer.result || answer.result === 'Yes' || answer.result === 'NA'" class="cursor-pointer inspection-action-img"
+													src="assets/images/no3.png" />
+													<img ng-show="answer.result === 'No'" class="cursor-pointer inspection-action-img" src="assets/images/no2.png" />
+												</label>
+												<label class="cus-checkbox red" ng-if="answer.question.choice == true">
+													<input type="radio" class="hide" ng-value="NA" ng-checked="answer.result === 'NA'"
+													 name="chackbox{{$index}}" ng-model="answer.result" ng-click="spotBuyForm.updateSelection($index,'NA'); spotBuyForm.removeImage($index); spotBuyForm.NAReason($index)"
+													 id="inlineCheckbox1">
+													<img ng-show="!answer.result || answer.result === 'Yes' || answer.result === 'No'"
+													 class="cursor-pointer inspection-action-img" src="assets/images/na1.png" />
+													<img ng-show="answer.result === 'NA'" class="cursor-pointer inspection-action-img" src="assets/images/na2.png" />
+												</label>
+
+												<div>
+													<a class="btn btn-info" ng-click="spotBuyForm.save($index)">Save</a>
+												</div>
+											</div>
+											<div class="col-md-4 col-sm-5 col-xs-12 marginT10">
+												<div class="mytask-question-image-container">
+													<h4><span>Golden Image</span></h4>
+													<img ng-if="spotBuyForm.questionImages[$index]" src="{{spotBuyForm.questionImages[$index]}}" class=" mytask-question-image cursor-pointer"
+														ng-click="spotBuyForm.openLightboxModal(spotBuyForm.questionImages[$index])" />
+													<button type="button" ng-click="spotBuyForm.uploadGoldenImage($index)"
+															ng-if="!spotBuyForm.questionImages[$index]" class="btn btn-xs margin10" ng-class="answer.goldenImage ? 'btn-success' : 'btn-default'">
+														<span ng-if="!answer.goldenImage">Upload Golden Image</span>
+														<span ng-if="answer.goldenImage">Update Golden Image</span>
+													</button>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+										  <div class="col-xs-6">
+												<label class="control-label marginT10">Attachment</label>
+												<div class="uploader uploader-full"><input type="file"
+														accept=".xls, .xlsx, .ppt, .pptx, .doc, .docx, .pdf, image/*"
+														title="{{answer.attachment}}" file-model="attachment"
+														data-index="{{$index}}"><span class="filename newfile"
+														style="-moz-user-select: none;">{{answer.attachment}}</span><span
+														class="action" style="-moz-user-select: none;">Choose File</span>
+												</div>
+										   </div>
+									    </div>
+										<div class="clear"></div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-lg-12 right margin-top17 margin-bottom10">
+									<a class="btn btn-info" ng-click="spotBuyForm.submitt()">Submit</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	var options = {
+		align: {
+			y: 'top'
+		},
+		offset: {
+			top: 15
+		},
+		handlers: {
+			click: function (e, data) {
+				/* angular.element(document.getElementById('mainCtrlId')).scope().clickOnHotSpot(data);
+			      this; // the DOM Node
+			      e;    // the Event */
+			},
+			mouseenter: 'show',
+			mouseleave: 'hide'
+		}
+	};
+
+	var data = [];
+
+	taggd = $('.taggd').taggd(options, data);
+
+</script>

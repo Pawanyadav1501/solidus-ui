@@ -1,0 +1,78 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Part</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='partForm' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<form name="form" ng-model="partForm.formData" ng-submit="partForm.submit()" novalidate >
+				<div class="alert alert-danger" ng-show="((form.number.$touched || form.number.$dirty) && form.number.$error.required)
+							|| ((form.partCategoryId.$touched || form.partCategoryId.$dirty) && form.partCategoryId.$error.required)
+							|| ((form.commodity.$touched || form.commodity.$dirty) && form.commodity.$error.required)
+							|| ((form.description.$touched || form.description.$dirty) && form.description.$error.required)" >
+					<ul class="list-unstyled">
+						<li ng-show="(form.number.$touched || form.number.$dirty) && form.number.$error.required">Part number is required</li>
+						<li ng-show="partForm.isSpotBuy && (form.partCategoryId.$touched || form.partCategoryId.$dirty) && form.partCategoryId.$error.required">Part category is required</li>
+						<li ng-show="partForm.isSpotBuy && (form.commodity.$touched || form.commodity.$dirty) && form.commodity.$error.required">Commodity is required</li>
+						<li ng-show="(form.description.$touched || form.description.$dirty) && form.description.$error.required">Part description is required</li>
+					</ul>
+				</div>
+			<div class="row">
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Part Number</label>
+						<input type="text" ng-model="partForm.formData.number" class="form-control" name="number" required >
+					</div>
+				</div>
+				<div ng-if="partForm.isSpotBuy" class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Part Category</label>
+						<select ng-model="partForm.formData.partCategory.id" ng-options="partCategory.id as partCategory.name for partCategory in partForm.partCategories"
+						 class="form-control" ng-disabled="partForm.isUpdate" name="partCategoryId" required >
+						</select>
+					</div>
+				</div>
+				<div ng-if="partForm.isSpotBuy" class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Commodity</label>
+						<select ng-model="partForm.formData.commodity" ng-options="commodity as commodity.name for commodity in partForm.commodities"
+						 class="form-control" ng-disabled="partForm.isUpdate" name="commodity" required >
+						</select>
+					</div>
+				</div>
+				<div ng-if="partForm.isSpotBuy" class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">Star Commodity</label>
+						<input type="text" ng-model="partForm.formData.commodity.starCommodity" ng-disabled="true" class="form-control">
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Part Description</label>
+						<textarea maxlength="2000" id="textarea2" ng-model="partForm.formData.description" rows="3"
+							class="form-control limit uniform" name="description" required ></textarea>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="submit" ng-disabled="!partForm.formData.number.length || (partForm.isSpotBuy && !partForm.formData.partCategory.id)
+						|| (partForm.isSpotBuy && !partForm.formData.commodity.id) || !partForm.formData.description.length" >Submit</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

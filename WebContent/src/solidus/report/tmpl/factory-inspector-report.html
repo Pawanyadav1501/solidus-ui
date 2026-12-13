@@ -1,0 +1,44 @@
+<div class="heading">
+   <h3>People Waise Performance Trends</h3>                    
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Inspector Waise Performance Trends</li>
+   </ul>
+</div>
+<div class="row" >
+ <div class="col-lg-12">
+   <div class="panel panel-default gradient invoice">
+	    <div class="panel-heading">
+        	 <h4 class="clearfix"> {{factoryInspectorReport.factory.name}} - People Waise Performance Trends
+          	   <span class="left"></span>
+               <form class="panel-form right">
+                   <button class="btn btn-success btn-xs" type="button" ng-click="factoryInspectorReport.downloadFactoryInspectorReport()"><span class="icomoon-icon-file-download "></span>&nbsp;&nbsp; Download</button>
+               </form>
+        	</h4>
+        </div>
+     <div class="panel-body">
+     <div class="row">
+     	<div class="col-lg-12" id="factoryInspectorReport">
+     		<div class="row chart_img chart-single">
+		       <canvas id="factoryInspectorReportChart" tc-chartjs-bar chart-data="factoryInspectorReport.data" 
+	       			chart-options="factoryInspectorReport.options" chart-click="factoryInspectorReport.onClick(event)"></canvas>
+		     </div>
+     	</div>
+     </div>
+     <hr>
+ 		  <div  class="row">
+ 		  	<div class="col-lg-12">
+	 		  	<div class="col-lg-6 right">
+	 		  		<a class="btn btn-info" ng-click="factoryInspectorReport.back()">Back</a>
+	 		  	</div>
+			</div>
+ 		  </div>
+      </div>
+                               
+     </div>
+	</div><!-- End .panel -->
+  </div>

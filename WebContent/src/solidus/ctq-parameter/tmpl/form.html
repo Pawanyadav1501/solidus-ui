@@ -1,0 +1,268 @@
+<div class="heading">
+	<h3>CTQ/SPC</h3>                    
+	<div class="resBtnSearch">
+    	<a href="javascript:void(0)"><span class="icon16 icomoon-icon-search-3"></span></a>
+	</div>
+    <div class="search hide">
+         <form id="searchform">
+            <input type="text" id="tipue_search_input" class="top-search" placeholder="Search here ..." />
+            <input type="button" id="tipue_search_button" class="search-btn" value=""/>
+         </form>
+   </div>
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">CTQ/SPC</li>
+   </ul>
+</div>
+<div class="row">
+	<div class="col-lg-2"></div>
+   <div class="col-lg-8">
+    <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='ctqParameterForm' && errors.length  ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors  track by $index">{{error}}</li></ul></div>
+      <div class="panel panel-default gradient">
+       <div class="panel-heading"><h4 class="clearfix"><span class="left">CTQ/SPC</span></h4></div>
+        <div class="panel-body  clearfix">
+        <div class="row">
+ 		   <div class="col-lg-6 col-sm-6">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Parameter<span class="red">*</span></label>
+				<input type="text" ng-disabled="ctqParameterForm.isUpdate" ng-model="ctqParameterForm.ctqParamenter.parameter"  class="form-control">
+			 </div>
+ 		   </div>
+ 		   <div class="col-lg-6 col-sm-6">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Cell Number<span class="red">*</span></label>
+				<input type="text" ng-disabled="ctqParameterForm.isUpdate" ng-model="ctqParameterForm.ctqParamenter.cellNumber"  class="form-control">
+			 </div>
+ 		   </div>
+ 		  </div>
+ 		  <hr>
+ 		   <div class="row">
+ 		   <div class="col-lg-2 col-sm-2 width-20per" ng-repeat="parameterValue in ctqParameterForm.ctqParamenter.parameterValues track by $index">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Value - {{$index+1}}<span class="red">*</span></label>
+				<input type="text" ng-model="ctqParameterForm.ctqParamenter.parameterValues[$index].value"  class="form-control">
+			 </div>
+ 		   </div>
+ 		  </div>
+ 		  <hr>
+ 		  <div>
+ 		  	<div class="col-lg-12">
+	 		  	<div class="col-lg-6 right">
+	 		  		<a class="btn btn-info" ng-click="ctqParameterForm.submitt()">Submit</a>
+	 		  	</div>
+ 		  		
+			</div>
+ 		  </div>
+      </div>
+	</div>
+</div>
+<div class="col-lg-2"></div>	
+</div>
+
+
+
+
+
+<!-- <div class="heading">
+	<h3>Process Audit</h3>                    
+	<div class="resBtnSearch">
+    	<a href="javascript:void(0)"><span class="icon16 icomoon-icon-search-3"></span></a>
+	</div>
+    <div class="search hide">
+         <form id="searchform">
+            <input type="text" id="tipue_search_input" class="top-search" placeholder="Search here ..." />
+            <input type="button" id="tipue_search_button" class="search-btn" value=""/>
+         </form>
+   </div>
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Process Audit</li>
+   </ul>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+    <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length  ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors  track by $index">{{error}}</li></ul></div>
+      <div class="panel panel-default gradient">
+       <div class="panel-heading">
+       <div class="row">
+			 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+			 <div class="panel panel-default gradient">
+			 <form class="form-horizontal" >
+        	<div class="clear"></div>
+        	<div class="col-xs-6 col-sm-6 col-md-5 col-lg-5">
+	        	<div class="form-group ">
+					<label for="assembly" class="col-lg-3 control-label">Factory : </label>
+						 <div class="col-lg-9">
+							<label for="inspection" class="control-label blue">{{processAuditForm.processAudit.factory.name}}</label>
+						</div>
+				</div>
+				
+				<div class="form-group ">
+					 <label for="inspection" class="col-lg-3 control-label">Department : </label>
+					 <div class="col-lg-9">
+								<label for="inspection" class=" control-label blue">{{processAuditForm.processAudit.department.name}}</label>
+					</div>
+				</div>
+			</div>
+			<div class="col-xs-6 col-sm-6 col-md-5 col-lg-5">
+				<div class="form-group ">
+					 <label for="inspection" class="col-lg-5 control-label">Sector : </label>
+					 <div class="col-lg-7">
+								<label for="inspection" class=" control-label blue">{{processAuditForm.processAudit.sector.name}}</label>
+					</div>
+				</div>
+				
+				<div class="form-group ">
+					 <label for="inspection" class="col-lg-5 control-label">Check List No : </label>
+					 <div class="col-lg-7">
+								<label for="inspection" class=" control-label blue">{{processAuditForm.checkListNumber}}</label>
+					</div>
+				</div>
+			</div>
+			<div class="col-xs-6 col-sm-6 col-md-2 col-lg-2 set_time">
+			<div class="form-group ">
+				<label for="stage" class="col-lg-12 control-label timer-font-size"><timer auto-start="false" > {{hhours}}:{{mminutes}}:{{sseconds}}</timer></label>
+				<div class="col-lg-5"></div>
+        	</div>
+        	</div>
+		</form>
+		</div>
+	  </div>
+	     </div> 
+       </div>
+        <div class="panel-body  clearfix">
+        <div class="row">
+			 <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+					<div class="panel panel-default gradient">
+					<div class="panel-heading"><h4><span>Criteria/Specs Image</span></h4></div>
+						<div class="panel-body clearfix">
+						<div class="cursor-pointer" ng-show="processAuditForm.isQuestionImage" ng-click="processAuditForm.openLightboxModal(processAuditForm.imageUrl)">
+							<img style="" src="{{processAuditForm.imageUrl}}" class=" img-width-ans"  />
+						</div>
+						</div>
+				</div>
+			</div> 
+			<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 stagecont">
+					<div class="panel panel-default gradient">
+						<div class="panel-heading"><h4><span>Parameter(Check Point)</span>
+						<span ng-disabled="processAuditForm.isSubmittDisabled" ng-click="processAuditForm.submitt()" class=" cursor-pointer fc-button fc-button-next fc-state-default fc-corner-right pull-right" ><span class="icon24 icomoon-icon-arrow-right-3"></span></span>
+						<span ng-click="processAuditForm.priviousQuestion()" class=" cursor-pointer fc-button fc-button-prev fc-state-default fc-corner-left pull-right"><span class="icon24 icomoon-icon-arrow-left-2"></span></span>
+						</h4>
+						</div>
+							<div class="panel-body clearfix">
+							<div class="col-lg-12">
+							   <div class="clear"></div>
+								<div ng-repeat="answer in processAuditForm.answers track by $index">
+								<div class="row">
+									<div class="col-md-12">
+										<label for="recipient-name " class="control-label que-font">{{answer.checkListQuestion.questionNumber}} / {{processAuditForm.totalQuestion}}. {{answer.question.questionText}} 
+										 <span class="red"></span></label>
+									</div>
+								    <div class="col-md-9">
+									       <input class="form-control" type="text" ng-model="processAuditForm.answers[$index].answerText"  placeholder="Observation" maxlength="255" />
+											<input type="hidden" ng-model="processAuditForm.answers[$index].result" value="{{processAuditForm.answers[$index].result}}">
+										<label class="cus-checkbox green"  ng-if="answer.question.choice == true" >
+								                <input type="radio" class="hide" ng-value="Yes" name="chackbox{{$index}}" ng-checked="processAuditForm.answers[$index].result === 'Yes'" ng-model="processAuditForm.answers[$index].result" ng-click="processAuditForm.updateSelection($index,'Yes'); processAuditForm.removeImage($index)"  id="inlineCheckbox1" > 
+								                <img ng-show="!processAuditForm.answers[$index].result || processAuditForm.answers[$index].result === 'No'" class="pass-img cursor-pointer defect-icon" src="assets/images/confirm-mini.png" />
+								                <img ng-show="processAuditForm.answers[$index].result === 'Yes'" class="pass-img cursor-pointer defect-icon" src="assets/images/press-confirm-mini.png" />
+								         </label>
+								         <label class="cus-checkbox red"  ng-if="answer.question.choice == true">
+								                 <input type="radio" class="hide" ng-value="No" ng-checked="processAuditForm.answers[$index].result === 'No'" name="chackbox{{$index}}" ng-model="processAuditForm.answers[$index].result" ng-click="processAuditForm.updateSelection($index,'No'); processAuditForm.uploadImage($index)"  id="inlineCheckbox1" > 
+								                 <img ng-show="!processAuditForm.answers[$index].result || processAuditForm.answers[$index].result === 'Yes'" class="pass-img cursor-pointer defect-icon" src="assets/images/defect-mini.png" />
+								                 <img ng-show="processAuditForm.answers[$index].result === 'No'" class="pass-img cursor-pointer defect-icon" src="assets/images/press-defect-mini.png" />
+								          </label>
+								          <label class="cus-checkbox red"  ng-if="answer.question.choice == true && processAuditForm.answers[$index].result === 'No' && processAuditForm.answers[$index].id">
+								                 <img class="pass-img cursor-pointer defect-icon" ng-click="processAuditForm.resolvedDefect(processAuditForm.answers[$index].id)"  src="assets/images/resolve-mini.png" />
+								          </label>
+								          
+								          <div ng-if="answer.question.choice == false">
+								          <br>
+								          	<input class="form-control" type="text"  ng-model="processAuditForm.answers[$index].observedValue"  placeholder="Observed Value " maxlength="10" />
+								          </div>
+									</div>
+									<div class="col-md-3">
+										<img class="cursor-pointer" ng-show="processAuditForm.isDefectHand" ng-click="processAuditForm.viewQuestionDefectList(answer.question.id)" src="assets/images/defect-hand-sign.png" />
+									</div>
+								</div>
+								<div class="clear"></div>
+								</div>
+							</div>
+							<div class="col-lg-12 right">
+		 						<div ng-show="processAuditForm.isHotSpotQuestion">
+		 							<a class="btn btn-success hide" ng-click="processAuditForm.save()">Save</a>
+									<a class="btn btn-info" ng-disabled="processAuditForm.isSubmittDisabled" ng-click="processAuditForm.submitt()">Submit</a>
+								</div>
+							</div>
+					</div>
+				</div>
+		 	</div>
+		 	
+		 	<div class="col-xs-12 col-sm-12 col-md-3 col-lg-3 stagecont">
+					<div class="panel panel-default gradient">
+						<div class="panel-heading"><h4><span>Check Sheet / Defect</span> </h4></div>
+							<div class="panel-body clearfix">
+							<div class="col-lg-12">
+							   <div class="clear"></div>
+								<div ng-repeat="answer in processAuditForm.answers track by $index">
+								<div class="row">
+									<div class="col-md-12">
+									<button type="button"  ng-click="processAuditForm.viewAllDefectList()" class="btn btn-success btn-xs tkebtn">View Defect</button>
+										 <div class="panel panel-default cursor-pointer " ng-click="processAuditForm.openLightboxModal(uploadedImage+processAuditForm.answers[$index].path)">
+												<div class="panel-body tkeimg"  >
+																<img style="" src="{{uploadedImage}}{{processAuditForm.answers[$index].path}}" class="img-width-ans-img rotate-image"  />
+												 </div>
+										  </div>
+										<button type="button" ng-click="processAuditForm.viewCurrentCheckList()" class="btn btn-info btn-xs tkebtn margin-right-5">View Current Check List</button>
+									</div>
+								</div>
+								<div class="clear"></div>
+								</div>
+							</div>
+					</div>
+				</div>
+		 	</div>
+        </div>
+      </div>
+	</div>
+</div>	
+</div>
+
+<script>
+var options = {
+
+		align: {
+			y: 'top'
+		},
+
+		offset: {
+			top: 15
+		},
+
+		handlers: {
+			click: function(e,data) {
+				/* angular.element(document.getElementById('mainCtrlId')).scope().clickOnHotSpot(data);
+			      this; // the DOM Node
+			      e;    // the Event */
+			    },
+			    mouseenter: 'show',
+			    mouseleave: 'hide'
+		}
+	};
+
+	var data = [
+	]; 
+	
+	taggd = $('.taggd').taggd( options ,data);
+
+	
+</script> 
+
+ -->

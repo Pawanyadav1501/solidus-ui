@@ -1,0 +1,87 @@
+ <div class="heading">
+	<h3>Date Wise Report</h3>                    
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Date Wise Report</li>
+   </ul>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+   <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+      <div class="panel panel-default gradient">
+        <div class="panel-heading"> <h4 class="clearfix"><span class="left">Filters</span></h4></div>
+        <div class="panel-body clearfix">
+        <div class="row">
+            <div class="col-sm-4">
+	            <div class="form-group">
+					<input  date-range-picker type="text" name="daterange6" readonly="readonly" required
+										max="myDateWaiseReport.maxDate" class="form-control date-picker" placeholder="Date Range"
+										ng-model="myDateWaiseReport.date" options="myDateWaiseReport.datePickerOptions" />
+			    </div>
+		    </div>
+		     <div class="col-sm-4">
+	            <div class="form-group">
+					<input type="text" ng-model="myDateWaiseReport.modelNumberSearchQuery"
+						ng-change="myDateWaiseReport.searchTable(2, myDateWaiseReport.modelNumberSearchQuery)" placeholder="{{myDateWaiseReport.isVendor ? 'Part Number' : main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' ? 'Part Code' : main.environment.type === 'VND_TTN' ? 'Material Number' : 'Model Number'}}" class="form-control">
+			    </div>
+		  	</div>
+		  	<div class="col-sm-4">
+	            <div class="form-group">
+					<input type="text" ng-model="myDateWaiseReport.serialNumberSearchQuery"
+						ng-change="myDateWaiseReport.searchTable(3, myDateWaiseReport.serialNumberSearchQuery)" placeholder="{{myDateWaiseReport.isVendor ? 'Job Card No./Batch No.' : (main.environment.type === 'VND_TTN') ? 'GR/DC/WO/Lot no' : main.environment.type === 'VND_LEG' ? 'Lot Details' : 'Serial Number'}}" class="form-control">
+			    </div>
+		    </div>
+		    
+			<div class="col-sm-4" ng-if="main.environment.type === 'VND_LMNS'">
+	            <div class="form-group">
+					<input type="text" ng-model="myDateWaiseReport.lotNumberSearchQuery"
+						ng-change="myDateWaiseReport.searchTable(4, myDateWaiseReport.lotNumberSearchQuery)" placeholder="Lot No./Gar No." class="form-control">
+			    </div>
+			 </div>
+		    <div ng-if="main.environment.type === 'SE_ITBU'" class="col-sm-4">
+	            <div class="form-group">
+					<select ng-model="myDateWaiseReport.factorySearchQuery" ng-change="myDateWaiseReport.searchTable(5, myDateWaiseReport.factorySearchQuery)"
+						ng-options="factory.id as factory.name for factory in myDateWaiseReport.factories" class="form-control">
+					 </select>
+			    </div>
+		  	</div>
+		    <div ng-if="main.environment.type === 'VND_TTN'" class="col-sm-4">
+	            <div class="form-group">
+					<select ng-model="myDateWaiseReport.actionCriteriaSearchQuery" ng-change="myDateWaiseReport.searchTable(6, myDateWaiseReport.actionCriteriaSearchQuery)"
+						ng-options="option.value as option.label for option in myDateWaiseReport.actionTypes" class="form-control" >
+					 </select>
+			    </div>
+		  	</div>
+			 <div class="col-sm-4">
+	            <div class="form-group">
+					<input type="text" ng-model="myDateWaiseReport.inspectorSearchQuery"
+						ng-change="myDateWaiseReport.searchTable(8, myDateWaiseReport.inspectorSearchQuery)" placeholder="Inspector Name" class="form-control">
+			    </div>
+		    </div>
+		 </div>
+       </div>
+      </div>
+  </div>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+      <div class="panel panel-default gradient">
+        <div class="panel-heading">
+        	<h4>
+        		<span>Date Wise Report</span>
+               <form class="panel-form panel-form-with-button right">
+                  <button class="btn btn-success btn-xs" type="button" ng-click="myDateWaiseReport.exportToExcel()"><span class="icomoon-icon-file-excel" aria-hidden="true"></span> Download</button>
+               </form>
+        	</h4>
+        </div>
+        <div class="panel-body noPad clearfix table-responsive">
+        	<table class="dynamicTable display table table-bordered"  datatable="" dt-options="myDateWaiseReport.dtOptions" dt-columns="myDateWaiseReport.dtColumns" dt-instance="myDateWaiseReport.dtInstanceCallback"></table>
+        </div>
+
+      </div>
+	</div>
+</div>

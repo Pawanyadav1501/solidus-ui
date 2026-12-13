@@ -1,0 +1,58 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Question Defects</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <form name="questionDefectList.form" ng-model="questionDefectList.checkList" >
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='questionDefectList' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <div class="row">
+ 		 <div class="scroll-reviwdiv">
+	 		 <div class="col-sm-12">
+			  <table class="table table-responsive table-bordered">
+					 <thead>
+						 <tr class="table-bordered">
+							 <th class="table_no ccmspoll newpoles">Number </th>
+							 <th class="ccmspoll">Question/Specs</th>
+							 <th class="ccmspoll">Category</th>
+							 <th class="ccmspoll">Stage</th>
+							 <th class="ccmspoll">Model Number</th>
+							 <th class="ccmspoll">Description</th>
+							 <th class="ccmspoll">NC Class</th>
+							 <th class="ccmspoll"> Image</th>
+						 </tr>
+					 </thead>
+					 <tbody>
+						 <tr ng-repeat="data in questionDefectList.defects track by $index" >
+						  	<td class="table_no_cont  ">{{$index+1}}</td>
+						  	<td class="tabl_no_cont " >{{data.question.questionText}}</td>
+						  	<td class="table_no_cont  ">{{data.nonConformance.category}}</td>
+						  	<td class="table_no_cont  ">{{data.nonConformance.stage}}</td>
+						  	<td class="table_no_cont  ">{{data.nonConformance.modelNumber}}</td>
+						  	<td class="table_no_cont  ">{{data.nonConformance.description}}</td>
+						  	<td class="table_no_cont  ">{{data.nonConformance.ncClass}}</td>
+							<td class="table_no_cont " >
+								<div class="inptndrem cursor-pointer">
+									 <img class="inptndrem"  ng-click="questionDefectList.openLightboxModal(data.imageUrl)" src="{{data.imageUrl}}" />
+								 </div>
+							</td>
+						 </tr>
+				 </tbody>
+			  </table> 
+	 		 </div>
+ 		 </div>
+ 		 </div>
+ 		  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-12 text-right">
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+        </form>
+	</div>
+</div>

@@ -1,0 +1,126 @@
+<div class="heading">
+	<h3>Configure Form</h3>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li>
+			<a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a>
+			<span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+		</li>
+		<li class="active">Configure Form</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='logisticFormForm' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4><span>Configure Form</span></h4>
+			</div>
+			<div class="panel-body clearfix">
+				<div class="row">
+					<div class="col-md-3">
+						<div class="panel panel-default nwpanel">
+							<div class="panel panel-default gradient">
+								<div class="panel-heading">
+									<h4><span>Choose {{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Commodity' : null}} Category</span></h4>
+								</div>
+								<div class="panel-body clearfix">
+									<div class="form-group">
+										<label for="recipient-name" class="control-label required">{{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Commodity' : null}} Category</label>
+										<select ng-change="logisticFormForm.changeSpotBuySubCategory()" ng-model="logisticFormForm.formData.spotBuySubCategory.id"
+										 	ng-options="spotBuySubCategory.id as spotBuySubCategory.name for spotBuySubCategory in logisticFormForm.spotBuySubCategories" class="form-control">
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-9 stagecont">
+						<div class="panel panel-default gradient">
+							<div class="panel-heading">
+								<h4><span>Form Field</span></h4>
+							</div>
+							<div class="panel-body covbody">
+								<div class="clear"></div>
+								<div id="image-holder"></div>
+								<div class="row" ng-show="logisticFormForm.isAddMore">
+									<div class="col-lg-4 col-sm-4">
+										<div class="form-group ">
+											<label for="recipient-name" class="control-label">Title<span class="red">*</span></label>
+											<input type="text" maxlength="100" ng-model="logisticFormForm.formData.title"
+												placeholder="Title" class="form-control">
+										</div>
+									</div>
+									<div class="col-lg-4 col-sm-4">
+										<div class="form-group ">
+											<label for="recipient-name" class="control-label">Revision Date<span class="red">*</span></label>
+											<input date-range-picker name="daterange6" readonly="readonly" placeholder="Revision Date" max="logisticFormForm.maxDate"
+											 class="form-control date-picker" type="text" ng-model="logisticFormForm.formData.formRevision.revisionDate"
+											 options="{singleDatePicker: true,locale: {format: 'DD-MM-YYYY'}}" required>
+										</div>
+									</div>
+									<div class="col-lg-4 col-sm-4">
+										<div class="form-group ">
+											<label for="recipient-name" class="control-label">Revision reason<span class="red">*</span></label>
+											<input type="text" maxlength="500" ng-model="logisticFormForm.formData.formRevision.history"
+											 placeholder="Revision reason" class="form-control">
+										</div>
+									</div>
+								</div>
+								<div class="row" ng-show="logisticFormForm.isAddMore">
+									<div class="col-lg-12 col-sm-12">
+										<hr>
+									</div>
+								</div>
+								<div ng-repeat="formField in logisticFormForm.formData.formFields track by $index">
+									<div class="row">
+										<div class="col-sm-4">
+											<div class="form-group ">
+												<label for="recipient-name" class="control-label">Field Ordering<span class="red">*</span></label>
+												<input type="text" maxlength="10" placeholder="Field Ordering" ng-model="logisticFormForm.formData.formFields[$index].ordering"
+												 class="form-control">
+											</div>
+										</div>
+										<div class="col-sm-6">
+											<div class="form-group ">
+												<label for="recipient-name" class="control-label control-label-full-width">Field<span class="red">*</span></label>
+												<select ng-model="logisticFormForm.formData.formFields[$index].field.id" ng-options="fieldData.id as fieldData.label for fieldData in logisticFormForm.fieldData"
+													class="form-control form-control-with-action-button"></select>
+												<a ng-if="$index != 0" class="right marginT5" href="javascript:void(0)" ng-click="logisticFormForm.deleteFormField($index)">
+													<span class="icomoon-icon-remove-3 red" aria-hidden="true"></span></a>
+											</div>
+										</div>
+										<div class="col-lg-2 col-sm-2 col-xs-2">
+											<div class="form-group">
+												<br>
+												<div class="marginT10 text-right">
+												 	<input type="checkbox" ng-model="formField.mandatory"> Mandatory
+										 		</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="row" ng-show="logisticFormForm.isAddMore">
+									<div class="col-lg-12 col-sm-12">
+										<div class="form-group ">
+											<button class="btn btn-success btn-xs pull-right" ng-click="logisticFormForm.addFormField()">Add
+												More</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-12 center" ng-show="logisticFormForm.isAddMore">
+							<a class="btn btn-info" ng-click="logisticFormForm.save()">Submit</a>
+							<button class="btn btn-default marginL5" type="button" ng-click="logisticFormForm.cancel()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

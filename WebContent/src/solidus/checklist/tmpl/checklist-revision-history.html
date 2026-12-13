@@ -1,0 +1,47 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Revision History</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <form name="checkListRevisionHistory.form" ng-model="checkListRevisionHistory.checkList" >
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='checkListRevisionHistory' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <div class="clear"></div>
+ 		 <div class="row">
+ 		 <div class="scroll-reviwdiv">
+	 		 <div class="col-sm-12">
+			  <table class="table table-responsive table-bordered">
+					 <thead>
+						 <tr class="table-bordered">
+						 	 <th class="table_no ccmspoll newpoles">Revision </th>
+							 <th class="table_no ccmspoll newpoles">Date </th>
+							 <th class="ccmspoll">Modification History</th>
+							 <th class="ccmspoll">Modify By</th>
+						 </tr>
+					 </thead>
+					 <tbody>
+						 <tr ng-repeat="checkListRevision in checkListRevisionHistory.checkList.checkListRevisions track by $index" >
+						  	<td class="table_no_cont  ">{{checkListRevision.revisionNumber}}</td>
+						  	<td class="tabl_no_cont " >{{checkListRevision.revisionDate}}</td>
+							<td class="table_no_cont " >{{checkListRevision.history}} </td>
+							<td class="table_no_cont " >{{checkListRevision.changedBy.firstName}}  {{checkListRevision.changedBy.lastName}}</td>
+						 </tr>
+				 </tbody>
+			  </table> 
+	 		 </div>
+ 		 </div>
+ 		 </div>
+ 		  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-offset-9 col-lg-5">
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+        </form>
+	</div>
+</div>

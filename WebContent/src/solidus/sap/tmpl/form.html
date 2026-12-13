@@ -1,0 +1,111 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">SAP</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='sapForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li></ul>
+			</div>
+			<form name="form" ng-model="sapForm.formData" ng-submit="sapForm.submit()" novalidate>
+				<div class="row">
+					<div class="col-lg-4 col-sm-4">
+						<div class="form-group ">
+							<label class="control-label required" >Date</label>
+							<input date-range-picker readonly="readonly" class="form-control date-picker" type="text"
+								 ng-model="sapForm.formData.date" max="sapForm.maxDate" options="{singleDatePicker: true, locale: {format: 'DD-MM-YYYY'}}" />
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-4">
+						<div class="form-group ">
+							<label class="control-label required" >Inspection Lot</label>
+							<input type="text" ng-model="sapForm.formData.lotNumber" class="form-control" />
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-4">
+						<div class="form-group ">
+							<label class="control-label required" >Material Group</label>
+							<input type="text" ng-model="sapForm.formData.materialGroup" class="form-control" />
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-4">
+						<div class="form-group ">
+							<label class="control-label required" >Material Number</label>
+							<input type="text" ng-model="sapForm.formData.materialNumber" class="form-control" />
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-4">
+						<div class="form-group ">
+							<label class="control-label required" >Material Description</label>
+							<input type="text" ng-model="sapForm.formData.materialDescription" class="form-control" />
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-4">
+						<div class="form-group ">
+							<label class="control-label required" >Lot Quantity</label>
+							<input type="number" ng-model="sapForm.formData.lotQuantity" class="form-control" />
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-4">
+						<div class="form-group ">
+							<label class="control-label required" >Vendor</label>
+							<input type="text" ng-model="sapForm.formData.vendorCode" class="form-control" />
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-4">
+						<div class="form-group ">
+							<label class="control-label required" >Lot Status</label>
+							<input type="text" ng-model="sapForm.formData.lotStatus" class="form-control" />
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-4">
+						<div class="form-group ">
+							<label class="control-label" >Skip Lot</label>
+							<input type="text" ng-model="sapForm.formData.skipLot" class="form-control" maxlength="1"/>
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-4">
+						<div class="form-group ">
+							<label class="control-label" >Dyn.mod.rule</label>
+							<input type="text" ng-model="sapForm.formData.modRule" class="form-control" />
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-4">
+						<div class="form-group ">
+							<label class="control-label required" >DC Number</label>
+							<input type="text" ng-model="sapForm.formData.dcNumber" class="form-control" />
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-4">
+						<div class="form-group ">
+							<label class="control-label required" >Total lead time(in days)</label>
+							<input type="number" ng-model="sapForm.formData.leadTime" class="form-control" />
+						</div>
+					</div>
+					<div class="col-lg-4 col-sm-4">
+						<div class="form-group ">
+							<label class="control-label required" >QDisc Number</label>
+							<input type="text" ng-model="sapForm.formData.referenceNumber" class="form-control" />
+						</div>
+					</div>
+				</div>
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit" >Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	
+	</div>
+</div>

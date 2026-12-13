@@ -1,0 +1,192 @@
+
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Bulk Upload</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='bulkUploadForm' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors track by $index ">{{error}}</li>
+			</ul>
+		</div>
+		<form name="bulkUploadForm.form" ng-model="bulkUploadForm.assembly">
+
+			<div class="row margin-bottom10">
+				<div class="col-sm-3">
+					<input type="radio" ng-value="'inspection'"
+						ng-checked="bulkUploadForm.mode === 'inspection'" id="checkbox1"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('inspection');"> <label
+						for="checkbox1" class="control-label">Inspection</label>
+				</div>
+				<div class="col-sm-3">
+					<input type="radio" ng-value="audit"
+						ng-checked="bulkUploadForm.mode === 'audit'" id="checkbox2"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('audit');"> <label
+						for="checkbox2" class="control-label">Audit</label>
+				</div>
+				<div class="col-sm-3">
+					<input type="radio" ng-value="employee"
+						ng-checked="bulkUploadForm.mode === 'employee'" id="checkbox3"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('employee');"> <label
+						for="checkbox3" class="control-label">Employee</label>
+				</div>
+				<div
+					ng-if="main.environment.type === 'SE_ITBU' || main.environment.type === 'SE_VDD'"
+					class="col-sm-3">
+					<input type="radio" ng-value="spotbuy"
+						ng-checked="bulkUploadForm.mode === 'spotbuy'" id="checkbox4"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('spotbuy');"> <label
+						for="checkbox4" class="control-label">Spot Buy</label>
+				</div>
+				<div
+					ng-if="main.environment.type !== 'SE_ITBU' && main.environment.type !== 'SE_VDD' && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND'
+				&& main.environment.type !== 'VND_LEG'"
+					class="col-sm-3">
+					<input type="radio" ng-value="iqc"
+						ng-checked="bulkUploadForm.mode === 'iqc'" id="checkbox5"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('iqc');"> <label
+						for="checkbox5" class="control-label">IQC</label>
+				</div>
+				<div
+					ng-if="main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC'"
+					class="col-sm-3">
+					<input type="radio" ng-value="iqcChecklist"
+						ng-checked="bulkUploadForm.mode === 'iqcChecklist'" id="checkbox6"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('iqcChecklist');"> <label
+						for="checkbox6" class="control-label">IQC Checklist</label>
+				</div>
+				<div ng-if="main.environment.type === 'VND_VTV'" class="col-sm-3">
+					<input type="radio" ng-value="item"
+						ng-checked="bulkUploadForm.mode === 'item'" id="checkbox7"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('item');"> <label
+						for="checkbox7" class="control-label">Item</label>
+				</div>
+				<div
+					ng-if="main.environment.type === 'SW_IND' || main.environment.type === 'TFC'"
+					class="col-sm-3">
+					<input type="radio" ng-value="item"
+						ng-checked="bulkUploadForm.mode === 'item'" id="checkbox7"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('item');"> <label
+						for="checkbox7" class="control-label">Item</label>
+				</div>
+				<div ng-if="main.environment.type === 'VND_VTV'" class="col-sm-3">
+					<input type="radio" ng-value="supplier"
+						ng-checked="bulkUploadForm.mode === 'supplier'" id="checkbox8"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('supplier');"> <label
+						for="checkbox8" class="control-label">Supplier</label>
+				</div>
+				<div ng-if="main.environment.type === 'VND_TTN'" class="col-sm-3">
+					<input type="radio" ng-value="sap"
+						ng-checked="bulkUploadForm.mode === 'sap'" id="checkbox9"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('sap');"> <label
+						for="checkbox9" class="control-label">SAP</label>
+				</div>
+				<div ng-if="main.environment.type === 'VND_TTN'" class="col-sm-3">
+					<input type="radio" ng-value="sapiqc"
+						ng-checked="bulkUploadForm.mode === 'sapiqc'" id="checkbox10"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('sapiqc');"> <label
+						for="checkbox10" class="control-label">IQC Checklist</label>
+				</div>
+				<div ng-if="main.environment.type === 'VND_TTN'" class="col-sm-3">
+					<input type="radio" ng-value="defect"
+						ng-checked="bulkUploadForm.mode === 'defect'" id="checkbox11"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('defect');"> <label
+						for="checkbox11" class="control-label">Defect</label>
+				</div>
+				<div ng-if="main.environment.type === 'VND_TTN'" class="col-sm-3">
+					<input type="radio" ng-value="udcode"
+						ng-checked="bulkUploadForm.mode === 'udcode'" id="checkbox12"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('udcode');"> <label
+						for="checkbox12" class="control-label">UD/Defect Code</label>
+				</div>
+				<div
+					ng-if="main.environment.type === 'VND_LMNS' || main.environment.type === 'VND'"
+					class="col-sm-3">
+					<input type="radio" ng-value="materialpdi"
+						ng-checked="bulkUploadForm.mode === 'materialpdi'" id="checkbox13"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('materialpdi');"> <label
+						for="checkbox13" class="control-label">PDI Checklist</label>
+				</div>
+				<div ng-if="main.environment.type === 'VND_LMNS'" class="col-sm-3">
+					<input type="radio" ng-value="materialiqc"
+						ng-checked="bulkUploadForm.mode === 'materialiqc'" id="checkbox14"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('materialiqc');"> <label
+						for="checkbox14" class="control-label">IQC Checklist</label>
+				</div>
+				<div ng-if="main.environment.type === 'VND_VTV'" class="col-sm-3">
+					<input type="radio" ng-value="importquantity"
+						ng-checked="bulkUploadForm.mode === 'importquantity'"
+						id="checkbox15" ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('importquantity');"> <label
+						for="checkbox15" class="control-label">Import Quantity</label>
+				</div>
+				<div ng-if="main.environment.type === 'VND_LEG'" class="col-sm-3">
+					<input type="radio" ng-value="legrandiqc"
+						ng-checked="bulkUploadForm.mode === 'legrandiqc'" id="checkbox16"
+						ng-model="bulkUploadForm.mode" name="mode"
+						ng-click="bulkUploadForm.updateMode('legrandiqc');"> <label
+						for="checkbox16" class="control-label">IQC</label>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">File</label>
+						<div
+							class="uploader custome-uploader-bulk newupload uploader-full">
+							<input type="file"
+								accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+								id="" bulk-model="bulkUploadFile" name="fileinput" class=""><span
+								class="filename custome-filename-bulk" id="file-name-id"
+								style="-moz-user-select: none;">{{bulkUploadForm.fileName}}</span><span
+								class="action" style="-moz-user-select: none;">Choose
+								File</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-sm-12">
+					<div class="form-group ">
+						<a class="btn btn-success"
+							href="{{bulkUploadForm.fileDownloadPath}}" target="_blank"><span
+							class="icomoon-icon-file-download " aria-hidden="true"></span>&nbsp;&nbsp;
+							Download Format&nbsp;&nbsp;</a>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" ng-click="bulkUploadForm.submit()"
+							type="button">Submit</button>
+						<button class="btn btn-default" type="button"
+							ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

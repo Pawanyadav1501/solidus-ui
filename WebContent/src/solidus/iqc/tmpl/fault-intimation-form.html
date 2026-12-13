@@ -1,0 +1,177 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Fault Intimation</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="faultIntimationForm.form">
+			<div class="alert alert-danger hideDiv"
+				ng-class="errorContainer.name=='faultIntimationForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="clear"></div>
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<button class="btn btn-xs btn-info right marginB10"
+						ng-click="faultIntimationForm.viewAllDefectList()">View
+						Defects</button>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label required">Type</label> <select
+							ng-model="faultIntimationForm.formData.faultIntimation.type"
+							class="form-control"
+							ng-options="option.value as option.label for option in faultIntimationForm.type"
+							ng-change="faultIntimationForm.onTypeChange()">
+						</select>
+					</div>
+				</div>
+				<div
+					ng-if="faultIntimationForm.formData.faultIntimation.type === 'Inprocess'"
+					class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label required">Responsible Person</label>
+						<div isteven-multi-select class="max-control-height"
+							input-model="faultIntimationForm.appusers"
+							output-model="faultIntimationForm.responsiblePersons"
+							button-label="name" item-label="name" max-height="200px"
+							max-labels="1" output-properties="id" tick-property="ticked"
+							on-item-click="faultIntimationForm.fClick( data )"
+							on-reset="faultIntimationForm.fReset()" selection-mode="single">
+						</div>
+					</div>
+				</div>
+				<div
+					ng-if="faultIntimationForm.formData.faultIntimation.type === 'Inprocess'"
+					class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label">Responsible Person Email</label> <input
+							type="text" class="form-control" ng-disabled="true"
+							ng-model="faultIntimationForm.responsiblePersonEmail">
+					</div>
+				</div>
+				<div
+					ng-if="faultIntimationForm.formData.faultIntimation.type === 'Supplier'"
+					class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label required">Supplier</label>
+						<div isteven-multi-select class="max-control-height"
+							input-model="faultIntimationForm.distributors"
+							output-model="faultIntimationForm.selectedDistributor"
+							button-label="name" item-label="name" max-height="200px"
+							max-labels="1" output-properties="id" tick-property="ticked"
+							on-item-click="faultIntimationForm.distributorClick(data)"
+							on-reset="faultIntimationForm.distributorReset()"
+							selection-mode="single"></div>
+					</div>
+				</div>
+				<div
+					ng-if="faultIntimationForm.formData.faultIntimation.type === 'Supplier'"
+					class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label">Supplier GAR Email</label> <input
+							type="text" class="form-control" ng-disabled="true"
+							ng-model="faultIntimationForm.supplierGarEmail">
+					</div>
+				</div>
+				<div
+					ng-if="faultIntimationForm.formData.faultIntimation.type === 'Supplier'"
+					class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label">Supplier Site Name</label> <input
+							type="text" class="form-control" ng-disabled="true"
+							ng-model="faultIntimationForm.supplierSiteName">
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label"
+							ng-class="main.environment.type === 'VND_LEG' ? '' : 'required'">Expected
+							Action to be Taken</label> <select
+							ng-model="faultIntimationForm.formData.faultIntimation.expectedAction"
+							class="form-control"
+							ng-options="option.value as option.label for option in faultIntimationForm.actionTypes">
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label required">Severity</label> <select
+							ng-model="faultIntimationForm.formData.faultIntimation.severity"
+							class="form-control"
+							ng-options="option.value as option.label for option in faultIntimationForm.severities">
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label required">Target Date</label> <input
+							date-range-picker readonly="readonly"
+							class="form-control date-picker" type="text"
+							ng-model="faultIntimationForm.formData.faultIntimation.targetDate"
+							min="faultIntimationForm.minDate"
+							options="{singleDatePicker: true, locale: {format: 'DD-MM-YYYY'}}" />
+					</div>
+				</div>
+
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group">
+						<label class="control-label">Fault Intimation Team</label> <select
+							ng-model="faultIntimationForm.formData.faultIntimation.faultIntimationTeam.id"
+							class="form-control"
+							ng-options="faultIntimationTeam.id as faultIntimationTeam.name for faultIntimationTeam in faultIntimationForm.faultIntimationTeams"
+							name="faultIntimationTeam" required></select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group">
+						<label class="control-label">Rejected Quantity</label> <input
+							type="number" placeholder="Rejected Quantity"
+							class="form-control"
+							ng-model="faultIntimationForm.formData.rejectedQuantity" min="0">
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label">CC
+							Member</label>
+						<div isteven-multi-select
+							input-model="faultIntimationForm.ccusers"
+							output-model="faultIntimationForm.formData.faultIntimation.members"
+							button-label="name" item-label="name" max-label-height="200px"
+							output-properties="id" tick-property="ticked"></div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label for="textarea2" class="control-label required">Description</label>
+						<textarea maxlength="500" id="textarea2"
+							ng-model="faultIntimationForm.formData.faultIntimation.description"
+							rows="2" class="form-control limit uniform"></textarea>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-success" type="button"
+							ng-click="faultIntimationForm.submit()">{{main.environment.type
+							=== 'VND_TTN' ? 'Verdict' : 'Confirm'}}</button>
+						<button class="btn btn-default" type="button"
+							ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

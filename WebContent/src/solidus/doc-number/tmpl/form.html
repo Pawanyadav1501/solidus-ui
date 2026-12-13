@@ -1,0 +1,39 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Document Number</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='docNumberForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <form name="docNumberForm.form" ng-model="shiftForm.shift" ng-submit="docNumberForm.submit()">
+ 		   <div class="row">
+ 		    <div class="col-lg-12 col-sm-12">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Document Number<span class="red">*</span></label>
+				 <input type="text" ng-model="docNumberForm.docNumber.number" class="form-control">
+			  </div>
+		     </div>
+ 		   </div>
+ 		   <div class="row">
+ 		    <div class="col-lg-12 col-sm-12">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Revision<span class="red">*</span></label>
+				 <input type="text" ng-model="docNumberForm.docNumber.revision" class="form-control">
+			  </div>
+		     </div>
+ 		   </div>
+       	  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-offset-8 col-lg-4">
+					<button class="btn btn-info" type="submit">Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+      </form>
+	</div>
+</div>

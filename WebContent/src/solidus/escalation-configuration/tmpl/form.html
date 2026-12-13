@@ -1,0 +1,52 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">Escalation Configuration - {{escalationConfigurationForm.titleSuffix}}</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='escalationConfigurationForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<form name="escalationConfigurationForm.form" ng-model="escalationConfigurationForm.escalationConfiguration"
+			 ng-submit="escalationConfigurationForm.submit()">
+				<div class="row">
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Department<span class="red">*</span></label> 
+							<select ng-model="escalationConfigurationForm.escalationConfiguration.department.id" ng-options="department.id as department.name for department in escalationConfigurationForm.departments"
+								class="form-control" ng-disabled="escalationConfigurationForm.isUpdate">
+							</select>
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Escalation Time (In Hours)<span class="red">*</span></label>
+							<input type="text" ng-model="escalationConfigurationForm.escalationConfiguration.escalationTime" class="form-control">
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Level<span class="red">*</span></label>
+							<input type="text" ng-model="escalationConfigurationForm.escalationConfiguration.level" ng-disabled="escalationConfigurationForm.isUpdate" class="form-control">
+						</div>
+					</div>
+				</div>
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit">Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

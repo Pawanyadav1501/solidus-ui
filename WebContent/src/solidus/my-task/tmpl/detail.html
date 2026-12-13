@@ -1,0 +1,144 @@
+<div class="heading">
+	<h3>My Task Detail</h3>
+	<div class="resBtnSearch">
+		<a href="javascript:void(0)">
+			<span class="icon16 icomoon-icon-search-3"></span>
+		</a>
+	</div>
+	<div class="search hide">
+		<form id="searchform">
+			<input type="text" id="tipue_search_input" class="top-search" placeholder="Search here ..." />
+			<input type="button" id="tipue_search_button" class="search-btn" value="" />
+		</form>
+	</div>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li>
+			<a href="javascript:void(0)" class="tip" title="back to dashboard">
+				<span class="icon16 icomoon-icon-screen-2"></span>
+			</a>
+			<span class="divider">
+				<span class="icon16 icomoon-icon-arrow-right-3"></span>
+			</span>
+		</li>
+		<li class="active">My Task Detail</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4><span>My Task Detail</span></h4>
+			</div>
+			<div class="panel-body">
+				<form name="myTaskDetail.form" ng-model="myTaskDetail.review" ng-submit="myTaskDetail.save()">
+					<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='myTaskDetail' && errors.length ? 'showDiv' : 'hideDiv'">
+						<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+					</div>
+					<div class="row">
+						<div class="col-sm-4"><h4>Inspection Number: <strong class="blue">{{myTaskDetail.review.number}}</strong></h4></div>
+						<div class="col-sm-4"><h4>Inspection Duration: <strong class="blue">{{myTaskDetail.review.formatedTime}}</strong></h4></div>
+						<div class="col-sm-4"><h4>{{main.environment.type === 'VND_TTN' ? 'Material Group' : 'Product Family'}}: <strong class="blue">{{myTaskDetail.review.assembly.product.name}}</strong></h4></div>
+						<div class="col-sm-4"><h4>Sub Assembly Name: <strong class="blue">{{myTaskDetail.review.assembly.name}}</strong></h4></div>
+						<div ng-if="myTaskDetail.review.jobOrderNumber" class="col-sm-4"><h4>JO Number: <strong class="blue">{{myTaskDetail.review.jobOrderNumber}}</strong></h4></div>
+						<div class="col-sm-4"><h4>{{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' ? 'Part Code' : (main.environment.type === 'VND_TTN') ? 'Material Number' : 'Model Number'}}:
+							<strong class="blue">{{myTaskDetail.review.modelNumber}}</strong></h4></div>
+						<div class="col-sm-4"><h4>{{main.environment.type === 'VND' ? 'Job Card No./Batch No.' : (main.environment.type === 'VND_TTN') ? 'GR/DC/WO/Lot No.' : (main.environment.type === 'VND_LEG') ? 'Lot Details' : 'Serial Number'}}:
+							<strong class="blue">{{myTaskDetail.review.serialNumber}}</strong></h4></div>
+						<div ng-if="myTaskDetail.review.customerName" class="col-sm-4"><h4>Customer Name: <strong class="blue">{{myTaskDetail.review.customerName}}</strong></h4></div>
+						<div ng-if="myTaskDetail.review.quantity" class="col-sm-4"><h4>{{main.environment.type === 'VND_TTN' ? 'Lot' : null}} Quantity: <strong class="blue">{{myTaskDetail.review.quantity}}</strong></h4></div>
+						<div ng-if="myTaskDetail.review.upsNumber" class="col-sm-4"><h4>No.of Ups: <strong class="blue">{{myTaskDetail.review.upsNumber}}</strong></h4></div>
+						<div ng-if="myTaskDetail.review.sampleQuantity" class="col-sm-4"><h4>Sample Quantity: <strong class="blue">{{myTaskDetail.review.sampleQuantity}}</strong></h4></div>
+						<div ng-if="myTaskDetail.review.type" class="col-sm-4"><h4>Type: <strong class="blue">{{myTaskDetail.review.type === 'INHOUSE' ? 'Inhouse' : myTaskDetail.review.type === 'SUPPLIER' ? 'Supplier' : 'Sub Contract'}}</strong></h4></div>
+						<div ng-if="myTaskDetail.review.lotNumber" class="col-sm-4"><h4>Lot No./Gar No.: <strong class="blue">{{myTaskDetail.review.lotNumber}}</strong></h4></div>
+						<div ng-if="myTaskDetail.review.product" class="col-sm-4"><h4>Material Group: <strong class="blue">{{myTaskDetail.review.product.name}} {{myTaskDetail.review.product.drawingNumber ? ' - ' + myTaskDetail.review.product.drawingNumber : null}}</strong></h4></div>
+						<div ng-if="myTaskDetail.review.manufacture" class="col-sm-4"><h4>Manufacturer: <strong class="blue">{{myTaskDetail.review.manufacture.name}} {{myTaskDetail.review.manufacture.vendorCode ? ' - ' + myTaskDetail.review.manufacture.vendorCode : null}}</strong></h4></div>
+						<div ng-if="myTaskDetail.review.distributor" class="col-sm-6"><h4>Supplier: <strong class="blue">{{myTaskDetail.review.distributor.name}}</strong></h4></div>					
+					</div>
+					<div class="clear"></div>
+					<div class="row">
+						<div class="col-sm-12">
+							<uib-tabset active="active">
+								<uib-tab index="$index" ng-repeat="tab in tabs" select="myTaskDetail.onTabSelect($index)" heading="{{tab.title}}" disable="tab.disabled">
+									<div class="scroll-reviwdiv">
+										<table class="table table-responsive table-bordered">
+											<thead>
+												<tr class="table-bordered">
+													<th>S.No</th>
+													<th>Check Point</th>
+													<th>Specification/Tolerance</th>
+													<th>Criteria/Specs Image</th>
+													<th ng-repeat="inspectionround in tab.content.inspectionRounds track by $index">Observations
+														<span ng-if="inspectionround.name">({{inspectionround.name}})</span>
+													</th>
+													<th ng-repeat="inspectionround in tab.content.inspectionRounds track by $index">OK Image
+														<span ng-if="inspectionround.name">({{inspectionround.name}})</span>
+													</th>
+													<th ng-repeat="inspectionround in tab.content.inspectionRounds track by $index">Attachment
+														<span ng-if="inspectionround.name">({{inspectionround.name}})</span>
+													</th>
+													<th ng-repeat="inspectionround in tab.content.inspectionRounds track by $index">Result
+														<span ng-if="inspectionround.name">({{inspectionround.name}})</span>
+													</th>
+													<th ng-if="main.environment.type === 'VND_TTN'" ng-repeat="inspectionround in tab.content.inspectionRounds track by $index" >
+														Action <span ng-if="inspectionround.name">({{inspectionround.name}})</span>
+													</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr ng-repeat="data in tab.content.stageInspectionQuestions">
+													<td>{{$index+1}}</td>
+													<td>{{data.question.questionText}}</td>
+													<td><span ng-if="data.question.expectedValue">{{data.question.expectedValue + "," + " +" + data.question.positiveLimit + "," + " -" + data.question.negativeLimit}}</span></td>
+													<td>
+														<div class="inptndrem cursor-pointer">
+															<img class="inptndrem" ng-click="myTaskDetail.openLightboxModal(data.question.imgUrl)" ng-src="{{data.question.imgUrl}}"
+																 fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png" src="{{data.question.imgUrl}}" />
+															 <img ng-if="!data.question.imgUrl" alt="No Image Available" src="assets/images/no-image-available.png">
+														</div>
+													</td>
+													<td ng-repeat="stageInspectionAnswer in data.stageInspectionAnswers track by $index">
+														<a ng-if="stageInspectionAnswer.answer.observations.length > 0" class="cursor-pointer" ng-click="myTaskDetail.viewObservationsList(stageInspectionAnswer.answer.observations)">View Observations</a><br>
+														{{stageInspectionAnswer.answer.answerText}}<br>
+														<span ng-if="!data.question.choice && stageInspectionAnswer.answer.observedValue">
+															<strong class="blue">Observed Value:</strong> {{stageInspectionAnswer.answer.observedValue}} {{data.question.unit}}</span>
+													</td>
+													<td ng-repeat="stageInspectionAnswer in data.stageInspectionAnswers track by $index">
+														<img class="inptndrem cursor-pointer" ng-if="stageInspectionAnswer.answer.imgUrl" ng-click="myTaskDetail.openLightboxModal(stageInspectionAnswer.answer.imgUrl)"
+															 ng-src="{{stageInspectionAnswer.answer.imgUrl}}" fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png"/>
+													</td>
+													<td ng-repeat="stageInspectionAnswer in data.stageInspectionAnswers track by $index">
+														<i class="minia-icon-download green cursor-pointer" ng-if="stageInspectionAnswer.answer.attachment" ng-click="myTaskDetail.downloadFile(stageInspectionAnswer.answer.attachment)" title="{{stageInspectionAnswer.answer.attachment}}"></i>
+													</td>
+													<td ng-repeat="stageInspectionAnswer in data.stageInspectionAnswers">
+														<img ng-if="stageInspectionAnswer.answer.result=='OK'" class="pass-img" src="assets/images/passed.png" />
+														<img ng-if="stageInspectionAnswer.answer.result=='Defect'" class="pass-img cursor-pointer" ng-click="myTaskDetail.resolveDefect(stageInspectionAnswer.answer.id, tab.id, tab.index)"
+															 src="assets/images/defect.png" />
+														<img ng-if="stageInspectionAnswer.answer.result=='Resolved'" class="pass-img cursor-pointer" ng-click="myTaskDetail.viewDefectDetail(stageInspectionAnswer.answer.id)"
+															 src="assets/images/resolved.png" />
+														<img ng-if="stageInspectionAnswer.answer.result=='NA'" class="pass-img cursor-pointer" src="assets/images/na.png" ng-bootbox-title="Not Applicable Reason" ng-bootbox-custom-dialog="{{stageInspectionAnswer.answer.notApplicableReason}}" ng-bootbox-buttons="{ main: { label: 'OK', className: 'btn-primary', callback: function() }}" />	 
+														<br>{{stageInspectionAnswer.answer.answeredBy.firstName}} {{stageInspectionAnswer.answer.answeredBy.lastName}}
+													</td>
+													<td ng-if="main.environment.type === 'VND_TTN'" ng-repeat="stageInspectionAnswer in data.stageInspectionAnswers track by $index" >
+														<a class="cursor-pointer" ng-click="myTaskDetail.inspectAgain(stageInspectionAnswer.answer.id)">Double Inspection</a><br>
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</uib-tab>
+							</uib-tabset>
+						</div>
+					</div>
+					<div class="row modal-footer">
+						<div class="form-group">
+							<div class="col-lg-12 text-right">
+								<button class="btn btn-success" type="button" ng-click="myTaskDetail.submit()">{{main.environment.type === 'VND_TTN' ? 'Verdict' : 'Submit'}}</button>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>

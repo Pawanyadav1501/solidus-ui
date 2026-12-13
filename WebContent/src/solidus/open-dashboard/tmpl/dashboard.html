@@ -1,0 +1,225 @@
+<div class="open-dashboard-wrapper">
+<div class="row marginB10">
+	<div class="col-lg-12">
+
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='openDashboard' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+		</div>
+
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4>Filters</h4>
+			</div>
+			<div class="panel-body clearfix">
+				<div class="row">
+					<div class="col-sm-3 hide">
+						<div class="form-group">
+							<input date-range-picker type="text" name="daterange6" readonly="readonly" required max="openDashboard.maxDate"
+								 class="form-control date-picker" placeholder="From Date" ng-model="openDashboard.fromDate" options="{singleDatePicker: true,locale: {format: 'DD-MM-YYYY'}}"
+							/>
+						</div>
+					</div>
+					<div class="col-sm-3">
+						<div class="form-group">
+							<input date-range-picker type="text" name="daterange6" readonly="readonly" required max="openDashboard.maxDate"
+								 class="form-control date-picker" placeholder="Date Range" ng-model="openDashboard.date" options="openDashboard.datePickerOptions"
+							/>
+						</div>
+					</div>
+					<div class="col-sm-3">
+						<div class="form-group">
+							<select ng-model="openDashboard.month" class="form-control">
+								<option value="1">January</option>
+								<option value="2">February</option>
+								<option value="3">March</option>
+								<option value="4">April</option>
+								<option value="5">May</option>
+								<option value="6">June</option>
+								<option value="7">July</option>
+								<option value="8">August</option>
+								<option value="9">September</option>
+								<option value="10">October</option>
+								<option value="11">November</option>
+								<option value="12">December</option>
+							</select>
+						</div>
+					</div>
+					<div class="col-sm-3">
+						<div class="form-group">
+							<select ng-model="openDashboard.year" class="form-control" ng-options="year.value as year.label for year in openDashboard.years">
+							</select>
+						</div>
+					</div>
+					<div class="col-sm-3">
+						<div class="form-group">
+							<button class="btn btn-info" type="button" ng-click="openDashboard.applyFilter()">Apply</button>
+							<button class="btn btn-danger" type="button" ng-click="openDashboard.clearFilter()">Clear</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<div class="row">
+	<div class="col-lg-12">
+		<uib-tabset active="openDashboard.activeTab">
+			<uib-tab index="0" heading="Inspection Reports">
+				<div class="row">
+					<div class="col-lg-4 chart-item" ng-show="openDashboard.loadDashboardCharts" ng-class="openDashboard.expandedChart == 'locationWisePPMReport'? 'col-lg-8 expanded' : 'col-lg-4'">
+						<span class="fa fa-expand btn-chart-resize" ng-click="openDashboard.expandChart('locationWisePPMReport')" ng-class="openDashboard.expandedChart == 'locationWisePPMReport'? 'fa-compress' : 'fa-expand'"></span>
+						<div id="locationWisePPMReport" class="chart-standard">
+							<!-- <button type="button" class="btn btn-success btn-xs btn-chart-download right"
+								ng-click="openDashboard.downloadLocationWisePPMReport()">
+									<span class="icomoon-icon-file-download "></span> Download</button> -->
+							<canvas tc-chartjs-bar chart-data="openDashboard.locationWisePPM.data" chart-options="openDashboard.locationWisePPM.options"
+								 chart-click="openDashboard.locationWisePPMClick(event)"></canvas>
+						</div>
+					</div>
+
+					<div class="col-lg-4 chart-item" ng-show="openDashboard.isProductWiseTrandReportShow" ng-class="openDashboard.expandedChart == 'productWiseTrandReport'? 'col-lg-8 expanded' : 'col-lg-4'">
+						<span class="fa fa-expand btn-chart-resize" ng-click="openDashboard.expandChart('productWiseTrandReport')" ng-class="openDashboard.expandedChart == 'defectParetoReport'? 'fa-compress' : 'fa-expand'"></span>
+						<div id="productWiseTrandReport" class="chart-standard">
+							<canvas tc-chartjs-bar chart-data="openDashboard.productWiseTrand.data" chart-options="openDashboard.productWiseTrand.options"
+								 chart-click="openDashboard.productWisePPMClick(event)"></canvas>
+						</div>
+					</div>
+
+					<div class="col-lg-4 chart-item" ng-show="openDashboard.isDefectParetoShow" ng-class="openDashboard.expandedChart == 'defectParetoReport'? 'col-lg-8 expanded' : 'col-lg-4'">
+						<span class="fa fa-expand btn-chart-resize" ng-click="openDashboard.expandChart('defectParetoReport')" ng-class="openDashboard.expandedChart == 'defectParetoReport'? 'fa-compress' : 'fa-expand'"></span>
+						<div id="defectParetoReport" class="chart-standard">
+							<canvas tc-chartjs-bar chart-data="openDashboard.defectPareto.data" chart-options="openDashboard.defectPareto.options"></canvas>
+						</div>
+					</div>
+
+					<div class="col-lg-4 chart-item" ng-show="openDashboard.isStageWisePeopleShow" ng-class="openDashboard.expandedChart == 'stageWisePeopleReport'? 'col-lg-8 expanded' : 'col-lg-4'">
+						<span class="fa fa-expand btn-chart-resize" ng-click="openDashboard.expandChart('stageWisePeopleReport')" ng-class="openDashboard.expandedChart == 'stageWisePeopleReport'? 'fa-compress' : 'fa-expand'"></span>
+						<div id="stageWisePeopleReport" class="chart-standard">
+							<canvas tc-chartjs-pie chart-data="openDashboard.stageWisePeople.data" chart-options="openDashboard.stageWisePeople.options"></canvas>
+						</div>
+					</div>
+				</div>
+
+				<div class="row" ng-show="openDashboard.isOperatorWaisePerformanceTrandShow">
+					<div class="col-lg-12">
+						<div id="operatorWaisePerformanceTrandReport" class="chart-standard">
+							<canvas tc-chartjs-bar height="275" width="950" chart-data="openDashboard.operatorWaisePerformanceTrand.data"
+								 chart-options="openDashboard.operatorWaisePerformanceTrand.options"></canvas>
+						</div>
+					</div>
+				</div>
+
+				<div class="row" ng-show="openDashboard.isInspectorWisePerformanceTrandShow">
+					<div class="col-lg-12">
+						<div id="inspectorWaisePerformanceTrandReport" class="chart-standard">
+							<canvas tc-chartjs-bar height="275" width="950" chart-data="openDashboard.inspectorWisePerformanceTrand.data"
+								 chart-options="openDashboard.inspectorWisePerformanceTrand.options"></canvas>
+						</div>
+					</div>
+				</div>
+			</uib-tab>
+
+			<uib-tab index="1" heading="Audit Reports">
+				<div class="row">
+					<div class="col-lg-4 chart-item" ng-show="openDashboard.loadDashboardCharts" ng-class="openDashboard.expandedChart == 'locationWisePAReport'? 'col-lg-8 expanded' : 'col-lg-4'">
+						<span class="fa fa-expand btn-chart-resize" ng-click="openDashboard.expandChart('locationWisePAReport')" ng-class="openDashboard.expandedChart == 'locationWisePAReport'? 'fa-compress' : 'fa-expand'"></span>
+						<div id="locationWisePAReport" class="chart-standard">
+							<canvas tc-chartjs-bar chart-data="openDashboard.locationWisePA.data" chart-click="openDashboard.locationWiseProcessAuidtClick(event)"
+								 chart-options="openDashboard.locationWisePA.options"></canvas>
+						</div>
+					</div>
+					<div class="col-lg-4 chart-item" ng-show="openDashboard.locationWisePA.isProcessAuditWiseTrendShow" ng-class="openDashboard.expandedChart == 'PAWiseTrendReport'? 'col-lg-8 expanded' : 'col-lg-4'">
+						<span class="fa fa-expand btn-chart-resize" ng-click="openDashboard.expandChart('PAWiseTrendReport')" ng-class="openDashboard.expandedChart == 'PAWiseTrendReport'? 'fa-compress' : 'fa-expand'"></span>
+						<div id="PAWiseTrendReport" class="chart-standard">
+							<canvas tc-chartjs-bar chart-data="openDashboard.processAuditWiseTrend.data" chart-options="openDashboard.processAuditWiseTrend.options"
+								 chart-click="openDashboard.processAuditWisePAClick(event)"></canvas>
+						</div>
+					</div>
+
+					<div class="col-lg-4 chart-item" ng-show="openDashboard.locationWisePA.isProcessAuditParetoShow" ng-class="openDashboard.expandedChart == 'PAParetoReport'? 'col-lg-8 expanded' : 'col-lg-4'">
+						<span class="fa fa-expand btn-chart-resize" ng-click="openDashboard.expandChart('PAParetoReport')" ng-class="openDashboard.expandedChart == 'PAParetoReport'? 'fa-compress' : 'fa-expand'"></span>
+						<div id="PAParetoReport" class="chart-standard">
+							<canvas tc-chartjs-bar chart-data="openDashboard.processAuditPareto.data" chart-options="openDashboard.processAuditPareto.options"></canvas>
+						</div>
+					</div>
+
+					<div class="col-lg-4 chart-item" ng-show="openDashboard.locationWisePA.isPAStageWisePeopleShow" ng-class="openDashboard.expandedChart == 'stageWisePeoplePAReport'? 'col-lg-8 expanded' : 'col-lg-4'">
+						<span class="fa fa-expand btn-chart-resize" ng-click="openDashboard.expandChart('stageWisePeoplePAReport')"
+							 ng-class="openDashboard.expandedChart == 'stageWisePeoplePAReport'? 'fa-compress' : 'fa-expand'"></span>
+						<div id="stageWisePeoplePAReport" class="chart-standard">
+							<canvas tc-chartjs-pie chart-data="openDashboard.stageWisePeoplePA.data" chart-options="openDashboard.stageWisePeoplePA.options"></canvas>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-12" ng-show="openDashboard.locationWisePA.isPAPeopleWisePerformanceTrendShow">
+						<div id="peopleWaisePerformanceTrandReport" class="chart-standard">
+							<canvas tc-chartjs-bar height="275" width="950" chart-data="openDashboard.peopleWisePerformanceTrendPA.data"
+								 chart-options="openDashboard.peopleWisePerformanceTrendPA.options"></canvas>
+						</div>
+					</div>
+				</div>
+			</uib-tab>
+
+			<uib-tab index="2" heading="SPC Reports">
+				<div class="row">
+					<div class="col-lg-4 chart-item" ng-show="openDashboard.loadDashboardCharts" ng-class="openDashboard.expandedChart == 'locationWiseCPKReport'? 'col-lg-8 expanded' : 'col-lg-4'">
+						<span class="fa fa-expand btn-chart-resize" ng-click="openDashboard.expandChart('locationWiseCPKReport')" ng-class="openDashboard.expandedChart == 'locationWiseCPKReport'? 'fa-compress' : 'fa-expand'"></span>
+						<div id="locationWiseCPKReport" class="chart-standard">
+							<canvas tc-chartjs-bar chart-data="openDashboard.locationWiseCpk.data" chart-options="openDashboard.locationWiseCpk.options"
+								chart-click="openDashboard.locationWiseCpkClick(event)"></canvas>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="tbl-overall-dashboard">
+							<ul class="overall-dashboard-indicator-list clearfix">
+								<li><label class="overall-dashboard-indicator td-green"></label>In Control</li>
+								<li><label class="overall-dashboard-indicator td-yellow"></label>Warning</li>
+							</ul>
+							<table class="table table-bordered">
+								<tr>
+									<td rowspan="2" class="td-transparent"></td>
+									<td class="td-overall-dashboard td-blue header1" colspan="{{openDashboard.dashboard.zValues.length}}">Factory</td>
+								</tr>
+								<tr>
+									<td class="td-overall-dashboard td-blue text-center header2" ng-class="zValue.value > 0 ? 'cursor-pointer' : 'cursor-not-allowed'"
+										 ng-repeat="zValue in openDashboard.dashboard.zValues track by $index"
+										 ng-click="openDashboard.loadFactoryWiseCpk($index)">{{zValue.factoryName}}</td>
+								</tr>
+								<tr>
+									<th>Z Value</th>
+									<td class="td-overall-dashboard" ng-class="zValue.limit && zValue.value < zValue.limit ? 'td-yellow' : 'td-green'" ng-repeat="zValue in openDashboard.dashboard.zValues track by $index">{{zValue.value | customNumber: 2}}</td>
+								</tr>
+								<tr>
+									<th>CPK</th>
+									<td class="td-overall-dashboard" ng-class="cpkValue.limit && cpkValue.value < cpkValue.limit ? 'td-yellow' : 'td-green'"
+										 ng-repeat="cpkValue in openDashboard.dashboard.cpkValues track by $index">{{cpkValue.value | customNumber: 2}}</td>
+								</tr>
+							</table>
+							<table class="table table-bordered margin-top17" ng-if="openDashboard.locationWiseCpk.factoryId > 0 && openDashboard.locationWiseCpk.processStageReports.length > 0">
+								<tr>
+									<td class="td-overall-dashboard td-blue header2">Process Stages - {{openDashboard.locationWiseCpk.factoryName}}</td>
+									<td class="td-overall-dashboard td-blue text-center header2">Z Value</td>
+									<td class="td-overall-dashboard td-blue text-center header2">CPK</td>
+								</tr>
+								<tr ng-repeat="processStageReport in openDashboard.locationWiseCpk.processStageReports track by $index">
+									<th>{{processStageReport.name}}</th>
+									<td ng-class="openDashboard.locationWiseCpk.zValueLimit && processStageReport.zValue < openDashboard.locationWiseCpk.zValueLimit ? 'td-yellow' : 'td-green'"
+										class="td-overall-dashboard">{{processStageReport.zValue | customNumber: 2}}</td>
+									<td ng-class="openDashboard.locationWiseCpk.cpkValueLimit && processStageReport.cpkValue < openDashboard.locationWiseCpk.cpkValueLimit ? 'td-yellow' : 'td-green'"
+										class="td-overall-dashboard">{{processStageReport.cpkValue | customNumber: 2}}</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</div>
+			</uib-tab>
+
+		</uib-tabset>
+	</div>
+</div>
+</div>

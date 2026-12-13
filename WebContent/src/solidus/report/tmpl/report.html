@@ -1,0 +1,156 @@
+<div class="heading">
+   <h3>Reports</h3>                    
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Reports</li>
+   </ul>
+</div>
+<div class="row">
+ <div class="col-lg-12">
+  <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='report' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+  <div class="panel panel-default gradient invoice">
+	 <div class="panel-heading clearfix">
+	 <h4 class="left"><span>Select Here:</span></h4></div>
+     <div class="panel-body">
+       <div class="row">
+ 		     <div class="col-lg-4 col-sm-4">
+			  <div class="form-group ">
+				<label for="recipient-name" class="control-label">Product</label>
+				<select ng-change="report.changeProduct()" ng-model="report.product.id" ng-options="product.id as product.name for product in report.products" class="form-control"></select>
+			  </div>
+ 		    </div>
+		    <div class="col-lg-4 col-sm-4">
+			  <div class="form-group ">
+				<label for="recipient-name" class="control-label">Assembly</label>
+				<select ng-change="report.changeAssembly()" ng-model="report.assembly.id" ng-options="assembly.id as assembly.name for assembly in report.assemblies" class="form-control"></select>
+			 </div>
+ 		    </div>
+ 		     <div class="col-lg-4 col-sm-4">
+			  <div class="form-group ">
+				<label for="recipient-name" class="control-label">Batch</label>
+				<select ng-change="report.changeBatch()" ng-model="report.batch.id" ng-options="batch.id as batch.batchNumber for batch in report.batches" class="form-control"></select>
+			 </div>
+ 		    </div>
+ 		   </div>
+     </div>
+  </div>
+ </div>
+</div>
+
+<div class="row" ng-if="report.showReportDetails">
+ <div class="col-lg-12">
+   <div class="panel panel-default gradient invoice">
+	    <div class="panel-heading">
+        	 <h4 class="clearfix">
+          	   <span class="left"></span>
+               <form class="panel-form right">
+                   <button class="btn btn-danger btn-xs" type="button" ng-click="report.downloadAsPdf()"><span class="icomoon-icon-file-download "></span>&nbsp;&nbsp; Download</button>
+               </form>
+        	</h4>
+        </div>
+     <div class="panel-body">
+     <div class="row">
+ 		<div class="col-lg-offset-2 col-lg-6">
+ 		   <p><strong style="margin-left:21px" class="red">Final Inspection Reports</strong></p>
+ 		</div>
+ 		<div class="col-lg-4">
+ 		   <ul class="list-unstyled">
+              <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Doc Ref.: <strong class="red">{{report.batchReport.docNumber}}</strong></li>
+               <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Rev No.: <strong class="red"> {{report.batchReport.revisionNumber}}</strong></li>
+            	<li><span class="icon16 icomoon-icon-arrow-right-3"></span>Rev Date: <strong class="red"> {{report.batchReport.revisionDate}}</strong></li>
+            </ul>
+ 		</div>
+ 	 </div>
+ 	 <hr>
+ 	  <div class="row">
+ 	  <div class="col-lg-4">
+ 		   <ul class="list-unstyled">
+              <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Report No.: <strong class="red"> {{report.batchReport.reportNumber}}</strong></li>
+               <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Product Name: <strong class="red">{{report.batchReport.productName}}</strong></li>
+                 <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Batch No.: <strong class="red">{{report.batchReport.batchNumber}}</strong></li>
+            </ul>
+ 		</div>
+ 		<div class="col-lg-4">
+ 		   <ul class="list-unstyled">
+              <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Date: <strong class="red">{{report.batchReport.reportDate}}</strong></li>
+               <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Assembly Name.: <strong class="red">{{report.batchReport.assemblyName}}</strong></li>
+               <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Batch Qty: <strong class="red">{{report.batchReport.bacthQuantity}}</strong></li>
+            </ul>
+ 		</div>
+ 		<div class="col-lg-4">
+ 		   <ul class="list-unstyled">
+              <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Client: <strong class="red">{{report.batchReport.clientName}}</strong></li>
+               <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Drawing No.: <strong class="red">{{report.batchReport.drawingNumber}}</strong></li>
+               <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Sample Qty: <strong class="red">{{report.batchReport.sampleQuantity}}</strong></li>
+            </ul>
+ 		</div>
+ 	 </div>
+     <div class="clearfix"></div>
+     <div class="scroll-report table-responsive">
+      <table class="responsive table table-bordered margin-0">
+        <thead>
+          <tr>
+           	<th colspan="1" >Parameters / Specifications </th>
+           	<th colspan="{{report.batchReport.inspections.length}}">Measured Values By Inspections</th>
+          </tr>
+          <tr>
+           	 <th colspan="1"></th> <th style="text-align:center;" ng-repeat="number in report.batchReport.inspections track by $index">{{$index+1}} <br>{{number}}</th>
+          </tr>
+        </thead>
+         <tbody>
+           <tr ng-repeat="reportLineItems in report.batchReport.reportLineItems">
+               <td>{{reportLineItems.specification}}</td>
+               <td ng-repeat="measuredValues in reportLineItems.measuredValues">{{measuredValues.value}}</td>
+           </tr>
+         </tbody>
+        </table>
+        </div>
+        <div class="row">
+ 	  	  <div class="col-lg-4"> 
+			<ul class="list-unstyled">
+              <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Inspections Duration: <strong class="red">{{report.batchReport.inspectionTime}}</strong></li>
+               <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Raw Material Report: <strong class="red">------</strong></li>
+               <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Hardness Report: <strong class="red">--------</strong></li>
+            </ul>
+          </div>
+ 	     <div class=" col-lg-offset-4 col-lg-4"> 
+ 	      <ul class="list-unstyled">
+              <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Inspector Name: <strong class="red" ng-repeat="nspectorName in report.batchReport.inspectorNames track by $index"> {{nspectorName}}</strong></li>
+               <li><span class="icon16 icomoon-icon-arrow-right-3"></span>Supervisor Name: <strong class="red">{{report.batchReport.superwisorName}}</strong></li>
+            </ul>
+            </div>
+ 	  </div>
+	  <div class="clearfix"></div>
+      <div class="invoice-footer">
+      <div class="row">
+ 	  	  <div class="col-lg-offset-2 col-lg-6">
+ 	  	  		<form class="form-horizontal">
+            <div class="form-group">
+              <label class="col-lg-5 control-label" for="checkboxes"></label>
+              <div class="col-lg-7">
+                <label class="checkbox-inline">
+                    <input type="checkbox" id="inlineCheckbox1" ng-disabled="true" value="option1" ng-checked="report.batchReport.status==true"> Accepted
+                </label>
+                <label class="checkbox-inline">
+                    <input type="checkbox" id="inlineCheckbox1" ng-disabled="true" value="option1" ng-checked="report.batchReport.status==false"> Rejected
+                </label>
+              </div>
+             </div>
+          </form>
+ 	  	   </div>
+ 	  	   <div class="col-lg-4">
+ 	  	    <ul class="list-unstyled">
+              <li>Signature: <strong class="red">--------</strong></li>
+            </ul>
+ 	  	   </div>
+ 	  </div>
+      </div>
+                               
+     </div>
+	</div><!-- End .panel -->
+  </div>
+</div><!-- End .row -->

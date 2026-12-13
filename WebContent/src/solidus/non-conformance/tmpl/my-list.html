@@ -1,0 +1,85 @@
+<div class="heading">
+	<h3>Assigned Non Conformances</h3>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li>
+			<a href="javascript:void(0)" class="tip" title="back to dashboard">
+				<span class="icon16 icomoon-icon-screen-2"></span>
+			</a>
+			<span class="divider">
+				<span class="icon16 icomoon-icon-arrow-right-3"></span>
+			</span>
+		</li>
+		<li class="active">Assigned Non Conformances</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+		</div>
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4 class="clearfix"><span class="left">Filters</span></h4>
+			</div>
+			<div class="panel-body clearfix">
+				<div class="row">
+					<div class="col-sm-4">
+						<div class="form-group">
+							<input date-range-picker type="text" name="daterange6" readonly="readonly" required max="myNonConformanceList.maxDate" class="form-control date-picker"
+								 placeholder="Date Range" ng-model="myNonConformanceList.date" options="myNonConformanceList.datePickerOptions" />
+						</div>
+					</div>
+					<div class="col-sm-4">
+						<div class="form-group">
+							<input type="text" ng-model="myNonConformanceList.departmentSearchQuery" ng-change="myNonConformanceList.departmentSearchTable()"
+								 placeholder="Department" class="form-control">
+						</div>
+					</div>
+					<div class="col-sm-4">
+						<div class="form-group">
+							<input type="text" ng-model="myNonConformanceList.responsiblePersonNameSearchQuery" ng-change="myNonConformanceList.responsiblePersonNameSearchTable()"
+								 placeholder="Res Person" class="form-control">
+						</div>
+					</div>
+					<div class="col-sm-4">
+						<div class="form-group">
+							<select ng-model="myNonConformanceList.factorySearchQuery" ng-change="myNonConformanceList.factorySearchTable()"
+								ng-options="factory.id as factory.name for factory in myNonConformanceList.factories" class="form-control">
+							</select>
+						</div>
+					</div>
+					<div class="col-sm-4">
+						<div class="form-group">
+							<select ng-model="myNonConformanceList.statusSearchQuery" ng-change="myNonConformanceList.statusSearchTable()" class="form-control">
+								<option value="">Status</option>
+								<option value="OPEN">OPEN</option>
+								<option value="INPROGRESS">INPROGRESS</option>
+								<option value="REJECTED">REJECTED</option>
+								<option value="CLOSED">CLOSED</option>
+							</select>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+        	<h4>
+        		<span>Assigned Non Conformances</span>
+               <form class="panel-form panel-form-with-button right">
+                  <button class="btn btn-success btn-xs" type="button" ng-click="myNonConformanceList.exportToExcel()"><span class="icomoon-icon-file-excel" aria-hidden="true"></span> Download</button>
+               </form>
+        	</h4>
+			</div>
+			<div class="panel-body noPad clearfix table-responsive responsive">
+				<table class="dynamicTable display table table-bordered" datatable="" dt-options="myNonConformanceList.dtOptions" dt-columns="myNonConformanceList.dtColumns"
+					 dt-instance="myNonConformanceList.dtInstanceCallback"></table>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,79 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Assign Assemblies</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='assignAssemblyForm' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors track by $index">{{error}}</li>
+			</ul>
+		</div>
+		<form name="assignAssemblyForm.form" ng-model="assignAssemblyForm.assignAssembly"
+			ng-submit="assignAssemblyForm.save()">
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group">
+						<label for="recipient-name" class="control-label required">Product</label>
+						<div isteven-multi-select input-model="assignAssemblyForm.products"
+							output-model="assignAssemblyForm.selectedProducts" button-label="name" item-label="name"
+							max-height="200px" max-labels="1" output-properties="id" tick-property="ticked"
+							on-item-click="assignAssemblyForm.fClick( data )" on-select-none="assignAssemblyForm.fSelectNone()"
+							on-reset="assignAssemblyForm.fReset()" selection-mode="single"
+							disable-property="assignAssemblyForm.isUpdate"
+							on-search-change="assignAssemblyForm.fSearchChange( data )">
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Assembly</label>
+						<select ng-change="assignAssemblyForm.changeAssembly()"
+							ng-disabled="assignAssemblyForm.isUpdate"
+							ng-model="assignAssemblyForm.assignAssembly.assembly.id"
+							ng-options="assembly.id as assembly.name for assembly in assignAssemblyForm.assemblies"
+							class="form-control">
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group clearfix">
+						<label for="recipient-name" class="control-label required">Stages / Inspection Rounds</label>
+						<div ng-repeat="assignAssemblyItem in assignAssemblyForm.assignAssemblyItems track by $index">
+							<div class="left margin-right-25">
+								<input type="checkbox" ng-model="assignAssemblyItem.checked"
+									ng-disabled="assignAssemblyForm.isUpdate"> {{assignAssemblyItem.name}}
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Inspectors</label>
+						<div isteven-multi-select input-model="assignAssemblyForm.appusers"
+							output-model="assignAssemblyForm.assignAssembly.inspectors" button-label="name"
+							item-label="name" max-height="200px" max-label-height="200px" output-properties="id"
+							tick-property="ticked" on-open="fOpen()" on-close="fClose()" on-item-click="fClick( data )"
+							on-select-all="fSelectAll()" on-select-none="fSelectNone()" on-reset="fReset()"
+							on-clear="fClear()" on-search-change="fSearchChange( data )">
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="submit"
+							ng-disabled="assignAssemblyForm.isSubmitDisabled">Submit</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

@@ -1,0 +1,58 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Copy Check List</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='copyCheckListForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <form name="copyCheckListForm.form" ng-model="copyCheckListForm.checkList" ng-submit="copyCheckListForm.save()">
+ 		  <div class="row">
+ 		  	<div class="col-lg-12 col-sm-12">
+				<div class="form-group ">
+					<label for="recipient-name" class="control-label">Title<span class="red">*</span></label>
+					<input type="text" maxlength="100" ng-model="copyCheckListForm.checkList.title" class="form-control">
+				</div>
+			</div>
+ 		    <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">{{main.environment.type === 'VND_TTN' ? 'Material Group' : 'Product'}}<span class="red">*</span></label>
+					<div isteven-multi-select
+						input-model="copyCheckListForm.products"
+						output-model="copyCheckListForm.selectedProducts"
+						button-label="name" item-label="name" max-height="200px"
+						max-labels="1" output-properties="id" tick-property="ticked"
+						on-item-click="copyCheckListForm.fClick( data )"
+						on-reset="copyCheckListForm.fReset()" selection-mode="single">
+					</div>
+			 </div>
+ 		   </div>
+ 		   <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">Assembly <span class="red">*</span></label>
+				<select ng-change="copyCheckListForm.changeAssembly()" id="assemblyList" ng-model="copyCheckListForm.checkList.assembly.id" ng-options="assembly.id as assembly.name for assembly in copyCheckListForm.assemblies" class="form-control">
+				</select>
+			</div>
+ 		   </div>
+ 		   <div class="col-lg-12 col-sm-12">
+			 <div class="form-group " ng-show="copyCheckListForm.isVisiableStage">
+				<label for="recipient-name" class="control-label">Stage <span class="red">*</span></label>
+				<select ng-change="copyCheckListForm.changeStage()" id="stageList"  ng-model="copyCheckListForm.checkList.stage.id" ng-options="numberOfStage.id as numberOfStage.stageName for numberOfStage in copyCheckListForm.numberOfStages" class="form-control">
+				</select>
+			</div>
+ 		   </div>
+ 		  </div>
+       	  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="right">
+					<button class="btn btn-info" type="submit">Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+      </form>
+	</div>
+</div>

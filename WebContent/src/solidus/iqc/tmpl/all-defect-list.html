@@ -1,0 +1,65 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Defects</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="iqcDefectList.form" ng-model="iqcDefectList.checkList">
+			<div class="alert alert-danger hideDiv"
+				ng-class="errorContainer.name=='iqcDefectList' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="row">
+				<div class="scroll-reviwdiv">
+					<div class="col-sm-12">
+						<table class="table table-responsive table-bordered">
+							<thead>
+								<tr class="table-bordered">
+									<th>Sr. No.</th>
+									<th>Question/Specs</th>
+									<th>Defect</th>
+									<th>Defect Description</th>
+									<th>Image</th>
+									<th>Expected value</th>
+									<th>Tolerance limit(+ve &amp; -ve)</th>
+									<th>Observations</th>
+									<th>Serial Number</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr ng-repeat="data in iqcDefectList.defects track by $index">
+									<td>{{$index+1}}</td>
+									<td>{{data.question.questionText}}</td>
+									<td>{{data.defect.name}}</td>
+									<td>{{data.defectNote}}</td>
+									<td><div class="inptndrem cursor-pointer">
+											<img ng-if="data.imageUrl" class="inptndrem" ng-click="iqcDefectList.openLightboxModal(data.imageUrl)"
+												src="{{data.imageUrl}}" loading-src="assets/images/loading-image.png"
+												fallback-src="assets/images/image-not-found.png" ng-src="{{data.imageUrl}}" />
+											<img ng-if="!data.imageUrl" alt="No Image Available" src="assets/images/no-image-available.png">
+										</div>
+									</td>
+									<td>{{data.question.expectedValue}} {{data.question.unit}}</td>
+									<td><span ng-if="!data.question.choice">{{data.question.positiveLimit}} {{data.question.unit}} &amp; {{data.question.negativeLimit}} {{data.question.unit}}</span></td>
+									<td><a ng-if="data.observations.length > 0" ng-click="iqcDefectList.viewObservationsList($index)">View Observations</a></td>
+									<td>{{data.sampleInspection.serialNumber}}</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="right">
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

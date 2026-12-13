@@ -1,0 +1,86 @@
+<div class="heading">
+	<h3>Checkpoints</h3>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li>
+			<a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a>
+			<span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+		</li>
+		<li class="active">Checkpoints</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4 class="clearfix"><span class="left">Filters</span></h4>
+			</div>
+			<div class="panel-body clearfix">
+				<div class="row">
+					<div class="col-sm-3" ng-if="(main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG')">
+						<div class="form-group ">
+							<input type="text" ng-model="spotBuyQuestionList.sampleAttributeSearchQuery" placeholder="Sample Attribute / Variable" class="form-control"
+								ng-change="spotBuyQuestionList.searchTable(2, spotBuyQuestionList.sampleAttributeSearchQuery)" >
+						</div>
+					</div>
+					<div class="col-sm-3">
+						<div class="form-group ">
+							<input type="text" ng-model="spotBuyQuestionList.questionTextSearchQuery" placeholder="Spec / Data" class="form-control"
+								ng-change="spotBuyQuestionList.searchTable(3, spotBuyQuestionList.questionTextSearchQuery)" >
+						</div>
+					</div>
+					<div class="col-sm-3">
+						<div class="form-group ">
+							<input type="text" ng-model="spotBuyQuestionList.subCategorySearchQuery" placeholder="{{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' ? 'Commodity Category' : main.environment.type === 'VND_TTN' ? 'Stage' : main.environment.type === 'VND_LMNS' ? 'Material' : main.environment.type === 'VND' ? 'Part' : 'Category'}}" class="form-control"
+								ng-change="spotBuyQuestionList.searchTable(5, spotBuyQuestionList.subCategorySearchQuery)">
+						</div>
+					</div>
+			          <div ng-if="main.environment.type === 'VND_TTN'" class="col-sm-3">
+			            <input type="text" ng-model="spotBuyQuestionList.materialSearchQuery"
+			            	ng-change="spotBuyQuestionList.searchTable(6, spotBuyQuestionList.materialSearchQuery)" placeholder="Material" class="form-control">
+			          </div>
+			          <div ng-if="main.environment.type === 'VND_TTN'" class="col-sm-3">
+			            <input type="text" ng-model="spotBuyQuestionList.materialGroupSearchQuery"
+			            	ng-change="spotBuyQuestionList.searchTable(7, spotBuyQuestionList.materialGroupSearchQuery)" placeholder="Material Group" class="form-control">
+			          </div>
+			          <div ng-if="main.environment.type === 'VND_LMNS' || main.environment.type === 'VND'" class="col-sm-3">
+			            <input type="text" ng-model="spotBuyQuestionList.modelNumberSearchQuery"
+			            	ng-change="spotBuyQuestionList.searchTable(8, spotBuyQuestionList.modelNumberSearchQuery)" placeholder="{{main.environment.type === 'VND' ? 'Part Number' : 'Model Number'}}" class="form-control">
+			          </div>
+			          <div ng-if="spotBuyType === 'IQC' && main.environment.type === 'VND_LMNS'" class="col-sm-3">
+			            <input type="text" ng-model="spotBuyQuestionList.materialGroupSearchQuery"
+			            	ng-change="spotBuyQuestionList.searchTable(9, spotBuyQuestionList.materialGroupSearchQuery)" placeholder="Material Group" class="form-control">
+			          </div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4 class="clearfix">
+					<span class="left">Checkpoints</span>
+					<form class="panel-form right">
+						<button class="btn btn-danger btn-xs marginR10" ng-disabled="spotBuyQuestionList.disableDeleteBtn" type="button"
+						 ng-click="spotBuyQuestionList.deleteMultipleItems()"><span class="fa fa-trash-o" aria-hidden="true"></span> Delete
+						</button>
+						<button class="btn btn-info btn-xs" type="button" ng-click="spotBuyQuestionList.saveOrUpdate(null)">
+							<span class="icomoon-icon-plus" aria-hidden="true"></span>&nbsp;&nbsp; New&nbsp;&nbsp;</button>
+					</form>
+				</h4>
+			</div>
+			<div class="panel-body noPad clearfix table-responsive">
+				<table class="dynamicTable display table table-bordered" datatable="" dt-options="spotBuyQuestionList.dtOptions"
+				 dt-columns="spotBuyQuestionList.dtColumns" dt-instance="spotBuyQuestionList.dtInstanceCallback"></table>
+			</div>
+
+		</div>
+	</div>
+</div>

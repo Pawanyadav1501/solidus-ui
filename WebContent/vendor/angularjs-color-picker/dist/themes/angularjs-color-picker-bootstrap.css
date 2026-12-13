@@ -1,0 +1,37 @@
+/*!
+ * angularjs-color-picker v3.4.8
+ * https://github.com/ruhley/angular-color-picker/
+ *
+ * Copyright 2017 ruhley
+ *
+ * 2017-10-06 09:52:03
+ *
+ */
+.color-picker-wrapper .color-picker-input-wrapper {
+  width: 100%;
+}
+.color-picker-wrapper .color-picker-swatch:not(.input-group-addon) {
+  height: 28px;
+}
+.color-picker-wrapper.color-picker-swatch-only .input-group .input-group-addon {
+  border-radius: 4px;
+}
+
+/* Custom css */
+.color-picker-wrapper .color-picker-input {
+    height: 34px;
+    width: 100%;
+    padding: 6px 36px 6px 12px;
+    font-size: 14px;
+    line-height: 1.428571429;
+    color: #555;
+    vertical-align: middle;
+    background-color: #fff;
+    background-image: none;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);
+    -webkit-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+    transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+}

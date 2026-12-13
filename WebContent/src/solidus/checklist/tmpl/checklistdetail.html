@@ -1,0 +1,70 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Check List</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <form name="checkDetail.form" ng-model="checkDetail.checkList" >
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='checkDetail' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <div class="row">
+ 		  <div class="col-sm-6">
+			   <ul class="list-unstyled">
+				<li><h4>Title: <strong class="blue">{{checkDetail.checkList.title}}</strong></h4></li>
+				<li ng-if="checkDetail.checkList.product"><h4>{{main.environment.type === 'VND_TTN' ? 'Material Group' : 'Product Family'}} : <strong class="blue">{{checkDetail.checkList.product.name}}</strong></h4></li>
+				<li ng-if="checkDetail.checkList.assembly"><h4>{{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Part Code' : main.environment.type === 'VND_TTN' ? 'Material Number' : 'Model Number'}} : <strong class="blue">{{checkDetail.checkList.assembly.drawingNumber}}</strong></h4></li>
+				<li ng-if="checkDetail.checkList.auditArea"><h4>Audit area: <strong class="blue">{{checkDetail.checkList.auditArea.name}}</strong></h4></li>
+			  </ul>
+			 </div>
+			<div class="col-sm-6">
+			   <ul class="list-unstyled">
+				<li><h4>Number: <strong class="blue">{{checkDetail.checkList.number}}</strong></h4></li>
+				<li ng-if="checkDetail.checkList.assembly"><h4>Assembly: <strong class="blue">{{checkDetail.checkList.assembly.name}}</strong></h4></li>
+				<li ng-if="checkDetail.checkList.stage"><h4>Stage: <strong class="blue">{{checkDetail.checkList.stage.stageName}}</strong></h4></li>
+			  </ul>
+			</div>
+ 		 </div>
+ 		 <div class="clear"></div>
+ 		 <div class="row">
+ 		 <div class="scroll-reviwdiv">
+	 		 <div class="col-sm-12">
+			  <table class="table table-responsive table-bordered">
+					 <thead>
+						 <tr class="table-bordered">
+							 <th>Number </th>
+							 <th>Question/Specs</th>
+							 <th>Criteria/Specs Image</th>
+							 <!-- <th>Action</th> -->
+						 </tr>
+					 </thead>
+					 <tbody>
+						 <tr ng-repeat="data in checkDetail.checkList.checkListQuestions track by $index" >
+						  	<td>{{$index+1}}</td>
+						  	<td><pre class="question-text">{{data.question.questionText}}</pre></td>
+							<td>
+								<div class="inptndrem cursor-pointer">
+									 <img class="inptndrem" ng-src="{{data.imageUrl}}" src="{{data.imageUrl}}" fallback-src="assets/images/image-not-found.png"
+										 loading-src="assets/images/loading-image.png"  ng-click="checkDetail.openLightboxModal(data.imageUrl)"  />
+									 <img ng-if="!data.imageUrl" alt="No Image Available" src="assets/images/no-image-available.png">
+								 </div>
+							</td>
+						  	<!-- <td><a href="javascript:void(0)" ng-click="checkDetail.uploadImage(data.question.id)"><span class=" icomoon-icon-file-upload green" aria-hidden="true"></span>Upload Image</a></td> -->
+						 </tr>
+				 </tbody>
+			  </table> 
+	 		 </div>
+ 		 </div>
+ 		 </div>
+ 		  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="right">
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+        </form>
+	</div>
+</div>

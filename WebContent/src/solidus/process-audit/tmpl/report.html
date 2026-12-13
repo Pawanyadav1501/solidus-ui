@@ -1,0 +1,105 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Final Audit check sheet</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="reportProcessAudit.form" ng-model="reportProcessAudit.report" ng-submit="reportProcessAudit.save()">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='reportProcessAudit' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+			</div>
+			<div class="row">
+				<div class="col-sm-4">
+					<ul class="list-unstyled">
+						<li><h4>Audit Number : <strong class="blue">{{reportProcessAudit.report.number}}</strong></h4></li>
+						<li><h4>Factory : <strong class="blue">{{reportProcessAudit.report.factory.name}}</strong></h4></li>
+						<li><h4>Frequency : <strong class="blue">{{reportProcessAudit.report.frequency}}</strong></h4></li>
+					</ul>
+				</div>
+				<div class="col-sm-4">
+					<ul class="list-unstyled">
+						<li><h4>Date : <strong class="blue">{{reportProcessAudit.report.createdOn | date: 'dd-MM-yyyy h:mm a'}}</strong></h4></li>
+						<li><h4>Sector : <strong class="blue">{{reportProcessAudit.report.sector.name}}</strong></h4></li>
+						<li ng-if="reportProcessAudit.report.auditType === 'FIVE_S_AUDIT'"><h4>Total Rating : <strong class="blue">{{reportProcessAudit.totalRating}}</strong></h4></li>
+					</ul>
+				</div>
+				<div class="col-sm-4">
+					<ul class="list-unstyled">
+						<li><h4>Audit Duration : <strong class="blue">{{reportProcessAudit.report.time}}</strong></h4></li>
+						<li><h4>Audit Area : <strong class="blue">{{reportProcessAudit.report.auditArea.name}}</strong></h4></li>
+					</ul>
+				</div>
+			</div>
+	 		 <div class="row">
+				<div class="col-sm-12">
+					<button class="btn btn-success btn-sm margin-bottom10" type="button" ng-click="reportProcessAudit.downloadReport()"><span class="icomoon-icon-file-excel" aria-hidden="true"></span> Download Excel Report</button>
+					<button class="btn btn-success btn-sm margin-bottom10" type="button" ng-click="reportProcessAudit.downloadPdfReport()"><span class="icomoon-icon-file-pdf" aria-hidden="true"></span> Download PDF Report</button>
+				</div>
+	 		 </div>
+			<div class="clear"></div>
+			<div class="row">
+				<div class="scroll-reviwdiv">
+					<div class="col-sm-12">
+						<uib-tabset active="active">
+							<uib-tab index="$index" ng-repeat="tab in tabs" select="currentTabClick(tab.title)" heading="{{tab.title}}" disable="tab.disabled">
+								<div class="scroll-report-div">
+									<table class="table table-responsive">
+										<thead>
+											<tr class="table-bordered">
+												<th>S.No</th>
+												<th>Check Point</th>
+												<th>Criteria/Specs Image</th>
+												<th>Observations</th>
+												<th>OK Image</th>
+												<th class="ccmspoll" ng-if="reportProcessAudit.report.auditType === 'FIVE_S_AUDIT'">Rating</th>
+												<th>Result</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr ng-repeat="data in tab.content track by $index">
+												<td>{{$index+1}}</td>
+												<td>{{data.question.questionText}}</td>
+												<td>
+													<div class="inptndrem cursor-pointer">
+														<img ng-if="data.question.imgUrl" class="inptndrem" ng-click="reportProcessAudit.openLightboxModal(data.question.imgUrl)" ng-src="{{data.question.imgUrl}}"
+															 fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png" src="{{data.question.imgUrl}}" />
+														 <img ng-if="!data.question.imgUrl" alt="No Image Available" src="assets/images/no-image-available.png">
+													</div>
+												</td>
+												<td>{{data.answerText}}</td>
+												<td><img class="inptndrem cursor-pointer" ng-if="data.imgUrl" ng-src="{{data.imgUrl}}"
+														ng-click="reportProcessAudit.openLightboxModal(data.imgUrl)" fallback-src="assets/images/image-not-found.png" loading-src="assets/images/loading-image.png" />
+												</td>
+												<td class="table_no_cont " ng-if="reportProcessAudit.report.auditType === 'FIVE_S_AUDIT'">{{data.rating}}</td>
+												<td>
+													<img ng-if="data.result=='OK'" class="pass-img" src="assets/images/passed.png" />
+													<img ng-if="data.result=='Defect'" class="pass-img cursor-pointer" ng-click="reportProcessAudit.viewNCDetail(data.nonConformance.id)"
+														 src="assets/images/nc-seal.png" />
+													<img ng-if="data.result=='Resolved'" class="pass-img cursor-pointer" ng-click="reportProcessAudit.viewDefectDetail(data.id)"
+														 src="assets/images/resolved.png" />
+													<img ng-if="data.result=='NA'" class="pass-img cursor-pointer" src="assets/images/na.png" ng-bootbox-title="Not Applicable Reason" ng-bootbox-custom-dialog="{{data.notApplicableReason}}" ng-bootbox-buttons="{ main: { label: 'OK', className: 'btn-primary', callback: function() }}" />	 
+													<br>{{data.processAudit.auditBy.firstName}} {{data.processAudit.auditBy.lastName}}
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</uib-tab>
+						</uib-tabset>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="col-lg-12 text-right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

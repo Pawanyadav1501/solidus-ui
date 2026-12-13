@@ -1,0 +1,84 @@
+<div class="heading">
+   <h3>{{allSapCodeList.isPending ? 'Pending' : ''}} SAP Codes</h3>               
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">{{allSapCodeList.isPending ? 'Pending' : ''}} SAP Codes</li>
+   </ul>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+   <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+      <div class="panel panel-default gradient">
+        <div class="panel-heading"> <h4 class="clearfix"><span class="left">Filters</span></h4></div>
+        <div class="panel-body clearfix">
+         <div class="row">
+         <div class="col-sm-3">
+            <div class="form-group">
+              <input date-range-picker type="text" name="daterange6" readonly="readonly" required
+                max="allSapCodeList.maxDate" class="form-control date-picker" placeholder="Date Range"
+                ng-model="allSapCodeList.date" options="allSapCodeList.datePickerOptions" />
+            </div>
+          </div>
+		  <div class="col-sm-3">
+			<div class="form-group">
+			  <input type="text" ng-model="allSapCodeList.referenceNumberSearchQuery" ng-change="allSapCodeList.searchTable(2, allSapCodeList.referenceNumberSearchQuery)"
+					placeholder="QDisc Number" class="form-control">
+		 	</div>					
+		 </div>
+		 <div ng-if="!allSapCodeList.isPending" class="col-sm-3">
+			<div class="form-group">
+			  <input type="text" ng-model="allSapCodeList.lotNumberSearchQuery" ng-change="allSapCodeList.searchTable(6, allSapCodeList.lotNumberSearchQuery)"
+					placeholder="Inspection Lot" class="form-control">
+		 	</div>					
+		 </div>
+		 <div ng-if="!allSapCodeList.isPending" class="col-sm-3">
+			<div class="form-group">
+			  <select ng-model="allSapCodeList.typeSearchQuery" ng-change="allSapCodeList.searchTable(7, allSapCodeList.typeSearchQuery)"
+					class="form-control" ng-options="type.value as type.label for type in allSapCodeList.types"></select>
+		 	</div>					
+		 </div>
+		 <div class="col-sm-3" ng-if="main.environment.type === 'VND_TTN'">
+			<div class="form-group">
+			  <input type="text" ng-model="allSapCodeList.materialGroupSearchQuery" ng-change="allSapCodeList.searchTable(3, allSapCodeList.materialGroupSearchQuery)"
+					placeholder="Material Group" class="form-control">
+		 	</div>					
+		 </div>
+		 <div class="col-sm-3" ng-if="main.environment.type === 'VND_TTN'">
+			<div class="form-group">
+			  <input type="text" ng-model="allSapCodeList.materialNumberSearchQuery" ng-change="allSapCodeList.searchTable(4, allSapCodeList.materialNumberSearchQuery)"
+					placeholder="Material Number" class="form-control">
+		 	</div>					
+		 </div>
+		 <div ng-if="!allSapCodeList.isPending" class="col-sm-3" ng-if="main.environment.type === 'VND_TTN'">
+			<div class="form-group">
+			  <input type="text" ng-model="allSapCodeList.vendorCodeSearchQuery" ng-change="allSapCodeList.searchTable(5, allSapCodeList.vendorCodeSearchQuery)"
+					placeholder="Vendor Code" class="form-control">
+		 	</div>					
+		 </div>
+		</div>
+       </div>
+      </div>
+  </div>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+      <div class="panel panel-default gradient">
+          <div class="panel-heading">
+        	 <h4 class="clearfix">
+          	   <span class="left">{{allSapCodeList.isPending ? 'Pending' : ''}} SAP Codes</span>
+               <form class="panel-form right">
+                  <button class="btn btn-success btn-xs" type="button" ng-click="allSapCodeList.downloadSAPCodes()"><span class="icomoon-icon-file-excel" aria-hidden="true"></span> Download</button>
+               </form>
+        	</h4>
+          </div>
+        <div class="panel-body noPad clearfix table-responsive">
+        	<table class="dynamicTable display table table-bordered" datatable="" dt-options="allSapCodeList.dtOptions" dt-columns="allSapCodeList.dtColumns" dt-instance="allSapCodeList.dtInstanceCallback"></table>
+        </div>
+
+      </div>
+	</div>
+</div>

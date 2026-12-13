@@ -1,0 +1,591 @@
+<div class="heading">
+	<h3>{{iqcForm.spotBuyDetails.type}}</h3>
+	<div class="resBtnSearch">
+		<a href="javascript:void(0)"> <span
+			class="icon16 icomoon-icon-search-3"></span>
+		</a>
+	</div>
+	<div class="search hide">
+		<form id="searchform">
+			<input type="text" id="tipue_search_input" class="top-search"
+				placeholder="Search here ..." /> <input type="button"
+				id="tipue_search_button" class="search-btn" value="" />
+		</form>
+	</div>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li><a href="javascript:void(0)" class="tip"
+			title="back to dashboard"> <span
+				class="icon16 icomoon-icon-screen-2"></span>
+		</a> <span class="divider"> <span
+				class="icon16 icomoon-icon-arrow-right-3"></span>
+		</span></li>
+		<li class="active">{{iqcForm.spotBuyDetails.type}}</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='default' && errors.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors  track by $index">{{error}}</li>
+			</ul>
+		</div>
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<div class="row">
+					<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+						<div class="panel panel-default gradient">
+							<form class="form-horizontal">
+								<div>
+									<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+										<a class="mytask-details-btn cursor-pointer"
+											ng-click="showDetails = !showDetails"> <span
+											ng-if="!showDetails">Show details</span> <span
+											ng-if="showDetails">Hide details</span>
+										</a>
+									</div>
+									<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 set_time">
+										<label for="stage" class="timer-font-size right margin-0">
+											<timer auto-start="false">
+											{{hhours}}:{{mminutes}}:{{sseconds}}</timer>
+										</label>
+										<div class="col-lg-5"></div>
+									</div>
+								</div>
+								<div ng-show="showDetails" class="form-details">
+									<div class="col-sm-4">
+										<h4>
+											Checklist No. : <strong class="blue">{{iqcForm.checklistNumber}}</strong>
+										</h4>
+									</div>
+									<div class="col-sm-4">
+										<h4>
+											Revision : <strong class="blue">{{iqcForm.checklistRevision.revisionNumber}}</strong>
+										</h4>
+									</div>
+									<div class="col-sm-4">
+										<h4>
+											Revision Date : <strong class="blue">{{iqcForm.checklistRevision.revisionDate
+												| date : 'dd-MM-yyyy'}}</strong>
+										</h4>
+									</div>
+									<div class="col-sm-4">
+										<h4>
+											{{iqcForm.spotBuyDetails.type}} No. : <strong class="blue">{{iqcForm.spotBuyDetails.number}}</strong>
+										</h4>
+									</div>
+									<div class="col-sm-4">
+										<h4>
+											Date : <strong class="blue">{{iqcForm.spotBuyDetails.createdOn
+												| date : 'dd-MM-yyyy'}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.spotBuyRequest.part"
+										class="col-sm-4">
+										<h4>
+											{{main.environment.type === 'VND' ? 'SE' : ''}} Part Number :
+											<strong class="blue">{{iqcForm.spotBuyDetails.spotBuyRequest.part.number}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.spotBuyRequest.part"
+										class="col-sm-4">
+										<h4>
+											Part Description : <strong class="blue">{{iqcForm.spotBuyDetails.spotBuyRequest.part.description}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.spotBuyRequest.supplierMpn"
+										class="col-sm-4">
+										<h4>
+											Supplier Part Number : <strong class="blue">{{iqcForm.spotBuyDetails.spotBuyRequest.supplierMpn}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.spotBuyRequest.item"
+										class="col-sm-4">
+										<h4>
+											Item Number : <strong class="blue">{{iqcForm.spotBuyDetails.spotBuyRequest.item.number}}</strong>
+										</h4>
+									</div>
+									<div
+										ng-if="iqcForm.spotBuyDetails.spotBuyRequest.item.drawingNumber"
+										class="col-sm-4">
+										<h4>
+											Drawing Number : <strong class="blue">{{iqcForm.spotBuyDetails.spotBuyRequest.item.drawingNumber}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.spotBuyRequest.item"
+										class="col-sm-4">
+										<h4>
+											Item Description : <strong class="blue">{{iqcForm.spotBuyDetails.spotBuyRequest.item.description}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.productFamily"
+										class="col-sm-4">
+										<h4>
+											Product Family : <strong class="blue">{{iqcForm.spotBuyDetails.productFamily}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.spotBuyRequest.partCategory"
+										class="col-sm-4">
+										<h4>
+											{{iqcForm.spotBuyDetails.spotBuyRequest.item ? 'Product
+											Family' : main.environment.type === 'VND' ? 'Part Category' :
+											'Star Category'}} : <strong class="blue">{{iqcForm.spotBuyDetails.spotBuyRequest.partCategory.name}}</strong>
+										</h4>
+									</div>
+									<div
+										ng-if="iqcForm.spotBuyDetails.spotBuyRequest.productRating"
+										class="col-sm-4">
+										<h4>
+											Product Rating : <strong class="blue">{{iqcForm.spotBuyDetails.spotBuyRequest.productRating.name}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.spotBuyRequest.commodity"
+										class="col-sm-4">
+										<h4>
+											ERP Commodity : <strong class="blue">{{iqcForm.spotBuyDetails.spotBuyRequest.commodity.name}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.spotBuyRequest.productLine"
+										class="col-sm-4">
+										<h4>
+											Product Line : <strong class="blue">{{iqcForm.spotBuyDetails.spotBuyRequest.productLine.name}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.spotBuyRequest.manufacture"
+										class="col-sm-4">
+										<h4>
+											{{main.environment.type === 'VND_VTV' ||
+											main.environment.type === 'SW_IND' || main.environment.type
+											=== 'TFC' ? 'Preferred Manufacturer' : 'Vendor'}} : <strong
+												class="blue">{{iqcForm.spotBuyDetails.spotBuyRequest.manufacture.name}}</strong>
+										</h4>
+									</div>
+									<div
+										ng-if="iqcForm.spotBuyDetails.spotBuyRequest.manufacturingPart"
+										class="col-sm-4">
+										<h4>
+											{{main.environment.type === 'VND_VTV' ||
+											main.environment.type === 'SW_IND' || main.environment.type
+											=== 'TFC' ? 'Preferred MPN' : 'MPN'}} : <strong class="blue">{{iqcForm.spotBuyDetails.spotBuyRequest.manufacturingPart.number}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.revisionNumber"
+										class="col-sm-4">
+										<h4>
+											Revision Number : <strong class="blue">{{iqcForm.spotBuyDetails.revisionNumber}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.spotBuyRequest.distributor"
+										class="col-sm-4">
+										<h4>
+											{{(main.environment.type === 'VND_VTV' ||
+											main.environment.type === 'SW_IND' || main.environment.type
+											=== 'TFC' || main.environment.type === 'VND' ||
+											main.environment.type === 'VND_LEG') ? 'Supplier' :
+											'Distributor'}} : <strong class="blue">{{iqcForm.spotBuyDetails.spotBuyRequest.distributor.name}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.purchaseOrderNumber"
+										class="col-sm-4">
+										<h4>
+											PO Number : <strong class="blue">{{iqcForm.spotBuyDetails.purchaseOrderNumber}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.invoiceNumber"
+										class="col-sm-4">
+										<h4>
+											Invoice Number : <strong class="blue">{{iqcForm.spotBuyDetails.invoiceNumber}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.garNumber" class="col-sm-4">
+										<h4>
+											{{main.environment.type === 'VND_LEG' ? 'GRN' : 'GAR'}}
+											Number : <strong class="blue">{{iqcForm.spotBuyDetails.garNumber}}</strong>
+										</h4>
+									</div>
+									<div class="col-sm-4">
+										<h4>
+											Lot Quantity : <strong class="blue">{{iqcForm.spotBuyDetails.receivedQuantity}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.inspectionCriteria"
+										class="col-sm-4">
+										<h4>
+											Inspection Criteria : <strong class="blue">{{iqcForm.spotBuyDetails.inspectionCriteria}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.sampleQuantity"
+										class="col-sm-4">
+										<h4>
+											Sample Quantity : <strong class="blue">{{iqcForm.spotBuyDetails.sampleQuantity}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.sampleInspection.serialNumber"
+										class="col-sm-4">
+										<h4>
+											Serial Number : <strong class="blue">{{iqcForm.sampleInspection.serialNumber}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.lotCode" class="col-sm-4">
+										<h4>
+											{{main.environment.type === 'VND_LMNS' ? 'Lot Number' :
+											main.environment.type === 'VND' ? 'Batch Number' : 'Date
+											Code'}} : <strong class="blue">{{iqcForm.spotBuyDetails.lotCode}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.referenceDocument"
+										class="col-sm-4">
+										<h4>
+											Reference Document : <strong class="blue">{{iqcForm.spotBuyDetails.referenceDocument}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.equipmentUse"
+										class="col-sm-4">
+										<h4>
+											Equipment Use : <strong class="blue">{{iqcForm.spotBuyDetails.equipmentUse}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.origin" class="col-sm-4">
+										<h4>
+											Origin : <strong class="blue">{{iqcForm.spotBuyDetails.origin}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.spotBuySubCategory"
+										class="col-sm-4">
+										<h4>
+											{{main.environment.type === 'VND_VTV' ||
+											main.environment.type === 'SW_IND' || main.environment.type
+											=== 'TFC' ? 'Commodity Category' : main.environment.type ===
+											'VND_LMNS' ? 'Materials' : main.environment.type === 'VND' ?
+											'Part' : main.environment.type === 'VND_LEG' ? 'SAC Number' :
+											'Category'}} : <strong class="blue">{{iqcForm.spotBuyDetails.spotBuySubCategory.name}}</strong>
+										</h4>
+									</div>
+									<div
+										ng-if="iqcForm.spotBuyDetails.spotBuySubCategory.modelNumber"
+										class="col-sm-4">
+										<h4>
+											{{main.environment.type === 'VND' ? 'Part Number' : 'Model
+											Number'}} : <strong class="blue">{{iqcForm.spotBuyDetails.spotBuySubCategory.modelNumber}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.sap.lotNumber"
+										class="col-sm-4">
+										<h4>
+											Lot Number : <strong class="blue">{{iqcForm.spotBuyDetails.sap.lotNumber}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.sap.materialGroup"
+										class="col-sm-4">
+										<h4>
+											Material Group : <strong class="blue">{{iqcForm.spotBuyDetails.sap.materialGroup}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.sap.materialNumber"
+										class="col-sm-4">
+										<h4>
+											Material Number : <strong class="blue">{{iqcForm.spotBuyDetails.sap.materialNumber}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.sap.vendorCode"
+										class="col-sm-4">
+										<h4>
+											Vendor Code : <strong class="blue">{{iqcForm.spotBuyDetails.sap.vendorCode}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.spotBuyDetails.commodity" class="col-sm-4">
+										<h4>
+											Commodity : <strong class="blue">{{iqcForm.spotBuyDetails.commodity}}</strong>
+										</h4>
+									</div>
+									<div ng-if="iqcForm.drawingPath" class="col-sm-4">
+										<h4>
+											Drawing : <i class="minia-icon-download green cursor-pointer"
+												ng-click="iqcForm.downloadFile(iqcForm.drawingPath)"
+												title="{{iqcForm.drawingPath}}"></i>
+										</h4>
+									</div>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="panel-body  clearfix">
+				<div class="row">
+					<div class="col-xs-12 col-sm-12 col-md-8 col-lg-8 col-lg-offset-2">
+						<div>
+							<div class="panel-heading">
+								<h4>
+									<span>Parameter(Checkpoint)</span>
+									<!-- <span ng-disabled="iqcForm.isSubmittDisabled" ng-click="iqcForm.submitt()" class=" cursor-pointer fc-button fc-button-next fc-state-default fc-corner-right pull-right">
+										<span class="icon24 icomoon-icon-arrow-right-3"></span>
+									</span>
+									<span ng-click="iqcForm.previousQuestion()" class=" cursor-pointer fc-button fc-button-prev fc-state-default fc-corner-left pull-right">
+										<span class="icon24 icomoon-icon-arrow-left-2"></span>
+									</span> -->
+								</h4>
+							</div>
+							<div class="panel-body clearfix"
+								ng-repeat="answer in iqcForm.answers track by $index">
+								<div class="">
+									<div class="clear"></div>
+									<div>
+										<img class="spot-buy-defect-hand"
+											ng-show="iqcForm.isDefectHand"
+											ng-click="iqcForm.viewQuestionDefectList(answer.question.id)"
+											src="assets/images/defect-hand-sign.png" />
+										<div class="row">
+											<div class="col-md-12">
+
+												<p class="marginB10">
+													<span class="question-sequence-no">{{answer.checklistQuestion.questionNumber}}
+														/ {{iqcForm.totalQuestion}}.</span> <span class="blue"
+														ng-if="(main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND_LEG')">Sample
+														Attribute / Variable: </span>{{answer.question.sampleAttribute}}
+												</p>
+
+												<pre ng-if="answer.question.questionText"
+													class="question-text que-font marginB10"><span class="blue question-property-label">Specs / Data: </span>{{answer.question.questionText}}</pre>
+												<input ng-if="!answer.question.questionText"
+													class="form-control marginB10" type="text"
+													ng-model="answer.questionSpecs" placeholder="Specs / Data*" />
+
+												<p
+													ng-if="answer.question.tolerance && answer.question.choice && main.environment.type !== 'VND_LEG'">
+													<span class="blue">Criteria / Tolerance: </span>{{answer.question.tolerance}}
+												</p>
+												<input
+													ng-if="!answer.question.tolerance && answer.question.choice && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LEG' && main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC'"
+													class="form-control" type="text"
+													ng-model="answer.questionTolerance"
+													placeholder="Criteria / Tolerance*" />
+
+												<p style="font-size: 15px; font-weight: bold;"
+													ng-if="!answer.question.choice">
+													<span class="blue">Tolerance limit (-ve &amp; +ve):
+													</span>{{answer.question.negativeLimit}} {{answer.question.unit}}
+													&amp; {{answer.question.positiveLimit}}
+													{{answer.question.unit}} <br> <span class="blue">Expected
+														value: </span> {{answer.question.expectedValue}}
+													{{answer.question.unit}}
+												</p>
+												<p>
+													<span ng-if="answer.question.sampleSize" class="blue">Sample
+														Size:</span><span ng-if="answer.question.sampleSize">{{answer.question.sampleSize}}</span>
+													<span ng-if="answer.question.inspectionLevel" class="blue">Inspection
+														Level:</span><span ng-if="answer.question.inspectionLevel">{{answer.question.inspectionLevel}}</span>
+													<span ng-if="answer.question.aql" class="blue">AQL:</span><span
+														ng-if="answer.question.aql">{{answer.question.aql}}</span>
+													<span ng-if="answer.question.samplingPlanLimit"
+														class="blue">A-R Limit:</span> <span
+														ng-if="answer.question.samplingPlanLimit">{{answer.question.samplingPlanLimit.acceptanceNumber}}-{{answer.question.samplingPlanLimit.rejectionNumber}}</span>
+												</p>
+											</div>
+											<div class="col-md-12">
+												<hr>
+											</div>
+											<div
+												ng-if="main.environment.type === 'VND_LEG' && !answer.question.choice"
+												class="col-md-12 clearfix">
+												<div class="form-group ">
+													<label class="control-label"> <input
+														type="checkbox" ng-model="answer.observationMinMax">
+														Min / Max
+													</label>
+												</div>
+											</div>
+											<div class="col-md-12 clearfix"
+												ng-repeat="observation in answer.observations track by $index">
+												<div class="spot-buy-observation">
+													<div ng-show="answer.observationMinMax"
+														class="ans-obv-dim-value pull-left">
+														<div class="w-50 pull-left">
+															<input class="form-control" type="number"
+																ng-model="observation.min"
+																placeholder="Observation Min {{$index + 1}}"
+																maxlength="20" step="0.01" />
+														</div>
+														<div class="w-50 pull-left">
+															<input class="form-control col-6" type="number"
+																ng-model="observation.max"
+																placeholder="Observation Max {{$index + 1}}"
+																maxlength="20" step="0.01" />
+														</div>
+													</div>
+													<input ng-show="!answer.observationMinMax"
+														class="form-control pull-left"
+														type="{{answer.question.choice ? 'text' : 'number'}}"
+														ng-class="!answer.question.choice ? 'ans-obv-dim-value' : null"
+														ng-model="observation.observation"
+														placeholder="Observation {{$index + 1}}" maxlength="255"
+														step="0.01" />
+													<div
+														ng-show="!answer.question.choice && !answer.observationMinMax"
+														class="ans-obv-dim-selector pull-left">
+														<button type="button"
+															ng-click="iqcForm.uploadObservation($index, $parent.$index)"
+															class="btn btn-xs spot-buy-answer-image">
+															<i class="fa fa-calendar-o"></i>
+														</button>
+													</div>
+												</div>
+												<button type="button"
+													ng-click="iqcForm.uploadObservationImage($index, $parent.$index)"
+													class="btn btn-xs spot-buy-answer-image"
+													ng-class="observation.path ? 'btn-success' : 'btn-default'">
+													<i class="fa fa-camera"></i>
+												</button>
+												<a
+													ng-show="answer.question.choice || answer.observations.length > 1"
+													class="answer-observation-delete-btn"
+													ng-disabled="(main.environment.type === 'VND_TTN' || main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' || main.environment.type === 'VND_LMNS') && !answer.question.choice && answer.question.sampleSize"
+													ng-click="iqcForm.deleteObservation($index, $parent.$index)">
+													<i class="icomoon-icon-remove-3 red" aria-hidden="true"></i>
+												</a>
+											</div>
+											<div class="col-md-12 clearfix">
+												<div class="form-group">
+													<button type="button"
+														ng-click="iqcForm.addObservation($index); iqcForm.updateNaSelection($index,'NA')"
+														class="btn btn-success right btn-xs">
+														<span ng-if="answer.observations.length == 0">Add
+															Observation</span> <span ng-if="answer.observations.length > 0">Add
+															More</span>
+													</button>
+													<button type="button"
+														ng-click="iqcForm.viewObservationsList($index)"
+														ng-if="answer.observations.length > 0"
+														class="btn btn-info right btn-xs marginR5">
+														<span>View Observations</span>
+													</button>
+												</div>
+											</div>
+											<div class="col-md-8 col-sm-7 col-xs-12">
+												<input type="hidden" ng-model="answer.result"
+													value="{{answer.result}}"> <label
+													class="cus-checkbox green"
+													ng-if="answer.question.choice == true"> <input
+													type="radio" class="hide" ng-value="Yes"
+													name="chackbox{{$index}}"
+													ng-checked="answer.result === 'Yes'"
+													ng-model="answer.result"
+													ng-click="iqcForm.updateSelection($index,'Yes'); iqcForm.removeImage($index); iqcForm.clearNAReason($index)"
+													id="inlineCheckbox1"> <img
+													ng-show="!answer.result || answer.result === 'No' || answer.result === 'NA'"
+													class="cursor-pointer inspection-action-img"
+													src="assets/images/ok3.png" /> <img
+													ng-show="answer.result === 'Yes'"
+													class="cursor-pointer inspection-action-img"
+													src="assets/images/ok2.png" />
+												</label> <label class="cus-checkbox red"
+													ng-if="answer.question.choice == true"> <input
+													type="radio" class="hide" ng-value="No"
+													ng-checked="answer.result === 'No'"
+													name="chackbox{{$index}}" ng-model="answer.result"
+													ng-click="iqcForm.updateSelection($index,'No'); iqcForm.uploadDefectImage($index); iqcForm.clearNAReason($index)"
+													id="inlineCheckbox1"> <img
+													ng-show="!answer.result || answer.result === 'Yes' || answer.result === 'NA'"
+													class="cursor-pointer inspection-action-img"
+													src="assets/images/no3.png" /> <img
+													ng-show="answer.result === 'No'"
+													class="cursor-pointer inspection-action-img"
+													src="assets/images/no2.png" />
+												</label> <label class="cus-checkbox red"
+													ng-if="iqcForm.isVertiv || (!iqcForm.isVertiv && answer.question.choice == true)">
+													<input type="radio" class="hide" ng-value="NA"
+													ng-checked="answer.result === 'NA'"
+													name="chackbox{{$index}}" ng-model="answer.result"
+													ng-click="iqcForm.updateSelection($index,'NA'); iqcForm.removeImage($index); iqcForm.NAReason($index)"
+													id="inlineCheckbox1"> <img
+													ng-show="!answer.result || answer.result === 'Yes' || answer.result === 'No'"
+													class="cursor-pointer inspection-action-img"
+													src="assets/images/na1.png" /> <img
+													ng-show="answer.result === 'NA'"
+													class="cursor-pointer inspection-action-img"
+													src="assets/images/na2.png" />
+												</label>
+											</div>
+											<div class="col-md-4 col-sm-5 col-xs-12 marginT10">
+												<div class="mytask-question-image-container">
+													<h4>
+														<span>Golden Image</span>
+													</h4>
+													<img ng-if="iqcForm.questionImages[$index]"
+														src="{{iqcForm.questionImages[$index]}}"
+														class=" mytask-question-image cursor-pointer"
+														ng-click="iqcForm.openLightboxModal(iqcForm.questionImages[$index])" />
+													<button type="button"
+														ng-click="iqcForm.uploadGoldenImage($index)"
+														ng-if="!iqcForm.questionImages[$index] && main.environment.type !== 'VND_LEG'"
+														class="btn btn-xs margin10"
+														ng-class="answer.goldenImage ? 'btn-success' : 'btn-default'">
+														<span ng-if="!answer.goldenImage">Upload Golden
+															Image</span> <span ng-if="answer.goldenImage">Update
+															Golden Image</span>
+													</button>
+													<p class="m-10" ng-if="main.environment.type === 'VND_LEG'">No
+														Golden Image Found</p>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-xs-6">
+												<label class="control-label marginT10">Attachment</label>
+												<div class="uploader uploader-full">
+													<input type="file"
+														accept=".xls, .xlsx, .ppt, .pptx, .doc, .docx, .pdf, image/*"
+														title="{{answer.attachment}}" file-model="attachment"
+														data-index="{{$index}}"><span
+														class="filename newfile" style="-moz-user-select: none;">{{answer.attachment}}</span><span
+														class="action" style="-moz-user-select: none;">Choose
+														File</span>
+												</div>
+											</div>
+										</div>
+										<div class="clear"></div>
+										<div>
+											<a class="btn btn-info marginT10"
+												ng-click="iqcForm.save($index)">Save</a>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-lg-12 right margin-top17 margin-bottom10">
+									<a class="btn btn-info" ng-click="iqcForm.submitt()">Submit</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	var options = {
+		align : {
+			y : 'top'
+		},
+		offset : {
+			top : 15
+		},
+		handlers : {
+			click : function(e, data) {
+				/* angular.element(document.getElementById('mainCtrlId')).scope().clickOnHotSpot(data);
+				  this; // the DOM Node
+				  e;    // the Event */
+			},
+			mouseenter : 'show',
+			mouseleave : 'hide'
+		}
+	};
+
+	var data = [];
+
+	taggd = $('.taggd').taggd(options, data);
+</script>

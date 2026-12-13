@@ -1,0 +1,45 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">Product Line</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='productLineForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<form name="form" ng-model="productLineForm.formData" ng-submit="productLineForm.submit()" novalidate >
+				<div class="alert alert-danger" ng-show="(form.name.$touched || form.name.$dirty) && form.name.$error.required" >
+					<ul class="list-unstyled">
+						<li ng-show="(form.name.$touched || form.name.$dirty) && form.name.$error.required">Name is required</li>
+					</ul>
+				</div>
+				<div class="row">
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">Name</label>
+							<input type="text" ng-model="productLineForm.formData.name" class="form-control" name="name" required >
+						</div>
+					</div>
+				</div>
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit" ng-disabled="!productLineForm.formData.name.length" >Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+
+	</div>
+</div>

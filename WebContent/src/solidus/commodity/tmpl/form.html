@@ -1,0 +1,54 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">Commodity</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='commodityForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<form name="form" ng-model="commodityForm.formData" ng-submit="commodityForm.submit()" novalidate >
+				<div class="alert alert-danger" ng-show="((form.starCommodity.$touched || form.starCommodity.$dirty) && form.starCommodity.$error.required)
+							|| ((form.name.$touched || form.name.$dirty) && form.name.$error.required)" >
+					<ul class="list-unstyled">
+						<li ng-show="(form.name.$touched || form.name.$dirty) && form.name.$error.required">Name is required</li>
+						<li ng-show="(form.starCommodity.$touched || form.starCommodity.$dirty) && form.starCommodity.$error.required">Star commodity is required</li>
+					</ul>
+				</div>
+				<div class="row">
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label class="control-label required">Name</label>
+							<input type="text" ng-model="commodityForm.formData.name" class="form-control" name="name" required >
+						</div>
+					</div>
+					<div ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND'" class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label class="control-label required">Star Commodity</label>
+							<input type="text" ng-model="commodityForm.formData.starCommodity" class="form-control" name="starCommodity" required >
+						</div>
+					</div>
+				</div>
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit" ng-disabled="!commodityForm.formData.name.length
+								|| (main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && !commodityForm.formData.starCommodity.length)">Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+
+	</div>
+</div>

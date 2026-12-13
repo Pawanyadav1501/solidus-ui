@@ -1,0 +1,107 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Factory</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='factoryForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <form name="factoryForm.form" ng-model="factoryForm.factory" ng-submit="factoryForm.submit()">
+ 		   <div class="row">
+ 		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label required">Name</label>
+				 <input type="text" ng-model="factoryForm.factory.name" maxlength="100" class="form-control">
+			  </div>
+		    </div>
+		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label required">Contact Person Name</label>
+				 <input type="text" ng-model="factoryForm.factory.contactPersonName" maxlength="100" class="form-control">
+			  </div>
+		    </div>
+		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label required">Email</label>
+				 <input type="text" ng-model="factoryForm.factory.email" maxlength="100" class="form-control">
+			  </div>
+		    </div>
+ 		   </div>
+ 		   <div class="row">
+ 		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label required">Mobile</label>
+				 <input type="text" ng-model="factoryForm.factory.mobile" maxlength="10" class="form-control">
+			  </div>
+		    </div>
+		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Other Number</label>
+				 <input type="text" ng-model="factoryForm.factory.otherContactNumber" maxlength="10" class="form-control">
+			  </div>
+		    </div>
+		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label required">Address Line1</label>
+				 <input type="text" ng-model="factoryForm.factory.addressLine1" maxlength="100" class="form-control">
+			  </div>
+		    </div>
+ 		   </div>
+ 		   <div class="row">
+ 		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Address Line2</label>
+				 <input type="text" ng-model="factoryForm.factory.addressLine2" maxlength="100" class="form-control">
+			  </div>
+		    </div>
+		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label required">Area</label>
+				 <input type="text" ng-model="factoryForm.factory.area" maxlength="100" class="form-control">
+			  </div>
+		    </div>
+		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label required">Zip Code</label>
+				 <input type="text" ng-model="factoryForm.factory.zipCode" maxlength="6" class="form-control">
+			  </div>
+		    </div>
+ 		   </div>
+ 		   <div class="row">
+ 		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label required">Country</label>
+				 <select  ng-model="factoryForm.factory.country.id" ng-change="factoryForm.changeCountry()" ng-options="country.id as country.name for country in factoryForm.countries" class="form-control">
+				 </select>
+			  </div>
+		    </div>
+		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				<label for="recipient-name" class="control-label required">State</label>
+				 <select  ng-model="factoryForm.factory.state.id" ng-change="factoryForm.changeState()"  ng-options="state.id as state.name for state in factoryForm.states" class="form-control">
+				 </select>
+			  </div>
+		    </div>
+		     <div class="col-lg-4 col-sm-4">
+			  <div class="form-group ">
+				<label class="control-label required">City</label>
+				<select ng-model="factoryForm.factory.city.id"
+					ng-options="city.id as city.name for city in factoryForm.cities" class="form-control">
+				</select>
+			  </div>
+		    </div>
+ 		   </div>
+       	  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="right">
+					<button class="btn btn-info" type="submit">Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+      </form>
+	</div>
+</div>

@@ -1,0 +1,88 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Date Wise SPC/CTQ</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="ctqParameterReport.form" ng-model="ctqParameterReport.ctqParamenter">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='ctqParameterReport' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="row">
+				<div class="col-sm-6">
+					<ul class="list-unstyled">
+						<li>
+							<h4>Process Stage:
+								<strong class="blue">{{ctqParameterReport.ctqParamenter.processStage.name}}</strong>
+							</h4>
+						</li>
+						<li>
+							<h4>Cell Number:
+								<strong class="blue">{{ctqParameterReport.ctqParamenter.cellNumber}}</strong>
+							</h4>
+						</li>
+					</ul>
+				</div>
+				<div class="col-sm-6">
+					<ul class="list-unstyled">
+						<li>
+							<h4>Parameter:
+								<strong class="blue">{{ctqParameterReport.ctqParamenter.parameter}}</strong>
+							</h4>
+						</li>
+						<li>
+							<h4>Month / Year:
+								<strong class="blue">{{ctqParameterReport.ctqParamenter.month}} / {{ctqParameterReport.ctqParamenter.year}}</strong>
+							</h4>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="clear"></div>
+			<div class="row">
+				<div class="scroll-reviwdiv">
+					<div class="col-sm-12">
+						<table class="table table-responsive table-bordered">
+							<thead>
+								<tr class="table-bordered">
+									<th>Days</th>
+									<th ng-repeat="dateWaiseParameter in ctqParameterReport.ctqParamenter.dateWaiseParameters track by $index" class="ccmspoll">{{$index + 1}}</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr ng-repeat="value in ctqParameterReport.parameterSize">
+									<th class="line-height-34" style="min-width: 70px">Value {{value + 1}}</th>
+									<td ng-repeat="dateWaiseParameter in ctqParameterReport.ctqParamenter.dateWaiseParameters track by $index" class="ccmspoll">
+										<input type="text" ng-disabled="ctqParameterReport.mode[$index] === 'view'" ng-model="dateWaiseParameter.parameterValues[value].value"
+										 class="form-control">
+									</td>
+								</tr>
+								<tr>
+									<th class="line-height-34">Action</th>
+									<td ng-repeat="dateWaiseParameter in ctqParameterReport.ctqParamenter.dateWaiseParameters track by $index" class="ccmspoll">
+										<a ng-show="ctqParameterReport.mode[$index] === 'view'" ng-click="ctqParameterReport.mode[$index] = 'edit'" class="line-height-34">Edit</a>
+										<a ng-show="ctqParameterReport.mode[$index] === 'edit'" ng-click="ctqParameterReport.updateValues(dateWaiseParameter, $index)"
+										 class="line-height-34">Update</a>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Close</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

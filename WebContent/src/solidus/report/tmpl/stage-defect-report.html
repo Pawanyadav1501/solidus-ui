@@ -1,0 +1,43 @@
+<div class="heading">
+   <h3>Stage waise defects contribution</h3>                    
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">Stage waise defects contributions</li>
+   </ul>
+</div>
+<div class="row" >
+ <div class="col-lg-12">
+   <div class="panel panel-default gradient invoice">
+	    <div class="panel-heading">
+        	 <h4 class="clearfix">Stage waise defects contribution
+          	   <span class="left"></span>
+               <form class="panel-form right">
+                   <button class="btn btn-success btn-xs" type="button" ng-click="stageDefectReport.downloadStageDefectReport()"><span class="icomoon-icon-file-download "></span>&nbsp;&nbsp; Download</button>
+               </form>
+        	</h4>
+        </div>
+     <div class="panel-body">
+     <div class="row">
+     	<div class="col-lg-12" id="stageDefectReport">
+     		<div class="row chart_img" style="margin:0;">
+		       <canvas id="pie" class="chart chart-pie" height="275" chart-series="stageDefectReport.series" width="850" chart-data="stageDefectReport.data" chart-labels="stageDefectReport.labels"  chart-legend="true" chart-options="stageDefectReport.options"  chart-click="stageDefectReport.onClick"></canvas>
+		     </div>
+     	</div>
+     </div>
+     <hr>
+ 		  <div  class="row">
+ 		  	<div class="col-lg-12">
+	 		  	<div class="col-lg-6 right">
+	 		  		<a class="btn btn-info" ng-click="stageDefectReport.back()">Back</a>
+	 		  	</div>
+			</div>
+ 		  </div>
+      </div>
+                               
+     </div>
+	</div><!-- End .panel -->
+  </div>

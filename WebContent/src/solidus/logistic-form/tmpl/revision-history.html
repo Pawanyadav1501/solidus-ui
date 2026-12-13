@@ -1,0 +1,51 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Revision History</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="logisticFormRevisionHistory.form" ng-model="logisticFormRevisionHistory.data">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='logisticFormRevisionHistory' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="clear"></div>
+			<div class="row">
+				<div class="scroll-reviwdiv">
+					<div class="col-sm-12">
+						<table class="table table-responsive table-bordered">
+							<thead>
+								<tr class="table-bordered">
+									<th>Revision </th>
+									<th>Date </th>
+									<th>Modification History</th>
+									<th>Modify By</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr ng-repeat="data in logisticFormRevisionHistory.data track by $index">
+									<td>{{data.revisionNumber}}</td>
+									<td>{{data.revisionDate}}</td>
+									<td>{{data.history}} </td>
+									<td>{{data.changedBy.firstName}} {{data.changedBy.lastName}}</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

@@ -1,0 +1,72 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Organization Admin</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='organizationAdminForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <form name="organizationAdminForm.form" ng-model="organizationAdminForm.organizationAdmin" ng-submit="organizationAdminForm.submit()">
+ 		   <div class="row">
+		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label required">First Name</label>
+				 <input type="text" ng-model="organizationAdminForm.organizationAdmin.firstName" class="form-control">
+			  </div>
+		    </div>
+		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Middle Name</label>
+				 <input type="text" ng-model="organizationAdminForm.organizationAdmin.middleName" maxlength="30" class="form-control">
+			  </div>
+		    </div>
+		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label required">Last Name</label>
+				 <input type="text" ng-model="organizationAdminForm.organizationAdmin.lastName" class="form-control">
+			  </div>
+		    </div>
+ 		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label">Gender </label>
+				 <select  ng-model="organizationAdminForm.organizationAdmin.gender"  class="form-control">
+				 	<option value=""> Gender</option>
+					<option value="Male">Male</option>
+					<option value="Female">Female</option>
+				 </select>
+			  </div>
+		    </div>
+ 		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label required">Email</label>
+				 <input type="text" ng-disabled="organizationAdminForm.readonly" ng-model="organizationAdminForm.organizationAdmin.email" class="form-control">
+			  </div>
+		    </div>
+ 		    <div class="col-lg-4 col-sm-4">
+ 		 	  <div class="form-group ">
+				 <label for="recipient-name" class="control-label required">Mobile</label>
+				 <input type="text" ng-model="organizationAdminForm.organizationAdmin.mobile" class="form-control" maxlength="10">
+			  </div>
+		    </div>
+ 		    <div class="col-lg-4 col-sm-4">
+			  <div class="form-group ">
+				 <label for="recipient-name" class="control-label required">Organization</label>
+				 <select ng-readonly="organizationAdminForm.readonly" ng-model="organizationAdminForm.organizationAdmin.organization.id" ng-options="organization.id as organization.name for organization in organizationAdminForm.organizations" class="form-control">
+				 </select>
+			  </div>
+ 		    </div>
+ 		   </div>
+       	  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="right">
+					<button class="btn btn-info" type="submit">Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+      </form>
+	</div>
+</div>

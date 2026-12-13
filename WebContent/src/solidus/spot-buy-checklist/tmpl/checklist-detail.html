@@ -1,0 +1,86 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Checklist</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="spotBuyChecklistDetail.form" ng-model="spotBuyChecklistDetail.checklist">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='spotBuyChecklistDetail' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="row">
+				<div class="col-sm-6">
+					<ul class="list-unstyled">
+						<li>
+							<h4>Title: <strong class="blue">{{spotBuyChecklistDetail.checklist.title}}</strong></h4>
+						</li>
+						<li>
+							<h4>{{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Commodity Category' : main.environment.type === 'VND_TTN' ? 'Stage' : main.environment.type === 'VND_LMNS' ? 'Material' : main.environment.type === 'VND' ? 'Part' : 'Category'}} : <strong class="blue">{{spotBuyChecklistDetail.checklist.spotBuySubCategory.name}}</strong></h4>
+						</li>
+						<li ng-if="spotBuyChecklistDetail.checklist.spotBuySubCategory.material" >
+							<h4>Material Group : <strong class="blue">{{spotBuyChecklistDetail.checklist.spotBuySubCategory.material.materialGroup.name}}</strong></h4>
+						</li>
+					</ul>
+				</div>
+				<div class="col-sm-6">
+					<ul class="list-unstyled">
+						<li>
+							<h4>Number: <strong class="blue">{{spotBuyChecklistDetail.checklist.number}}</strong></h4>
+						</li>
+						<li ng-if="spotBuyChecklistDetail.checklist.spotBuySubCategory.material" >
+							<h4>Material : <strong class="blue">{{spotBuyChecklistDetail.checklist.spotBuySubCategory.material.number}}</strong></h4>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="clear"></div>
+			<div class="row">
+				<div class="scroll-reviwdiv">
+					<div class="col-sm-12">
+						<table class="table table-responsive table-bordered">
+							<thead>
+								<tr class="table-bordered">
+									<th>Number </th>
+									<th  ng-if="(main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND_LEG')">Sample Attribute / Variable</th>
+									<th>Specs / Data</th>
+									<th ng-if="main.environment.type !== 'VND_LEG'">Criteria / Tolerance</th>
+									<th>Golden Image</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr ng-repeat="data in spotBuyChecklistDetail.checklist.checkListQuestions track by $index">
+									<td>{{$index+1}}</td>
+									<td  ng-if="(main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND_LEG')">{{data.question.sampleAttribute}}</td>
+									<td>
+										<pre class="question-text">{{data.question.questionText}}</pre>
+									</td>
+									<td ng-if="main.environment.type !== 'VND_LEG'">{{data.question.tolerance}}</td>
+									<td>
+										<div class="inptndrem cursor-pointer">
+											<img class="inptndrem" ng-src="{{data.imageUrl}}" src="{{data.imageUrl}}" fallback-src="assets/images/image-not-found.png"
+												 loading-src="assets/images/loading-image.png" ng-click="spotBuyChecklistDetail.openLightboxModal(data.imageUrl)" />
+											 <img ng-if="!data.imageUrl" alt="No Image Available" src="assets/images/no-image-available.png">
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

@@ -1,0 +1,62 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">Defect</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='spotBuyDefectForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<form name="form" ng-model="spotBuyDefectForm.formData" ng-submit="spotBuyDefectForm.submit()" novalidate >
+				<div class="alert alert-danger" ng-show="((form.type.$touched || form.type.$dirty) && form.type.$error.required)
+							|| ((form.name.$touched || form.name.$dirty) && form.name.$error.required) ||((form.spotBuySubCategoryId.$touched || form.spotBuySubCategoryId.$dirty) && form.spotBuySubCategoryId.$error.required)" >
+					<ul class="list-unstyled">
+						<li ng-show="(form.type.$touched || form.type.$dirty) && form.type.$error.required">Type is required</li>
+						<li ng-show="(form.name.$touched || form.name.$dirty) && form.name.$error.required">Name is required</li>
+						<li ng-show="(form.spotBuySubCategoryId.$touched || form.spotBuySubCategoryId.$dirty) && form.spotBuySubCategoryId.$error.required">Commodity Category is required</li>
+					</ul>
+				</div>
+				<div class="row">
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">Type</label>
+							<select ng-model="spotBuyDefectForm.formData.type" class="form-control" name="type" required
+								ng-options="type.value as type.label for type in spotBuyDefectForm.types" ng-disabled="spotBuyDefectForm.isUpdate"></select>
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12" ng-if="main.environment.type === 'VND_VTV' && spotBuyDefectForm.formData.type === 'SPOT_BUY_ANSWER'">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">Commodity Category</label>
+							<select ng-model="spotBuyDefectForm.formData.spotBuySubCategory.id" class="form-control" ng-disabled="spotBuyDefectForm.isUpdate" name="spotBuySubCategoryId" required
+								ng-options="spotBuySubCategory.id as spotBuySubCategory.name for spotBuySubCategory in spotBuyDefectForm.spotBuySubCategories"></select>
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label">Name<span class="red">*</span></label>
+							<input type="text" ng-model="spotBuyDefectForm.formData.name" class="form-control" name="name" required >
+						</div>
+					</div>
+				</div>
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit" ng-disabled="!spotBuyDefectForm.formData.type || !spotBuyDefectForm.formData.name.length || (!spotBuyDefectForm.formData.spotBuySubCategory.id && main.environment.type === 'VND_VTV' && spotBuyDefectForm.formData.type === 'SPOT_BUY_ANSWER')" >Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+
+	</div>
+</div>

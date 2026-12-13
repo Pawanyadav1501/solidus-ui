@@ -1,0 +1,63 @@
+<div class="heading">
+   <h3>My Defects</h3>        
+   <ul class="breadcrumb">
+     <li>You are here:</li>
+     <li>
+        <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a> 
+        <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+     </li>
+     <li class="active">My Defects</li>
+   </ul>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+   <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+      <div class="panel panel-default gradient">
+        <div class="panel-heading"> <h4 class="clearfix"><span class="left">Filters</span></h4></div>
+        <div class="panel-body clearfix">
+         <div class="row">
+         <div class="col-sm-4">
+            <div class="form-group">
+              <input date-range-picker type="text" name="daterange6" readonly="readonly" required
+                max="myDefectPDIList.maxDate" class="form-control date-picker" placeholder="Date Range"
+                ng-model="myDefectPDIList.date" options="myDefectPDIList.datePickerOptions" />
+            </div>
+          </div>
+		   <div class="col-sm-4">
+	            <div class="form-group">
+	              <input type="text" ng-model="myDefectPDIList.modelNumberSearchQuery" placeholder="Model Number"
+	                class="form-control" ng-change="myDefectPDIList.searchTable(2, myDefectPDIList.modelNumberSearchQuery)">
+	            </div>
+           </div> 
+            <div class="col-sm-4">
+	            <div class="form-group">
+	              <input type="text" ng-model="myDefectPDIList.lotCodeSearchQuery" placeholder="Lot Number"
+	                class="form-control" ng-change="myDefectPDIList.searchTable(3, myDefectPDIList.lotCodeSearchQuery)">
+	            </div>
+	        </div>
+	        <div class="col-sm-4" ng-if="myDefectPDIList.type === 'PDI'">
+	            <div class="form-group">
+	              <input type="text" ng-model="myDefectPDIList.serialNumberSearchQuery" placeholder="Serial Number"
+	                class="form-control" ng-change="myDefectPDIList.searchTable(4, myDefectPDIList.serialNumberSearchQuery)">
+	            </div>
+	        </div>
+		</div>
+       </div>
+      </div>
+  </div>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+      <div class="panel panel-default gradient">
+          <div class="panel-heading">
+        	 <h4 class="clearfix">
+          	   <span class="left">My Defects</span>
+        	</h4>
+          </div>
+        <div class="panel-body noPad clearfix table-responsive">
+        	<table class="dynamicTable display table table-bordered" datatable="" dt-options="myDefectPDIList.dtOptions" dt-columns="myDefectPDIList.dtColumns" dt-instance="myDefectPDIList.dtInstanceCallback"></table>
+        </div>
+
+      </div>
+	</div>
+</div>

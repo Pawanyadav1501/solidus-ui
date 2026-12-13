@@ -1,0 +1,52 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Observations</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="currentChecklist.form" ng-model="observationList.checkList">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='observationList' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="row">
+				<div class="scroll-reviwdiv">
+					<div class="col-sm-12">
+						<table class="table table-responsive table-bordered">
+							<thead>
+								<tr class="table-bordered">
+									<th class="table_no ccmspoll newpoles">Number </th>
+									<th>Observation</th>
+									<th>Observation Image</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr ng-repeat="data in observationList.observations track by $index">
+									<td>{{$index+1}}</td>
+									<td><span ng-if="data.observation">{{data.observation}}</span></td>
+									<td>
+										<div ng-if="data.path"  class="inptndrem cursor-pointer">
+											<img class="inptndrem" ng-click="observationList.openLightboxModal(observationList.imgPrefix + data.path)" src="{{observationList.imgPrefix + data.path}}" />
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

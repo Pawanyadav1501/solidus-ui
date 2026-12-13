@@ -1,0 +1,86 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">SSC Rule</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='sscRuleForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors track by $index">{{error}}</li>
+				</ul>
+			</div>
+			<form name="sscRuleForm.form" ng-model="sscRuleForm.formData" ng-submit="sscRuleForm.submit()">
+				<div class="row">
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required" >Material Group</label>
+							<select ng-model="sscRuleForm.formData.materialGroup.id" class="form-control" ng-disabled="sscRuleForm.isUpdate"
+								ng-options="option.id as option.name for option in sscRuleForm.materialGroups" ></select>
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Dyn Mod Rule</label>
+							<input type="text" ng-model="sscRuleForm.formData.modRule"
+								ng-disabled="sscRuleForm.isUpdate" class="form-control" >
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Stage 1 (Initial inspection)</label>
+							<input type="number" ng-model="sscRuleForm.formData.stageOneQuantity" class="form-control" >
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Stage 2 (Skip lots after initial inspection)</label>
+							<input type="number" ng-model="sscRuleForm.formData.stageTwoQuantity" class="form-control">
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Stage 3 (SSC audit inspection lots after skip)</label>
+							<input type="number" ng-model="sscRuleForm.formData.stageThreeQuantity" class="form-control" >
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label">Stage 4 (Skip lots after SSC audit inspection)</label>
+							<input type="number" ng-model="sscRuleForm.formData.stageFourQuantity" class="form-control">
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Stage 5 (Successive inspection on rejection of SSC audit lots)</label>
+							<input type="number" ng-model="sscRuleForm.formData.stageFiveQuantity" class="form-control" >
+						</div>
+					</div>
+					<div class="col-lg-6 col-sm-6">
+						<div class="form-group ">
+							<label class="control-label required">Stage 6 (Inspection lots on rejection of stage 5, Withdrawal of SSC &amp; monitoring)</label>
+							<input type="number" ng-model="sscRuleForm.formData.stageSixQuantity" class="form-control">
+						</div>
+					</div>
+				</div>
+				
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit">Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

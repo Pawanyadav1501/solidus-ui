@@ -1,0 +1,85 @@
+<div class="heading">
+   <h3>Check List</h3>
+   <ul class="breadcrumb">
+      <li>You are here:</li>
+      <li>
+         <a href="javascript:void(0)" class="tip" title="back to dashboard"><span
+               class="icon16 icomoon-icon-screen-2"></span></a>
+         <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+      </li>
+      <li class="active">Check List</li>
+   </ul>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+      <div class="alert alert-danger hideDiv"
+         ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'">
+         <ul class="list-unstyled">
+            <li ng-repeat="error in errors">{{error}}</li>
+         </ul>
+      </div>
+      <div class="panel panel-default gradient">
+         <div class="panel-heading">
+            <h4 class="clearfix"><span class="left">Filters</span></h4>
+         </div>
+         <div class="panel-body clearfix">
+			<div class="row">
+				<div class="col-sm-4">
+					<input type="radio" ng-value="PROCESS_AUDIT"
+						ng-checked="auditChecklistList.auditType === 'PROCESS_AUDIT'"
+						ng-model="auditChecklistList.auditType" name="auditType"
+						ng-click="auditChecklistList.updateProcessAuditSelection('PROCESS_AUDIT');"
+						id="inlineCheckbox1">
+					<label for="inlineCheckbox1" class="control-label">Process Audit</label>
+				</div>
+				<div class="col-sm-4">
+					<input type="radio" ng-value="FIVE_S_AUDIT"
+						ng-checked="auditChecklistList.auditType === 'FIVE_S_AUDIT'"
+						ng-model="auditChecklistList.auditType" name="auditType"
+						ng-click="auditChecklistList.updateProcessAuditSelection('FIVE_S_AUDIT');"
+						id="inlineCheckbox2">
+					<label for="inlineCheckbox2" class="control-label">5S Audit</label>
+				</div>
+			</div>
+            <hr>
+            <div class="row">
+               <div class="col-sm-3">
+                  <div class="form-group ">
+                     <input type="text" ng-model="auditChecklistList.titleSearchQuery"
+                        ng-change="auditChecklistList.searchTable(1, auditChecklistList.titleSearchQuery)" placeholder="Title" class="form-control">
+                  </div>
+               </div>
+               <div class="col-sm-3">
+                  <div class="form-group ">
+                     <input type="text" ng-model="auditChecklistList.auditAreaSearchQuery"
+                        ng-change="auditChecklistList.searchTable(4, auditChecklistList.auditAreaSearchQuery)" placeholder="Audit Area"
+                        class="form-control">
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+<div class="row">
+   <div class="col-lg-12">
+      <div class="panel panel-default gradient">
+         <div class="panel-heading">
+            <h4 class="clearfix">
+               <span class="left">Check List</span>
+               <form class="panel-form right">
+                  <a class="btn btn-info btn-xs" type="button" ng-href="configchecklists"><span
+                        class="icomoon-icon-plus" aria-hidden="true"></span>&nbsp;&nbsp; Configure Check
+                     List&nbsp;&nbsp;</a>
+               </form>
+            </h4>
+         </div>
+         <div class="panel-body noPad clearfix table-responsive">
+            <table class="dynamicTable display table table-bordered" datatable=""
+               dt-options="auditChecklistList.dtOptions" dt-columns="auditChecklistList.dtColumns"
+               dt-instance="auditChecklistList.dtInstanceCallback"></table>
+         </div>
+
+      </div>
+   </div>
+</div>

@@ -1,0 +1,54 @@
+	<div class="mini_sze">
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">{{main.environment.type === 'VND_TTN' ? 'Materials' : 'Product'}}</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='productForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <form name="form" ng-model="productForm.product" ng-submit="productForm.submit()" novalidate >
+				<div class="alert alert-danger" ng-show="((form.name.$touched || form.name.$dirty) && form.name.$error.required)
+							|| ((form.drawingNumber.$touched || form.drawingNumber.$dirty) && form.drawingNumber.$error.required)
+							|| ((form.path.$touched || form.path.$dirty) && form.path.$error.required)" >
+					<ul class="list-unstyled">
+						<li ng-show="(form.name.$touched || form.name.$dirty) && form.name.$error.required">Product family is required</li>
+						<li ng-show="(form.drawingNumber.$touched || form.drawingNumber.$dirty) && form.drawingNumber.$error.required">{{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' ? 'Part Code' : 'Model Number'}} is required</li>
+						<li ng-show="(form.path.$touched || form.path.$dirty) && form.path.$error.required">Image is required</li>
+					</ul>
+				</div>
+ 		  <div class="row">
+ 		    <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label">{{main.environment.type === 'VND_TTN' ? 'Material Group' : 'Product Family'}}<span class="red">*</span></label>
+				<input type="text" ng-model="productForm.product.name" name="name" class="form-control" required>
+			 </div>
+ 		   </div>
+ 		   <div class="col-lg-12 col-sm-12">
+			 <div class="form-group ">
+				<label for="recipient-name" class="control-label required">{{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Part Code' : main.environment.type === 'VND_TTN' ? 'Material Number' : 'Model Number'}}</label>
+				<input type="text" ng-model="productForm.product.drawingNumber" class="form-control" name="drawingNumber" required>
+			 </div>
+ 		   </div>
+ 		   	<div class="col-lg-6 col-sm-6">
+			<div class="form-group ">
+				<label for="recipient-name" class="control-label" ng-class="main.environment.type !== 'VND_TTN' ? 'required' : null">Image</label><br>
+				<div class="uploader "><input type="file" id="" accept="image/*" title="{{productForm.product.path}}" file-model="guideImage"    name="path" class="" required><span class="filename newfile" id="file-name" style="-moz-user-select: none;">{{productForm.product.path}}</span><span class="action" style="-moz-user-select: none;">Choose File</span></div>
+				</div>
+ 		   </div>
+ 		  </div>
+       	  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="right">
+					<button class="btn btn-info" type="submit" ng-disabled="!productForm.product.name.length || !productForm.product.drawingNumber.length || (!productForm.product.path.length && main.environment.type !== 'VND_TTN')" >Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+      </form>
+	</div>
+</div>
+	</div>	

@@ -1,0 +1,331 @@
+<div class="heading">
+	<h3>My Task</h3>
+	<div class="resBtnSearch">
+		<a href="javascript:void(0)">
+			<span class="icon16 icomoon-icon-search-3"></span>
+		</a>
+	</div>
+	<div class="search hide">
+		<form id="searchform">
+			<input type="text" id="tipue_search_input" class="top-search" placeholder="Search here ..." />
+			<input type="button" id="tipue_search_button" class="search-btn" value="" />
+		</form>
+	</div>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li>
+			<a href="javascript:void(0)" class="tip" title="back to dashboard">
+				<span class="icon16 icomoon-icon-screen-2"></span>
+			</a>
+			<span class="divider">
+				<span class="icon16 icomoon-icon-arrow-right-3"></span>
+			</span>
+		</li>
+		<li class="active">My Task</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='default' && errors.length  ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors  track by $index">{{error}}</li>
+			</ul>
+		</div>
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<div class="row">
+					<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+						<div class="panel panel-default gradient margin-buttom-zero">
+							<form class="form-horizontal">
+								<div>
+									<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+										<a class="mytask-details-btn cursor-pointer"
+											ng-click="showDetails = !showDetails">Show/hide details</a>
+									</div>
+									<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 set_time">
+										<label class="right timer-font-size margin-0">
+											<timer auto-start="false"> {{hhours}}:{{mminutes}}:{{sseconds}}</timer>
+										</label>
+									</div>
+								</div>
+								<div ng-show="showDetails">
+									<div class="clear"></div>
+									<div class="col-xs-12 col-sm-12 col-md-8 col-lg-8">
+										<div class="row form-details">
+											<div ng-if="mytaskForm.checkListNumber" class="col-sm-6"><h4>Checklist No.: <strong class="blue">{{mytaskForm.checkListNumber}}</strong></h4></div>
+											<div class="col-sm-6"><h4>Checklist Revision: <strong class="blue">{{mytaskForm.checkListRevision.revisionNumber}}</strong></h4></div>
+											<div class="col-sm-6"><h4>Revision Date: <strong class="blue">{{mytaskForm.checkListRevision.revisionDate | date : 'dd-MM-yyyy'}}</strong></h4></div>
+											<div ng-if="mytaskForm.inspection.jobOrderNumber" class="col-sm-6"><h4>JO Number: <strong class="blue">{{mytaskForm.inspection.jobOrderNumber}}</strong></h4></div>
+											<div class="col-sm-6"><h4>{{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' ? 'Part Code' : main.environment.type === 'VND_TTN' ? 'Material Number' : 'Model Number'}}:
+												<strong class="blue">{{mytaskForm.inspection.modelNumber}}</strong></h4></div>
+											<div class="col-sm-6"><h4>{{main.environment.type === 'VND' ? 'Job Card No./Batch No.' : (main.environment.type === 'VND_TTN') ? 'GR/DC/WO/Lot No' : (main.environment.type === 'VND_LEG') ? 'Lot Details' : 'Serial Number'}}:
+												<strong class="blue">{{mytaskForm.inspection.serialNumber}}</strong></h4></div>
+											<div ng-if="mytaskForm.stageName" class="col-sm-6"><h4>Stage: <strong class="blue">{{mytaskForm.stageName}}</strong></h4></div>
+											<div ng-if="!mytaskForm.stageName && mytaskForm.inspectionRound" class="col-sm-6"><h4>Inspection Round: <strong class="blue">{{mytaskForm.inspectionRound}}</strong></h4></div>
+											<div ng-if="mytaskForm.inspection.customerName" class="col-sm-6"><h4>Customer Name: <strong class="blue">{{mytaskForm.inspection.customerName}}</strong></h4></div>
+											<div ng-if="mytaskForm.inspection.quantity" class="col-sm-6"><h4>{{main.environment.type === 'VND_TTN' ? 'Lot' : null}} Quantity: <strong class="blue">{{mytaskForm.inspection.quantity}}</strong></h4></div>
+											<div ng-if="mytaskForm.inspection.upsNumber" class="col-sm-6"><h4>No.of Ups: <strong class="blue">{{mytaskForm.inspection.upsNumber}}</strong></h4></div>
+											<div ng-if="mytaskForm.inspection.sampleQuantity" class="col-sm-6"><h4>Sample Quantity: <strong class="blue">{{mytaskForm.inspection.sampleQuantity}}</strong></h4></div>
+											<div ng-if="mytaskForm.inspection.type" class="col-sm-6"><h4>Type: <strong class="blue">{{mytaskForm.inspection.type === 'INHOUSE' ? 'Inhouse' : mytaskForm.inspection.type === 'SUPPLIER' ? 'Supplier' : 'Sub Contract'}}</strong></h4></div>
+											<div ng-if="mytaskForm.inspection.lotNumber" class="col-sm-6"><h4>Lot No./Gar No.: <strong class="blue">{{mytaskForm.inspection.lotNumber}}</strong></h4></div>
+											<div ng-if="mytaskForm.inspection.product" class="col-sm-6"><h4>Material Group: <strong class="blue">{{mytaskForm.inspection.product.name}} {{mytaskForm.inspection.product.drawingNumber ? ' - ' + mytaskForm.inspection.product.drawingNumber : null}}</strong></h4></div>
+											<div ng-if="mytaskForm.inspection.manufacture" class="col-sm-6"><h4>Manufacturer: <strong class="blue">{{mytaskForm.inspection.manufacture.name}} {{mytaskForm.inspection.manufacture.vendorCode ? ' - ' + mytaskForm.inspection.manufacture.vendorCode : null}}</strong></h4></div>
+											<div ng-if="mytaskForm.inspection.distributor" class="col-sm-6"><h4>Supplier: <strong class="blue">{{mytaskForm.inspection.distributor.name}}</strong></h4></div>
+										</div>
+									</div>
+									<div class="col-xs-6 col-sm-6 col-md-4 col-lg-4">
+										<div class="form-group ">
+											<label for="stage" class="col-lg-12 control-label"
+												style="text-align: left;">{{main.environment.type === 'VND_TTN' ? 'Material' : 'Product'}} Image</label>
+											<div class="col-lg-12">
+												<label for="inspection" class=" control-label">
+													<img ng-if="mytaskForm.productImageUrl" class="product-image cursor-pointer inptndrem" ng-click="mytaskForm.openLightboxModal(mytaskForm.productImageUrl)"
+														loading-src="assets/images/loading-image.png" fallback-src="assets/images/image-not-found.png" src="{{mytaskForm.productImageUrl}}" ng-src="{{mytaskForm.productImageUrl}}" />
+													<img ng-if="!mytaskForm.productImageUrl" class="product-image cursor-pointer inptndrem" alt="No Image Available" src="assets/images/no-image-available.png">
+												</label>
+											</div>
+										</div>
+										<button type="button" ng-click="mytaskForm.viewCurrentCheckList()"
+											class="btn btn-info btn-xs tkebtn margin-right-5">View Current
+											Checklist</button>
+										<button type="button" ng-click="mytaskForm.viewAllDefectList()"
+											class="btn btn-success btn-xs tkebtn">View Defects</button>
+									</div>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="panel-body  clearfix">
+				<div class="row">
+					<div class="col-lg-offset-2 col-lg-8 col-md-12 col-xs-12">
+						<div class="panel-heading">
+							<h4>
+								<span>Parameter(Check Point)</span>
+								<span ng-disabled="mytaskForm.currentPage === mytaskForm.totalPages"
+									ng-click="mytaskForm.nextPage()"
+									class=" cursor-pointer fc-button fc-button-next fc-state-default fc-corner-right pull-right">
+									<span class="icon24 icomoon-icon-arrow-right-3"></span>
+								</span>
+								<span ng-disabled="mytaskForm.currentPage === 1" ng-click="mytaskForm.previousPage()"
+									class=" cursor-pointer fc-button fc-button-prev fc-state-default fc-corner-left pull-right">
+									<span class="icon24 icomoon-icon-arrow-left-2"></span>
+								</span>
+							</h4>
+						</div>
+						<div ng-repeat="answer in mytaskForm.answers track by $index"
+							ng-show="$index >= ((mytaskForm.currentPage - 1) * mytaskForm.paginationSize) && $index < (mytaskForm.currentPage * mytaskForm.paginationSize)"
+							class="panel-body clearfix">
+							<div class="row">
+								<div class="col-md-12">
+									<button type="button"
+										ng-click="mytaskForm.removeImage($index); mytaskForm.uploadAnswerImage($index)"
+										class="btn btn-xs answer-image-trigger"
+										ng-class="answer.answerImage ? 'btn-success' : 'btn-default'">
+										<i class="fa fa-camera"></i>
+									</button>
+									<label for="recipient-name " class="control-label que-font">
+										<pre
+											class="question-text"><span class="inspection-question-sequence-no">{{$index + 1}} / {{mytaskForm.totalQuestions}}.</span> {{answer.question.questionText}} </pre>
+										<p style="font-size: 15px; font-weight: bold;" ng-if="!answer.question.choice">
+											<span class="blue">Tolerance limit(-ve &amp; +ve):
+											</span>{{answer.question.negativeLimit}} {{answer.question.unit}} &amp;
+											{{answer.question.positiveLimit}}
+											{{answer.question.unit}}
+											<br>
+											<span class="blue">{{main.environment.type === 'VND_TTN' ? 'Specs' : 'Expected value'}}: </span> {{answer.question.expectedValue}}
+											{{answer.question.unit}}</p>
+										<p>
+											<span ng-if="answer.question.sampleSize" class="blue">Sample Size:</span><span ng-if="answer.question.sampleSize">{{answer.question.sampleSize}}</span>
+											<span ng-if="answer.question.inspectionLevel" class="blue">Inspection Level:</span><span ng-if="answer.question.inspectionLevel">{{answer.question.inspectionLevel}}</span>
+											<span ng-if="answer.question.aql" class="blue">AQL:</span><span ng-if="answer.question.aql">{{answer.question.aql}}</span>
+											<span ng-if="answer.question.samplingPlanLimit" class="blue">A-R Limit:</span>
+											<span ng-if="answer.question.samplingPlanLimit">{{answer.question.samplingPlanLimit.acceptanceNumber}}-{{answer.question.samplingPlanLimit.rejectionNumber}}</span>
+										</p>
+									</label>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12">
+									<hr>
+								</div>
+								<div class="col-md-12 clearfix" ng-repeat="observation in answer.observations track by $index">
+									<div class="spot-buy-observation">
+										<input class="form-control pull-left" type="{{answer.question.choice ? 'text' : 'number'}}" ng-class="!answer.question.choice ? 'ans-obv-dim-value' : null"
+											ng-model="observation.observation" placeholder="Observation {{$index + 1}}" maxlength="255" step="0.01" />
+										<div ng-show="!answer.question.choice" class="ans-obv-dim-selector pull-left" >
+											<!-- <rzslider class="custom-slider" rz-slider-model="observation.observation"
+												rz-slider-options="mytaskForm.getSelectorOptions(answer.question)" ></rzslider> -->
+											<!-- <button type="button" class="answer-observation-delete-btn ans-obv-dim-reset-btn"
+												ng-click="observation.observation = answer.question.expectedValue">
+												<i class="brocco-icon-refresh rotate-image pull-right" aria-hidden="true"></i></button> -->
+											<button type="button"
+												ng-click="mytaskForm.uploadObservation($index, $parent.$index)"
+												class="btn btn-xs spot-buy-answer-image" >
+												<i class="fa fa-calendar-o"></i>
+											</button>
+										</div>
+									</div>
+									<button type="button"
+										ng-click="mytaskForm.uploadObservationImage($index, $parent.$index)"
+										class="btn btn-xs spot-buy-answer-image"
+										ng-class="observation.path ? 'btn-success' : 'btn-default'">
+										<i class="fa fa-camera"></i>
+									</button>
+									<button type="button" ng-show="answer.question.choice || answer.observations.length > 1" class="answer-observation-delete-btn" 
+										ng-disabled="(main.environment.type === 'VND_TTN' || main.environment.type === 'VND_VTV' || main.environment.type === 'VND_LMNS') && !answer.question.choice && mytaskForm.inspection.sampleQuantity"
+										ng-click="mytaskForm.deleteObservation($index, $parent.$index)">
+										<i class="icomoon-icon-remove-3 red" aria-hidden="true"></i></button>
+								</div>
+
+								<div class="col-md-6 col-sm-6 col-xs-12 marginB10 pull-right">
+									<div class="form-group">
+										<button type="button" ng-click="mytaskForm.addObservation($index)"
+											class="btn btn-success right btn-xs" ng-disabled="(main.environment.type === 'VND_TTN' || main.environment.type === 'VND_VTV' || main.environment.type === 'VND_LMNS') && !answer.question.choice && mytaskForm.inspection.sampleQuantity">
+											<span ng-if="answer.observations.length == 0">Add Observation</span>
+											<span ng-if="answer.observations.length > 0">Add More</span>
+										</button>
+										<button type="button" ng-click="mytaskForm.viewObservationsList($index)"
+											ng-if="answer.observations.length > 0"
+											class="btn btn-info right btn-xs marginR5">
+											<span>View Observations</span>
+										</button>
+									</div>
+								</div>
+								<div class="col-md-6 col-sm-6 col-xs-12 marginB5">
+									<img class="cursor-pointer" ng-show="mytaskForm.handSymbols[$index].status"
+										src="assets/images/defect-hand-sign.png"
+										ng-click="mytaskForm.handSymbols[$index].clicked=true; mytaskForm.viewQuestionDefectList(answer.question.id)" />
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-8 col-sm-7 col-xs-12">
+									<input type="hidden" ng-model="mytaskForm.answers[$index].result"
+										value="{{mytaskForm.answers[$index].result}}">
+									<label ng-if="answer.question.choice">
+										<input type="radio" class="hide" ng-value="Yes" name="chackbox{{$index}}"
+											ng-checked="mytaskForm.answers[$index].result === 'Yes'"
+											ng-model="mytaskForm.answers[$index].result"
+											ng-click="mytaskForm.updateSelection($index,'Yes'); mytaskForm.removeImage($index); mytaskForm.clearNAReason($index)"
+											id="inlineCheckbox1">
+										<img ng-show="!mytaskForm.answers[$index].result || mytaskForm.answers[$index].result === 'No' || mytaskForm.answers[$index].result === 'NA'"
+											class="cursor-pointer inspection-action-img" src="assets/images/ok3.png" />
+										<img ng-show="mytaskForm.answers[$index].result === 'Yes'"
+											class="cursor-pointer inspection-action-img" src="assets/images/ok2.png" />
+									</label>
+									<label ng-if="answer.question.choice">
+										<input type="radio" class="hide" ng-value="No"
+											ng-checked="mytaskForm.answers[$index].result === 'No'"
+											name="chackbox{{$index}}" ng-model="mytaskForm.answers[$index].result"
+											ng-click="mytaskForm.updateSelection($index,'No'); mytaskForm.uploadDefectImage($index); mytaskForm.clearNAReason($index)"
+											id="inlineCheckbox1">
+										<img ng-show="!mytaskForm.answers[$index].result || mytaskForm.answers[$index].result === 'Yes' || mytaskForm.answers[$index].result === 'NA'" 
+											class="cursor-pointer inspection-action-img" src="assets/images/no3.png" />
+										<img ng-show="mytaskForm.answers[$index].result === 'No'"
+											class="cursor-pointer inspection-action-img" src="assets/images/no2.png" />
+									</label>
+									<label ng-if="answer.question.choice">
+										<input type="radio" class="hide" ng-value="NA"
+											ng-checked="mytaskForm.answers[$index].result === 'NA'"
+											name="chackbox{{$index}}" ng-model="mytaskForm.answers[$index].result"
+											ng-click="mytaskForm.updateSelection($index,'NA'); mytaskForm.removeImage($index); mytaskForm.NAReason($index)" 
+											id="inlineCheckbox1">
+										<img ng-show="!mytaskForm.answers[$index].result || mytaskForm.answers[$index].result === 'Yes' || mytaskForm.answers[$index].result === 'No'"
+											class="cursor-pointer inspection-action-img" src="assets/images/na1.png" />
+										<img ng-show="mytaskForm.answers[$index].result === 'NA'"
+											class="cursor-pointer inspection-action-img" src="assets/images/na2.png" />
+									</label>
+									<label
+										ng-if="answer.question.choice && mytaskForm.answers[$index].result === 'No' && mytaskForm.answers[$index].id">
+										<img class="cursor-pointer inspection-action-img"
+											src="assets/images/resolve.png"
+											ng-click="mytaskForm.resolvedDefect(mytaskForm.answers[$index].id)" />
+									</label>
+
+									<!-- <div ng-if="answer.question.choice == false">
+										<br>
+										<input class="form-control" type="text"
+											ng-model="mytaskForm.answers[$index].observedValue"
+											placeholder="Observed Value " maxlength="10" />
+									</div> -->
+									<div class="row">
+										<div class="col-xs-8">
+											<label class="control-label marginT10">Attachment</label>
+											<div class="uploader uploader-full"><input type="file"
+													accept=".xls, .xlsx, .ppt, .pptx, .doc, .docx, .pdf, image/*"
+													title="{{answer.attachment}}" file-model="attachment"
+													data-index="{{$index}}"><span class="filename newfile"
+													style="-moz-user-select: none;">{{answer.attachment}}</span><span
+													class="action" style="-moz-user-select: none;">Choose File</span>
+											</div>
+										</div>
+									</div>
+									<div class="clear"></div>
+									<div>
+										<a class="btn btn-info marginT10" ng-click="mytaskForm.save($index)">Save</a>
+									</div>
+								</div>
+								<div class="col-md-4 col-sm-5 col-xs-12">
+									<div class="mytask-question-image-container">
+										<h4>Criteria/Specs Image</h4>
+										<div class="cursor-pointer text-center">
+											<img class="mytask-question-image"
+												ng-show="mytaskForm.questionImages[$index]"
+												ng-src="{{mytaskForm.questionImages[$index]}}"
+												src="{{mytaskForm.questionImages[$index]}}"
+												fallback-src="assets/images/image-not-found.png"
+												loading-src="assets/images/loading-image.png"
+												ng-click="mytaskForm.openLightboxModal(mytaskForm.questionImages[$index])" />
+											<img ng-if="!mytaskForm.questionImages[$index]" alt="No Image Available"
+												src="assets/images/no-image-available.png">
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-lg-12 margin-top17 margin-bottom10 right">
+								<a class="btn btn-info" ng-show="mytaskForm.currentPage > 1"
+									ng-click="mytaskForm.previousPage()">Previous</a>
+								<a class="btn btn-info" ng-show="mytaskForm.currentPage < mytaskForm.totalPages"
+									ng-click="mytaskForm.submitt()">Save &amp; Next</a>
+								<a class="btn btn-info" ng-show="mytaskForm.currentPage === mytaskForm.totalPages"
+									ng-click="mytaskForm.submitt()">Submit</a>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	var options = {
+		align: {
+			y: 'top'
+		},
+		offset: {
+			top: 15
+		},
+		handlers: {
+			click: function (e, data) {
+				/* angular.element(document.getElementById('mainCtrlId')).scope().clickOnHotSpot(data);
+			      this; // the DOM Node
+			      e;    // the Event */
+			},
+			mouseenter: 'show',
+			mouseleave: 'hide'
+		}
+	};
+
+	var data = [];
+
+	taggd = $('.taggd').taggd(options, data);
+
+</script>

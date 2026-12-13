@@ -1,0 +1,205 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Question</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<div class="alert alert-danger hideDiv"
+			ng-class="errorContainer.name=='questionForm' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<form name="questionForm.form" ng-model="questionForm.question" ng-submit="questionForm.submit()">
+			<div class="row" ng-show="!questionForm.question.processAudit">
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label">Assembly<span class="red">*</span></label>
+						<div isteven-multi-select input-model="questionForm.assemblies"
+							output-model="questionForm.selectedAssemblies" button-label="name" item-label="name"
+							max-height="200px" max-labels="1" output-properties="id" tick-property="ticked"
+							on-item-click="questionForm.fClick( data )" on-select-none="fSelectNone()"
+							on-reset="questionForm.fReset()" selection-mode="single"
+							on-search-change="questionForm.fSearchChange( data )">
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6" ng-show="questionForm.isVisiableStage">
+					<div class="form-group ">
+						<label class="control-label">Stage<span class="red">*</span></label>
+						<select ng-model="questionForm.question.stage.id"
+							ng-options="stage.id as stage.stageName for stage in questionForm.stages"
+							class="form-control">
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="row" ng-show="questionForm.question.processAudit">
+				<div class="col-lg-6 col-sm-6">
+					<label class="control-label">Audit Area<span class="red">*</span></label>
+					<select ng-model="questionForm.question.auditArea.id" ng-change="questionForm.changeAuditArea()"
+						ng-options="auditArea.id as auditArea.name for auditArea in questionForm.auditareas"
+						class="form-control">
+					</select>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<label class="control-label">Audit Category<span class="red">*</span></label>
+					<select ng-model="questionForm.question.category.id"
+						ng-options="category.id as category.name for category in questionForm.processauditcategories"
+						class="form-control">
+					</select>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label">
+							<input type="checkbox" ng-disabled="questionForm.isUpdate"
+								ng-model="questionForm.question.choice" ng-true-value="{{questionForm.question.choice}}"
+								ng-false-value="false" ng-click="questionForm.updateObservation()"> Measured
+							Observation(OK / Not Ok)
+						</label>
+					</div>
+				</div>
+			</div>
+			<div class="row" ng-if="questionForm.isExpectedValue">
+				<div class="col-lg-4 col-sm-4">
+					<div class="form-group ">
+						<label class="control-label">{{main.environment.type === 'VND_TTN' ? 'Specs' : 'Expected value'}}<span
+								class="red">*</span></label>
+						<input type="text" maxlength="10" ng-model="questionForm.question.expectedValue"
+							class="form-control">
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label">Tolerance Limit<span
+								class="red">*</span></label>
+						<div class="form-group">
+							<label class="col-lg-1 control-label" for="normalInput">+ve</label>
+							<div class="col-lg-4">
+								<input type="text" maxlength="10" ng-model="questionForm.question.positiveLimit"
+									class="form-control">
+							</div>
+							<label class="col-lg-1 control-label" for="normalInput">-ve</label>
+							<div class="col-lg-4">
+								<input type="text" maxlength="10" ng-model="questionForm.question.negativeLimit"
+									class="form-control">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-2 col-sm-2">
+					<div class="form-group ">
+						<label class="control-label">Unit<span class="red">*</span></label>
+						<select ng-model="questionForm.question.unit" class="form-control">
+							<option value="">Select One</option>
+							<option value="CM">CM</option>
+							<option value="MM">MM</option>
+							<option value="Metre">Meter</option>
+							<option value="Microns">Microns</option>
+							<option value="Metre">Meter</option>
+							<option value="Microns">Microns</option>
+							<option value="Inch">Inch</option>
+							<option value="Feet">Feet</option>
+							<option value="gm/mm">gm/mm</option>
+							<option value="kgF">kgF</option>
+							<option value="Minutes">Minutes</option>
+							<option value="V">V</option>
+							<option value="W">W</option>
+							<option value="Hz">Hz</option>
+							<option value="A">A</option>
+							<option value="Ohm">Ohm</option>
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6 col-sm-6" ng-show="questionForm.question.processAudit">
+					<div class="form-group ">
+						<label class="control-label">Frequency<span class="red">*</span></label>
+						<select ng-model="questionForm.question.frequency" class="form-control">
+							<option value="">Select One</option>
+							<option value="DAILY">Daily</option>
+							<option value="WEEKLY">Weekly</option>
+							<option value="MONTHLY">Monthly</option>
+						</select>
+					</div>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label"
+							ng-class="!(main.environment.type === 'VND_TTN' || main.environment.type === 'VND_LMNS') ? 'required' : null">Image</label><br>
+						<div class="uploader uploader-full"><input type="file" accept="image/*"
+								title="{{questionForm.question.path}}" file-model="guideImage" name="fileinput"
+								class=""><span class="filename newfile" id="file-name"
+								style="-moz-user-select: none;">{{questionForm.question.path}}</span><span
+								class="action" style="-moz-user-select: none;">Choose File</span></div>
+					</div>
+				</div>
+			</div>
+			<div class="row" ng-show="!questionForm.question.processAudit && (main.environment.type === 'VND_TTN' || main.environment.type === 'VND_LMNS')" >
+				<div class="col-lg-6 col-sm-6">
+					<div class="form-group ">
+						<label class="control-label">
+							<input type="checkbox" ng-model="questionForm.question.dynamicSamples" > Dynamic Samples
+						</label>
+					</div>
+				</div>
+				<div ng-if="!questionForm.question.dynamicSamples" class="col-lg-6 col-sm-6">
+					<div class="form-group">
+						<label class="control-label" ng-class="main.environment.type !== 'VND_LMNS' ? 'required' : null">Sample Size</label>
+						<input type="number" maxlength="6" ng-model="questionForm.question.sampleSize" class="form-control">
+					</div>
+				</div>
+				<div ng-if="questionForm.question.dynamicSamples" class="col-lg-3 col-sm-3">
+					<div class="form-group ">
+						<label class="control-label required">Inspection Level</label>
+						<select ng-model="questionForm.question.inspectionLevel" class="form-control">
+							<option value="S1">S1</option>
+							<option value="S2">S2</option>
+							<option value="S3">S3</option>
+							<option value="S4">S4</option>
+							<option value="I">I</option>
+							<option value="II">II</option>
+							<option value="III">III</option>
+						</select>
+					</div>
+				</div>
+				<div ng-if="questionForm.question.dynamicSamples" class="col-lg-3 col-sm-3">
+					<div class="form-group ">
+						<label class="control-label required">AQL</label>
+						<select ng-model="questionForm.question.aql" class="form-control">
+							<option value="AQL 0.65">AQL 0.65</option>
+							<option value="AQL 1.0">AQL 1.0</option>
+							<option value="AQL 1.5">AQL 1.5</option>
+							<option value="AQL 2.5">AQL 2.5</option>
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label class="control-label">{{main.environment.type === 'VND_TTN' ? 'Parameter' : 'Verification Point'}}<span
+								class="red">*</span></label>
+						<textarea maxlength="2000" id="textarea2" ng-model="questionForm.question.questionText" rows="3"
+							class="form-control limit uniform"></textarea>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="submit">Submit</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

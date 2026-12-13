@@ -1,0 +1,136 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Details</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="faultIntimationDetail.form" ng-model="faultIntimationDetail.faultIntimation"
+			ng-submit="faultIntimationDetail.save()">
+			<div class="alert alert-danger hideDiv"
+				ng-class="errorContainer.name=='faultIntimationDetail' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="row">
+				<div class="col-lg-12">
+					<button ng-if="faultIntimationDetail.iqcFIN" class="btn btn-xs btn-info marginB10"
+						ng-click="faultIntimationDetail.viewAllDefectList()">View Defects</button>
+					<button ng-if="!faultIntimationDetail.iqcFIN" class="btn btn-xs btn-info marginB10"
+						ng-click="faultIntimationDetail.viewAllFaultIntimationDefectList()">View Defects</button>
+					<button ng-if="faultIntimationDetail.isAttachment" class="btn btn-xs btn-info marginB10"
+						ng-click="faultIntimationDetail.viewAttachment()">View Attachments</button>
+					<button type="button" class="btn btn-success btn-xs marginB10"
+						ng-click="faultIntimationDetail.downloadFaultIntimationPdf()">
+						<span class="icomoon-icon-file-pdf" aria-hidden="true"></span> Download PDF </button>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-sm-6">
+					<h4>ID: <strong class="blue">{{faultIntimationDetail.faultIntimation.id}}</strong></h4>
+				</div>
+				<div class="col-sm-6">
+					<h4>Date: <strong
+							class="blue">{{faultIntimationDetail.faultIntimation.createdOn | date : 'dd-MM-yyyy'}}</strong>
+					</h4>
+				</div>
+				<div class="col-sm-6">
+					<h4>FIN Number: <strong
+							class="blue">{{faultIntimationDetail.faultIntimation.referenceNumber}}</strong></h4>
+				</div>
+				<div class="col-sm-6">
+					<h4>Type: <strong class="blue">{{faultIntimationDetail.faultIntimation.type}}</strong></h4>
+				</div>
+				<div ng-if="faultIntimationDetail.faultIntimation.responsiblePerson" class="col-sm-6">
+					<h4>Responsible Person: <strong
+							class="blue">{{faultIntimationDetail.faultIntimation.responsiblePerson.firstName}}
+							{{faultIntimationDetail.faultIntimation.responsiblePerson.lastName}}</strong></h4>
+				</div>
+				<div ng-if="faultIntimationDetail.faultIntimation.distributor" class="col-sm-6">
+					<h4>Supplier: <strong
+							class="blue">{{faultIntimationDetail.faultIntimation.distributor.name}}</strong></h4>
+				</div>
+				<div class="col-sm-6">
+					<h4>Expected Action to be Taken: <strong
+							class="blue">{{faultIntimationDetail.faultIntimation.expectedAction}}</strong></h4>
+				</div>
+				<div ng-if="faultIntimationDetail.faultIntimation.spotBuy.rejectedQuantity" class="col-sm-6">
+					<h4>Rejected Quantity: <strong
+							class="blue">{{faultIntimationDetail.faultIntimation.spotBuy.rejectedQuantity}}</strong>
+					</h4>
+				</div>
+				<div class="col-sm-6">
+					<h4>Target Date: <strong
+							class="blue">{{faultIntimationDetail.faultIntimation.targetDate | date : 'dd-MM-yyyy'}}</strong>
+					</h4>
+				</div>
+				<div ng-if="faultIntimationDetail.faultIntimation.description" class="col-sm-6">
+					<h4>Description: <strong class="blue">{{faultIntimationDetail.faultIntimation.description}}</strong>
+					</h4>
+				</div>
+				<!-- <div ng-if="faultIntimationDetail.faultIntimation.faultIntimationCCMembers" class="col-sm-6"><h4>CC Members : <strong ng-repeat="member in faultIntimationDetail.faultIntimation.faultIntimationCCMembers" class="blue">{{member.member.firstName}} {{member.member.lastName}} {{$last ? '' : ', '}}</strong></h4></div> -->
+				<div ng-if="faultIntimationDetail.faultIntimation.faultIntimationTeam.name" class="col-sm-6">
+					<h4>FIN Team: <strong
+							class="blue">{{faultIntimationDetail.faultIntimation.faultIntimationTeam.name}}</strong>
+					</h4>
+				</div>
+				<div ng-if="faultIntimationDetail.faultIntimation.severity" class="col-sm-6">
+					<h4>Severity: <strong class="blue">{{faultIntimationDetail.faultIntimation.severity}}</strong></h4>
+				</div>
+				<div class="col-sm-6">
+					<h4>Status: <strong class="blue">{{faultIntimationDetail.faultIntimation.status}}</strong></h4>
+				</div>
+				<div class="col-sm-6">
+					<h4>Raised By: <strong class="blue">{{faultIntimationDetail.faultIntimation.raisedBy.firstName}}
+							{{faultIntimationDetail.faultIntimation.raisedBy.lastName}}</strong></h4>
+				</div>
+				<div ng-if="faultIntimationDetail.faultIntimation.containmentAction" class="col-sm-6">
+					<h4>Containment Action: <strong class="blue">
+							{{faultIntimationDetail.faultIntimation.containmentAction}}</strong></h4>
+				</div>
+				<div ng-if="faultIntimationDetail.faultIntimation.rootCause" class="col-sm-6">
+					<h4>Root Cause: <strong class="blue">
+							{{faultIntimationDetail.faultIntimation.rootCause}}</strong></h4>
+				</div>
+				<div ng-if="faultIntimationDetail.faultIntimation.correctiveAction" class="col-sm-6">
+					<h4>Corrective Action: <strong class="blue">
+							{{faultIntimationDetail.faultIntimation.correctiveAction}}</strong></h4>
+				</div>
+				<div ng-if="faultIntimationDetail.faultIntimation.preventiveAction" class="col-sm-6">
+					<h4>Preventive Action: <strong class="blue">
+							{{faultIntimationDetail.faultIntimation.preventiveAction}}</strong></h4>
+				</div>
+				<div ng-if="faultIntimationDetail.faultIntimation.decisionValue" class="col-sm-6">
+					<h4>Decision: <strong class="blue">{{faultIntimationDetail.faultIntimation.decisionValue}}</strong>
+					</h4>
+				</div>
+				<div ng-if="faultIntimationDetail.faultIntimation.closedBy" class="col-sm-6">
+					<h4>Closed By: <strong class="blue">{{faultIntimationDetail.faultIntimation.closedBy.firstName}}
+							{{faultIntimationDetail.faultIntimation.closedBy.lastName}}</strong></h4>
+				</div>
+				<div ng-if="faultIntimationDetail.faultIntimation.closedOn" class="col-sm-6">
+					<h4>Closure Date: <strong class="blue">
+							{{faultIntimationDetail.faultIntimation.closedOn | date : 'dd-MM-yyyy'}}</strong></h4>
+				</div>
+				<div ng-repeat="note in faultIntimationDetail.faultIntimation.faultIntimationNotes track by $index"
+					class="col-sm-6">
+					<h4>Comment - {{$index+1}}: <strong class="blue">{{note.note}} - By {{note.performer.firstName}}
+							{{note.performer.lastName}}</strong></h4>
+				</div>
+			</div>
+			<div class="clear"></div>
+
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

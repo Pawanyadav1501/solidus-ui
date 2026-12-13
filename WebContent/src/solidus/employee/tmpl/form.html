@@ -1,0 +1,127 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Employee</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='employeeForm' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <form name="form" ng-model="employeeForm.employee" ng-submit="employeeForm.submit()" novalidate >
+				<div class="alert alert-danger" ng-show="((form.firstName.$touched || form.firstName.$dirty) && form.firstName.$error.required)
+							|| ((form.lastName.$touched || form.lastName.$dirty) && form.lastName.$error.required)
+							|| ((form.email.$touched || form.email.$dirty || form.userName.$touched || form.userName.$dirty) && ((form.email.$error.required && form.userName.$error.required) || form.email.$error.pattern))
+							|| ((form.mobile.$touched || form.mobile.$dirty) && form.mobile.$error.pattern)
+							|| ((form.role.$touched || form.role.$dirty) && form.role.$error.required)" >
+					<ul class="list-unstyled">
+						<li ng-show="(form.firstName.$touched || form.firstName.$dirty) && form.firstName.$error.required">First name is required</li>
+						<li ng-show="(form.lastName.$touched || form.lastName.$dirty) && form.lastName.$error.required">Last name is required</li>
+						<li ng-show="(form.email.$touched || form.email.$dirty || form.userName.$touched || form.userName.$dirty) && (form.email.$error.required && form.userName.$error.required)">Email or employee ID is required</li>
+						<li ng-show="(form.email.$touched || form.email.$dirty) && form.email.$error.pattern">Email is invalid</li>
+						<li ng-show="(form.mobile.$touched || form.mobile.$dirty) && form.mobile.$error.pattern">Mobile is invalid</li>
+						<li ng-show="(form.role.$touched || form.role.$dirty) && form.role.$error.required">Role is required</li>
+					</ul>
+				</div>
+ 		   <div class="row">
+ 		    <div class="col-lg-6 col-sm-6">
+ 		 	  <div class="form-group ">
+				 <label class="control-label">First Name<span class="red">*</span></label>
+				 <input type="text" ng-model="employeeForm.employee.firstName" class="form-control" name="firstName" required >
+			  </div>
+		    </div>
+		    <div class="col-lg-6 col-sm-6">
+ 		 	  <div class="form-group ">
+				 <label class="control-label">Last Name<span class="red">*</span></label>
+				 <input type="text" ng-model="employeeForm.employee.lastName" class="form-control" name="lastName" required >
+			  </div>
+		    </div>
+ 		   </div>
+ 		    <div class="row">
+ 		    <div class="col-lg-6 col-sm-6">
+ 		 	  <div class="form-group ">
+				 <label class="control-label">Email</label>
+				 <input type="text" ng-model="employeeForm.employee.email" class="form-control" name="email" required ng-pattern="/\b[\w.%-]+@[-.\w]+\.[A-Za-z]{2,4}\b/" >
+			  </div>
+		    </div>
+		    <div class="col-lg-6 col-sm-6">
+ 		 	  <div class="form-group ">
+				 <label class="control-label">Mobile</label>
+				 <input type="text" ng-model="employeeForm.employee.mobile" class="form-control" maxlength="10" name="mobile" ng-pattern="/^[0][1-9]\d{9}$|^[1-9]\d{9}$/" >
+			  </div>
+		    </div>
+ 		   </div>
+ 		   <div class="row">
+ 		   		<div class="col-lg-6 col-sm-6">
+	 		   		<div class="form-group ">
+						 <label class="control-label">
+						 	<input type="checkbox" ng-model="employeeForm.isLoginEmployeeId" ng-click="employeeForm.updateIsEmployeeId()">{{main.environment.type === 'VND_TTN' || main.environment.type === 'VND_LMNS' || main.environment.type === 'VND_VTV' ? 'Login With Username / Employee ID' : 'Login With Username / Employee ID / SESA ID'}}
+						 </label>
+				  	</div>
+			   	</div>
+			   	<div class="col-lg-6 col-sm-6" ng-show="employeeForm.isLoginEmployeeId">
+	 		 	  <div class="form-group ">
+					 <label class="control-label">Employee Id</label>
+					 <input type="text" ng-model="employeeForm.employee.userName" class="form-control" maxlength="10" name="userName" required >
+				  </div>
+			    </div>
+ 		   </div>
+ 		   <div class="row">
+ 		     <div class="col-lg-6 col-sm-6">
+			  <div class="form-group ">
+				<label class="control-label">Roles <span class="red">*</span></label>
+				<div isteven-multi-select  input-model="employeeForm.roles"
+						output-model="employeeForm.employee.roles"
+					    button-label="displayName"         
+					    item-label="displayName" 
+					    max-height="200px"
+					    max-label-height="200px"
+					    output-properties="id"
+					    tick-property="ticked" name="role" required
+					    on-item-click="employeeForm.fClick(data)"
+					    on-reset="employeeForm.fReset()"
+					    on-select-all="employeeForm.fSelectAll()" on-select-none="employeeForm.fSelectNone()"
+					    is-disabled="employeeForm.readonlyRoles" >
+					</div>
+			  </div>
+ 		    </div>
+		    <div class="col-lg-6 col-sm-6">
+			  <div class="form-group ">
+				 <label class="control-label">Skill Level</label>
+				 <select ng-model="employeeForm.employee.skillLevel"  ng-options="skillLevel.value as skillLevel.label for skillLevel in employeeForm.skillLevels" class="form-control">
+				 </select>
+			  </div>
+ 		    </div>
+ 		   </div>
+
+
+			<div class="row" >
+			    <div ng-show="employeeForm.showSupervisors" class="col-lg-6 col-sm-6" >
+					<div class="form-group" >
+						<label class="control-label">Supervisors</label>
+						<div isteven-multi-select  input-model="employeeForm.supplierSupervisors"
+								output-model="employeeForm.employee.supervisors"
+								button-label="name"
+							    item-label="name"
+							    max-label-height="200px"
+							    output-properties="id"
+							    tick-property="ticked" >
+						</div>
+					</div>
+				</div>
+			</div>
+
+       	  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="right">
+					<button class="btn btn-info" type="submit" ng-disabled="!employeeForm.employee.firstName.length || !employeeForm.employee.lastName.length
+						|| (!employeeForm.employee.email.length && !employeeForm.employee.userName.length) || form.email.$error.pattern
+						|| form.mobile.$error.pattern  || employeeForm.employee.roles.length < 1" >Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+      </form>
+	</div>
+</div>

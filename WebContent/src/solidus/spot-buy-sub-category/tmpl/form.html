@@ -1,0 +1,80 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">{{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Commodity Category' : main.environment.type === 'VND_TTN' ? 'Stage' : main.environment.type === 'VND_LMNS' ? 'Material' : main.environment.type === 'VND' ? 'Parts' : 'Category'}}</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='spotBuySubCategoryForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<form name="form" ng-model="spotBuySubCategoryForm.formData" ng-submit="spotBuySubCategoryForm.submit()" novalidate >
+				<div class="alert alert-danger" ng-show="(form.name.$touched || form.name.$dirty) && form.name.$error.required" >
+					<ul class="list-unstyled">
+						<li ng-show="(form.name.$touched || form.name.$dirty) && form.name.$error.required">Name is required</li>
+					</ul>
+				</div>
+				<div class="row">
+					<div ng-if="main.environment.type === 'VND_TTN'" class="col-lg-12 col-sm-12">
+						<div class="form-group">
+							<label class="control-label required" >Material Group</label>
+							<select ng-model="spotBuySubCategoryForm.materialGroup.id" class="form-control" ng-disabled="spotBuySubCategoryForm.isUpdate"
+								ng-change="spotBuySubCategoryForm.onMaterialGroupChange()" ng-options="option.id as option.name for option in spotBuySubCategoryForm.materialGroups" >
+						</select>
+						</div>
+					</div>
+					<div ng-if="spotBuySubCategoryForm.formData.type === 'IQC' && main.environment.type === 'VND_LMNS'" class="col-lg-12 col-sm-12">
+						<div class="form-group">
+							<label class="control-label required" >Material Group</label>
+							<select ng-model="spotBuySubCategoryForm.formData.materialGroup.id" class="form-control" ng-disabled="spotBuySubCategoryForm.isUpdate"
+								ng-change="spotBuySubCategoryForm.onMaterialGroupChange()" ng-options="option.id as option.name for option in spotBuySubCategoryForm.materialGroups" >
+						</select>
+						</div>
+					</div>
+					<div ng-if="main.environment.type === 'VND_TTN'" class="col-lg-12 col-sm-12">
+						<div class="form-group">
+							<label class="control-label required" >Material</label>
+							<select ng-model="spotBuySubCategoryForm.formData.material.id" class="form-control" ng-disabled="spotBuySubCategoryForm.isUpdate"
+								ng-options="option.id as option.number for option in spotBuySubCategoryForm.materials" >
+						</select>
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group">
+							<label class="control-label required">Name</label>
+							<input type="text" maxlength="255" ng-model="spotBuySubCategoryForm.formData.name"
+								class="form-control" name="name" required >
+						</div>
+					</div>
+					<div ng-if="main.environment.type === 'VND_LMNS'" class="col-lg-12 col-sm-12">
+						<div class="form-group">
+							<label class="control-label required">{{main.environment.type === 'VND_LMNS' ? 'Model Number' : 'Part Number'}}</label>
+							<input type="text" maxlength="100" ng-model="spotBuySubCategoryForm.formData.modelNumber" ng-disabled="spotBuySubCategoryForm.isUpdate"
+								class="form-control" name="modelNumber" required >
+						</div>
+					</div>
+					<div ng-if="main.environment.type === 'VND'" class="col-lg-12 col-sm-12">
+						<div class="form-group">
+							<label class="control-label required">Part Number</label>
+							<input type="text" maxlength="100" ng-model="spotBuySubCategoryForm.formData.modelNumber" class="form-control" name="modelNumber" required >
+						</div>
+					</div>
+				</div>
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit" ng-disabled="!spotBuySubCategoryForm.formData.name.length" >Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

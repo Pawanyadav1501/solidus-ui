@@ -1,0 +1,45 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Reject Spot Buy</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="spotBuyRejectForm.form">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='spotBuyRejectForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<div class="clear"></div>
+			<div class="row">
+				<div class="col-lg-6">
+					<div class="form-group ">
+						<label for="recipient-name" class="control-label required">Defect</label>
+						<select ng-model="spotBuyRejectForm.formData.defect.id" class="form-control" ng-options="defect.id as defect.name for defect in spotBuyRejectForm.defects">
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-12 col-sm-12">
+					<div class="form-group ">
+						<label for="textarea2" class="control-label required">Comment</label>
+						<textarea maxlength="1000" id="textarea2" ng-model="spotBuyRejectForm.formData.note" rows="5" class="form-control limit uniform"></textarea>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="right">
+						<button class="btn btn-info" type="button" ng-click="spotBuyRejectForm.submit()">Confirm</button>
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

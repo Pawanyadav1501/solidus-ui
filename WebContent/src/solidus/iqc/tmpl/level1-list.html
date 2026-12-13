@@ -1,0 +1,99 @@
+<div class="heading">
+  <h3>Pending {{level1IQCList.type}}</h3>
+  <ul class="breadcrumb">
+    <li>You are here:</li>
+    <li>
+      <a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a>
+      <span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+    </li>
+    <li class="active">Pending {{level1IQCList.type}}</li>
+  </ul>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='default' && errors.length ? 'showDiv' : 'hideDiv'">
+      <ul class="list-unstyled">
+        <li ng-repeat="error in errors">{{error}}</li>
+      </ul>
+    </div>
+    <div class="panel panel-default gradient">
+      <div class="panel-heading">
+        <h4 class="clearfix"><span class="left">Filters</span></h4>
+      </div>
+      <div class="panel-body clearfix">
+        <div class="row">
+          <div class="col-sm-4">
+            <div class="form-group">
+              <input date-range-picker type="text" name="daterange6" readonly="readonly" required
+                max="level1IQCList.maxDate" class="form-control date-picker" placeholder="Date Range"
+                ng-model="level1IQCList.date" options="level1IQCList.datePickerOptions" />
+            </div>
+          </div>
+          <div ng-if="!level1IQCList.isItem" class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="level1IQCList.partNumberSearchQuery" placeholder="Part Number"
+                class="form-control" ng-change="level1IQCList.searchTable(2, level1IQCList.partNumberSearchQuery)">
+            </div>
+          </div>
+          <div ng-if="!level1IQCList.isItem" class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="level1IQCList.partDescriptionSearchQuery" placeholder="Part Description"
+                class="form-control" ng-change="level1IQCList.searchTable(3, level1IQCList.partDescriptionSearchQuery)">
+            </div>
+          </div>
+          <div ng-if="level1IQCList.isItem" class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="level1IQCList.itemNumberSearchQuery" placeholder="Item Number"
+                class="form-control" ng-change="level1IQCList.searchTable(4, level1IQCList.itemNumberSearchQuery)">
+            </div>
+          </div>
+          <div ng-if="level1IQCList.isItem" class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="level1IQCList.itemDescriptionSearchQuery" placeholder="Item Description"
+                class="form-control" ng-change="level1IQCList.searchTable(5, level1IQCList.itemDescriptionSearchQuery)">
+            </div>
+          </div>
+          <div ng-if="level1IQCList.isItem" class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="level1IQCList.distributorSearchQuery" placeholder="Supplier Name"
+                class="form-control" ng-change="level1IQCList.searchTable(6, level1IQCList.distributorSearchQuery)">
+            </div>
+          </div>
+          <div  ng-if="!level1IQCList.isItem" class="col-sm-4">
+            <div class="form-group">
+              <input type="text" ng-model="level1IQCList.manufactureNameSearchQuery" placeholder="{{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Preferred Manufacturer' : 'Vendor'}} Name"
+                class="form-control" ng-change="level1IQCList.searchTable(7, level1IQCList.manufactureNameSearchQuery)">
+            </div>
+          </div>
+          <div class="col-sm-4" ng-if="main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC'">
+            <div class="form-group">
+              <input type="text" ng-model="level1IQCList.manufacturingPartSearchQuery" placeholder="{{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Preferred Manufacturing Part Number' : 'Manufacturing Part Number'}}"
+                class="form-control" ng-change="level1IQCList.searchTable(8, level1IQCList.manufacturingPartSearchQuery)">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="panel panel-default gradient">
+      <div class="panel-heading">
+        <h4>
+        	<span>Pending {{level1IQCList.type}}</span>
+            <form class="panel-form panel-form-with-button right">
+               <button ng-if="!level1IQCList.formMode" class="btn btn-info btn-xs" type="button" ng-click="level1IQCList.formModeChange(true)">Approve/Reject</button>
+               <button ng-if="level1IQCList.formMode" class="btn btn-success btn-xs marginR5" type="button" ng-click="level1IQCList.submit()">Submit</button>
+               <button ng-if="level1IQCList.formMode" class="btn btn-danger btn-xs" type="button" ng-click="level1IQCList.formModeChange(false)">Cancel</button>
+            </form>
+        </h4>
+      </div>
+      <div class="panel-body noPad clearfix table-responsive">
+        <table class="dynamicTable display table table-bordered" datatable="" dt-options="level1IQCList.dtOptions"
+          dt-columns="level1IQCList.dtColumns" dt-instance="level1IQCList.dtInstanceCallback"></table>
+      </div>
+
+    </div>
+  </div>
+</div>

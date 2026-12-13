@@ -1,0 +1,53 @@
+<div class="mini_sze">
+	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h4 class="clearfix">
+				<span class="left">City</span>
+				<form class="panel-form right">
+					<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+				</form>
+			</h4>
+		</div>
+		<div class="panel-body">
+			<div class="alert alert-danger hideDiv"
+				ng-class="errorContainer.name=='cityForm' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled">
+					<li ng-repeat="error in errors">{{error}}</li>
+				</ul>
+			</div>
+			<form name="cityForm.form" ng-model="cityForm.city" ng-submit="cityForm.submit()">
+				<div class="row">
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">Country</label>
+							<select ng-model="cityForm.country.id" ng-change="cityForm.changeCountry()"
+								class="form-control" ng-disabled="cityForm.isUpdate"
+								ng-options="country.id as country.name for country in cityForm.countries"></select>
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">State</label>
+							<select ng-model="cityForm.city.state.id" class="form-control"  ng-disabled="cityForm.isUpdate"
+								ng-options="state.id as state.name for state in cityForm.states"></select>
+						</div>
+					</div>
+					<div class="col-lg-12 col-sm-12">
+						<div class="form-group ">
+							<label for="recipient-name" class="control-label required">Name</label>
+							<input type="text" ng-model="cityForm.city.name" class="form-control">
+						</div>
+					</div>
+				</div>
+				<div class="row modal-footer">
+					<div class="form-group">
+						<div class="right">
+							<button class="btn btn-info" type="submit">Submit</button>
+							<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

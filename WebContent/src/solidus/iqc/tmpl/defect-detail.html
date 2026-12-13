@@ -1,0 +1,89 @@
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4 class="clearfix">
+			<span class="left">Defect Detail</span>
+			<form class="panel-form right">
+				<button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+			</form>
+		</h4>
+	</div>
+	<div class="panel-body">
+		<form name="defectDetailPDI.form" ng-model="defectDetailPDI.defect">
+			<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='defectDetailPDI' && errors.length ? 'showDiv' : 'hideDiv'">
+				<ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+			</div>
+			<div class="row">
+				<div class="col-sm-12">
+					<div class="scroll-dfectdetaildiv">
+						<table class="table table-responsive table-bordered">
+							<thead>
+								<tr class="table-bordered">
+									<th ng-if="defectDetailPDI.isChoice">Defect</th>
+									<th ng-if="defectDetailPDI.isChoice">Defect Description</th>
+									<th ng-if="!defectDetailPDI.isChoice">Expected value</th>
+									<th ng-if="!defectDetailPDI.isChoice">Tolerance limit(+ve)</th>
+									<th ng-if="!defectDetailPDI.isChoice">Tolerance limit(-ve)</th>
+									<th>Date</th>
+									<th ng-if="defectDetailPDI.isChoice">Image</th>
+									<th ng-if="!defectDetailPDI.isChoice">Observed Value</th>
+									<th>Inspector</th>
+									<th>Corrected By</th>
+									<th>Reviewed By</th>
+									<th>Containment Action</th>
+									<th>Root Cause</th>
+									<th>Corrective Action</th>
+									<th>Preventive Action</th>
+									<th>Defect Owner</th>
+									<th>Rework Time (in minutes)</th>
+									<th>Corrected value</th>
+									<th>Acknowledgement Note</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr ng-repeat="data in defectDetailPDI.defect.defects track by $index">
+									<td ng-if="defectDetailPDI.isChoice">{{data.defect.name}}
+										<span ng-if="data.remarks"> (<span class="blue">Remarks: </span>{{data.remarks}})</span></td>
+									<td ng-if="defectDetailPDI.isChoice">{{data.defectNote}}</td>
+									<td ng-if="!defectDetailPDI.isChoice">{{data.question.expectedValue}} {{data.question.unit}}</td>
+									<td ng-if="!defectDetailPDI.isChoice">{{data.question.positiveLimit}} {{data.question.unit}}</td>
+									<td ng-if="!defectDetailPDI.isChoice">{{data.question.negativeLimit}} {{data.question.unit}}</td>
+									<td ng-bind="data.createdOn | date:'dd-MM-yyyy'"></td>
+									<td ng-if="defectDetailPDI.isChoice">
+										<div class="inptndrem cursor-pointer">
+											<img ng-if="data.imageUrl" class="inptndrem" ng-click="defectDetailPDI.openLightboxModal(data.imageUrl)" src="{{data.imageUrl}}"
+												loading-src="assets/images/loading-image.png" fallback-src="assets/images/image-not-found.png" ng-src="{{data.imageUrl}}" />
+											 <img ng-if="!data.imageUrl" class="inptndrem" alt="No Image Available" src="assets/images/no-image-available.png">
+										</div>
+									</td>
+									<td ng-if="!defectDetailPDI.isChoice">
+										<div ng-repeat="observedValue in defectDetailPDI.observation track by $index">
+											{{observedValue}} {{data.question.unit}}
+										</div>
+									</td>
+									<td>{{data.spotBuy.inspectedBy.firstName}} {{data.spotBuy.inspectedBy.lastName}}</td>
+									<td>{{data.inspectedBy}}</td>
+									<td>{{data.reviewedBy}}</td>
+									<td>{{data.containmentAction}}</td>
+									<td>{{data.rootCause}}</td>
+									<td>{{data.correctiveAction}}</td>
+									<td>{{data.preventiveAction}}</td>
+									<td>{{data.defectOwnerName}}</td>
+									<td>{{data.reworkTime}}</td>
+									<td>{{data.correctedValue}}</td>
+									<td>{{data.acknowledgementNote}}</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="row modal-footer">
+				<div class="form-group">
+					<div class="text-right">
+						<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

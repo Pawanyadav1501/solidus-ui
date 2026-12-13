@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html ng-app="Solidus">
+<head>
+<style type="text/css">
+.hideDiv {
+	display: none;
+}
+
+.showDiv {
+	display: block;
+}
+</style>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<base href="/solidus-ui/" />
+<title>QDisc</title>
+
+<!--  <script src="https://www.gstatic.com/firebasejs/4.1.3/firebase.js"></script> -->
+<!-- <script src="https://www.gstatic.com/firebasejs/3.7.1/firebase-app.js"></script> 
+	<script src="https://www.gstatic.com/firebasejs/3.7.1/firebase-messaging.js"></script>   -->
+
+<script>
+	// Initialize Firebase
+	/*   var config = {
+	    apiKey: "AIzaSyAyqdh3TC1NJYm7YKEi1WG_rlr_b3_KT00",
+	    authDomain: "ready-reckoner-a8b9a.firebaseapp.com",
+	    databaseURL: "https://ready-reckoner-a8b9a.firebaseio.com",
+	    projectId: "ready-reckoner-a8b9a",
+	    storageBucket: "ready-reckoner-a8b9a.appspot.com",
+	    messagingSenderId: "956724393868"
+	  };
+	  firebase.initializeApp(config);
+	  
+	  navigator.serviceWorker.register("firebase-messaging-sw.js", {scope: "firebase-cloud-messaging-push-scope"}).then(function (registration) {
+		  const messaging = firebase.messaging();
+		  messaging.useServiceWorker(registration);
+		  
+		  messaging.requestPermission()
+		  .then(function() {
+		    console.log('Notification permission granted.');
+		    // TODO(developer): Retrieve an Instance ID token for use with FCM.
+		    // ...
+		    return messaging.getToken()
+		  }).then(function(token) {
+		    console.log( token);
+		  })
+		  .catch(function(err) {
+		    console.log('Unable to get permission to notify.', err);
+		  });
+		  
+		  messaging.onMessage(function(playload) {
+			 // alert('test');
+			  console.log('onMessage');
+		  });
+		  
+		//Retrieve Firebase Messaging object.
+		 //const messaging = firebase.messaging();
+		console.log('service worker registered with scope: ', registration.scope); */
+	/* 	//subscribe to GCM
+		navigator.serviceWorker.ready
+		                    .then(function(serviceWorkerRegistration) {
+		//call subscribe method on serviceWorkerRegistration object
+		serviceWorkerRegistration.pushManager
+		                            .subscribe({userVisibleOnly: true})
+		.then(function(subscription){
+		getToken(subscription);
+		}).catch(function(err){
+		console.error('Error occured while subscribe(): ', err);
+		});
+		}); */
+	/*   messaging.requestPermission()
+	  .then(function() {
+	    console.log('Notification permission granted.');
+	    // TODO(developer): Retrieve an Instance ID token for use with FCM.
+	    // ...
+	    messaging.getToken()
+		  .then(function(currentToken) {
+		    if (currentToken) {
+		      sendTokenToServer(currentToken);
+		      updateUIForPushEnabled(currentToken);
+		    } else {
+		      // Show permission request.
+		      console.log('No Instance ID token available. Request permission to generate one.');
+		      // Show permission UI.
+		      updateUIForPushPermissionRequired();
+		      setTokenSentToServer(false);
+		    }
+		  })
+		  .catch(function(err) {
+		    console.log('An error occurred while retrieving token. ', err);
+		    //showToken('Error retrieving Instance ID token. ', err);
+		   // setTokenSentToServer(false);
+		  });
+	  })
+	  .catch(function(err) {
+	    console.log('Unable to get permission to notify.', err);
+	  }); */
+
+	/*   }).catch(function (err) {
+	    // registration failed :(
+	    console.log('ServiceWorker registration failed: ', err);
+	  }); */
+
+	// Retrieve Firebase Messaging object.
+	/* const messaging = firebase.messaging();
+	messaging.requestPermission()
+	.then(function() {
+	  console.log('Notification permission granted.');
+	  // TODO(developer): Retrieve an Instance ID token for use with FCM.
+	  // ...
+	  return messaging.getToken()
+	}).then(function(token) {
+	  console.log( token);
+	})
+	.catch(function(err) {
+	  console.log('Unable to get permission to notify.', err);
+	}); */
+</script>
+
+<link id="bootstrap" href="assets/css/bootstrap/bootstrap.min.css"
+	rel="stylesheet" type="text/css" />
+<link href="assets/css/bootstrap/bootstrap-theme.css" rel="stylesheet"
+	type="text/css" />
+<link href="assets/css/font-awesome.min.css" rel="stylesheet">
+<link href="assets/css/supr-theme/jquery.ui.supr.css" rel="stylesheet"
+	type="text/css" />
+<link href="assets/css/icons.css" rel="stylesheet" type="text/css" />
+<link href="assets/plugins/misc/qtip/jquery.qtip.css" rel="stylesheet"
+	type="text/css" />
+<link href="assets/plugins/forms/uniform/uniform.default.css"
+	type="text/css" rel="stylesheet" />
+<link href="assets/css/main.css?v=1.7" rel="stylesheet" type="text/css" />
+<link href="assets/css/solidus-media.css?key=dsf" rel="stylesheet"
+	type="text/css" />
+<link href="assets/css/custom.css?v=1.2" rel="stylesheet"
+	type="text/css" />
+<link href="assets/css/cropper.css" rel="stylesheet" type="text/css" />
+<link rel="icon" type="image/png" sizes="192x192"
+	href="assets/images/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32"
+	href="assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96"
+	href="assets/images/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16"
+	href="assets/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="57x57"
+	href="assets/images/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="72x72"
+	href="assets/images/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="114x114"
+	href="assets/images/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="144x144"
+	href="assets/images/apple-icon-144x144.png">
+
+<link href="vendor/ng-dialog/css/ngDialog.min.css" rel="stylesheet">
+<link href="vendor/ng-dialog/css/ngDialog-theme-default.css"
+	rel="stylesheet">
+<link href="vendor/ng-dialog/css/ngDialog-theme-plain.css"
+	rel="stylesheet">
+<link href="vendor/angular-ui-select/dist/select.css" rel="stylesheet">
+<link href="assets/css/selectize.default.css" rel="stylesheet">
+<link href="vendor/datatables/media/css/dataTables.jqueryui.css"
+	rel="stylesheet">
+<link href="vendor/datatables/src/css/angular-datatables.min.css"
+	rel="stylesheet">
+<link
+	href="vendor/datatables/src/plugins/bootstrap/datatables.bootstrap.css"
+	rel="stylesheet">
+<link
+	href="vendor/angularjs-color-picker/dist/angularjs-color-picker.css"
+	rel="stylesheet">
+<link
+	href="vendor/angularjs-color-picker/dist/themes/angularjs-color-picker-bootstrap.css"
+	rel="stylesheet">
+<link href="vendor/angularjs-slider-master/dist/rzslider.css"
+	rel="stylesheet">
+<script type="text/javascript" src="assets/js/libs/modernizr.js"></script>
+
+<link href="assets/css/normalize.css" rel="stylesheet">
+<link href="assets/css/taggd.css" rel="stylesheet">
+<link href="assets/css/abn_tree.css" rel="stylesheet">
+<link href="assets/css/angular-clock.css" rel="stylesheet"
+	type="text/css" />
+<link
+	href="assets/css/angular-bootstrap-lightbox/angular-bootstrap-lightbox.css"
+	rel="stylesheet" type="text/css" />
+<link href="assets/plugins/angular-datepicker/daterangepicker.css"
+	rel="stylesheet" type="text/css" />
+<link
+	href="assets/plugins/tc-angular-chartjs-master/dist/angular-chart.css"
+	rel="stylesheet" type="text/css" />
+<link href="assets/css/tree-table/jquery.treetable.css" rel="stylesheet">
+<link href="assets/css/tree-table/jquery.treetable.theme.default.css"
+	rel="stylesheet">
+<link href="assets/css/isteven-multi-select.css" rel="stylesheet">
+<!-- <link href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.16/themes/smoothness/jquery-ui.css" rel="stylesheet"> -->
+</head>
+
+<body id="mainCtrlId" ng-controller="MainCtrl as main">
+
+	<!-- <div class="container hideDiv" ng-class="main.isLoggedIn==null ? 'showDiv' : 'hideDiv'">
+        <div id="header">
+            <div class="row">
+                <div class="navbar">
+                    <div class="container">
+                    	   <a class="navbar-brand" href="javascript:void(0)"><img src="assets/images/logo.png" /></a>  
+                          <a class="navbar-brand" href="javascript:void(0)"><img src="assets/images/logo.png" /></a>   
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>  -->
+
+
+	<div id="header" class="hideDiv fixed"
+		ng-class="main.isLoggedIn==null ? 'hideDiv' : 'showDiv'">
+		<nav class="navbar navbar-default"
+			ng-style="{background: main.environment.themeColor}"
+			role="navigation">
+
+			<div class="col-lg-4 col-md-3 col-sm-12">
+				<div class="navbar-header">
+					<!-- <a class="navbar-brand" href="javascript:void(0)"><img src="assets/images/logo.png" /></a>    -->
+					<a class="navbar-brand" ng-href="dashbord"><img
+						src="{{main.environment.logoImg}}"
+						ng-src="{{main.environment.logoImg ? main.environment.logoImg : 'assets/images/gladminds-logo2.png'}}"
+						fallback-src="assets/images/gladminds-logo2.png" /></a>
+					<button type="button" class="navbar-toggle" data-toggle="collapse"
+						data-target=".navbar-ex1-collapse">
+						<span class="sr-only">Toggle navigation</span> <span
+							class="icon16 icomoon-icon-arrow-4"></span>
+					</button>
+					<div class="clearfix"></div>
+				</div>
+			</div>
+
+			<div class="col-lg-8 col-md-9 col-sm-12">
+				<div
+					class="collapse navbar-collapse navbar-ex1-collapse padding-zero">
+
+					<div class="col-md-5 xs-pd0 text-center">
+						<ul class="nav navbar-nav xs-mt15">
+							<li><a
+								ng-if="(main.environment.type !== 'SE_PH' && main.environment.type !== 'VND_VTV' && main.environment.type !== 'VND_LEG') || main.userRole !== 'ROLE_ORGANIZATION_ADMIN'"
+								href="javascript:void(0)" ng-click="main.homePage()"> <span
+									class="icon16 icomoon-icon-screen-2"></span> <span class="txt">Dashboard</span></a>
+							</li>
+							<li
+								ng-if="(main.environment.type === 'SE_PH' || main.environment.type === 'VND_VTV' || main.environment.type === 'VND_LEG') && main.userRole === 'ROLE_ORGANIZATION_ADMIN'"
+								class="dropdown"><a href="javascript:void(0)"
+								class="dropdown-toggle" data-toggle="dropdown"> <span
+									class="icon16 icomoon-icon-screen-2"></span> <span class="txt">Dashboard
+										- {{factory.name}}</span> <b class="caret"></b>
+							</a>
+								<ul class="dropdown-menu">
+									<li class="menu">
+										<ul>
+											<li ng-repeat="factory in factories"><a
+												ng-click="onDashboardFactoryClick(factory.id, factory.name)">{{factory.name}}</a></li>
+										</ul>
+									</li>
+								</ul></li>
+						</ul>
+						<ul class="nav navbar-nav"
+							ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1">
+							<li><a href="javascript:void(0)"
+								ng-click="main.bulkUpload()"> <span
+									class="icon16 icomoon-icon-file-upload"></span><span
+									class="txt">Bulk Data Upload</span></a></li>
+						</ul>
+					</div>
+
+					<div class="col-md-7 padding-right-zero xs-pd0 text-center">
+						<img class="qdisk" src="assets/images/Q-disk.png" />
+						<ul class="nav navbar-right usernav">
+							<!-- <li class="dropdown">
+								<a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown"
+									ng-click="main.markSeenNotification()"><span class="icon16 icomoon-icon-bell"></span>
+									<span class="notification">{{main.notifications.totalResult}}</span></a>
+								<ul class="dropdown-menu">
+									<li class="menu">
+										<ul class="notif">
+											<li class="header"><strong>Notifications</strong> {{main.notifications.totalResult}}</li>
+											<li ng-repeat="notification in main.notifications.uiNotifications">
+												<a href="javascript:void(0)">
+													<span class="icon"><span class="icon16 icomoon-icon-bell "></span></span>
+													<span class="event">{{notification.displayMessage}}
+														<span class="small pull-right">
+															<strong>
+																<em>{{notification.notifiedOn}}</em>
+															</strong>
+														</span>
+													</span>
+												</a>
+											</li>
+											<li class="view-all"><a href="javascript:void(0)"  ng-href="notifications" >
+												View all notifications<span class="icon16 icomoon-icon-arrow-right-8"></span></a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</li> -->
+							<li class="dropdown"><a class="dropdown-toggle avatar">
+									<img src="assets/images/user_placeholder.png" alt=""
+									class="image" /> <span class="txt">{{main.isLoggedIn.firstName}}
+										{{main.isLoggedIn.lastName}} {{main.isLoggedIn.factoryName}}</span> <!-- <b class="caret"></b>  -->
+							</a> <!--  <ul class="dropdown-menu"> [href="javascript:void(0)",data-toggle="dropdown"]
+									<li class="menu">
+										<ul>
+											<li><a ng-href="notificationsettings">
+												<span class="icon16 icomoon-icon-cogs"></span>Settings</a></li>
+										</ul>
+									</li>
+								</ul>   --></li>
+							<li><a href="javascript:void(0)" ng-click="main.logout()">
+									<span class="icon16 icomoon-icon-exit"></span><span class="txt">
+										Logout</span>
+							</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+		</nav>
+	</div>
+
+
+	<div id="wrapper">
+		<div id="forSidebarwidget" class="hideDiv"
+			ng-class="main.isLoggedIn==null ? 'hideDiv' : 'showDiv'">
+			<div class="resBtn">
+				<a href="javascript:void(0)"><span
+					class="icon16 minia-icon-list-3"></span></a>
+			</div>
+			<div class="collapseBtn leftbar zindex">
+				<a href="javascript:void(0)" class="tipR" title="Hide sidebar">
+					<span class="icon12 minia-icon-layout"></span>
+				</a>
+			</div>
+			<div id="sidebarbg"></div>
+			<div id="sidebar">
+				<div class="shortcuts">
+					<ul>
+						<ds-widget-clock show-digital theme="black-light"
+							digital-format="'hh:mm:ss a'"
+							gmt-offset="main.environment.type === 'SE_PH' ? 8 : null"></ds-widget-clock>
+						<!-- <li><a href="javascript:void(0)" title="Support section" class="tip"><span class="icon24 icomoon-icon-support"></span></a></li>
+						<li><a href="javascript:void(0)" title="Database backup" class="tip"><span class="icon24 icomoon-icon-database"></span></a></li>
+						<li><a href="javascript:void(0)" title="Sales statistics" class="tip"><span class="icon24 icomoon-icon-pie-2"></span></a></li>
+						<li><a href="javascript:void(0)" title="Write post" class="tip"><span class="icon24 icomoon-icon-pencil"></span></a></li> -->
+					</ul>
+				</div>
+				<div class="sidenav">
+					<div class="sidebar-widget" style="margin: -1px 0 0 0;">
+						<h5 class="title" style="margin-bottom: 0">Navigation</h5>
+					</div>
+					<div class="mainnav">
+						<ul>
+							<!-- Super Admin Menu Start Here !! -->
+							<li ng-if="main.userRole==='ROLE_SUPER_ADMIN'"><a
+								ng-href="organizations"><span
+									class="icon16 minia-icon-arrow-right-3"></span>Organizations</a></li>
+							<li ng-if="main.userRole==='ROLE_SUPER_ADMIN'"><a
+								ng-href="organizationadmins"><span
+									class="icon16 minia-icon-arrow-right-3"></span>Organization
+									Admins</a></li>
+							<li ng-if="main.userRole==='ROLE_SUPER_ADMIN'"><a
+								ng-href="mobileapps"><span
+									class="icon16 minia-icon-arrow-right-3"></span>Mobile Apps</a></li>
+							<li ng-if="main.userRole==='ROLE_SUPER_ADMIN'"><a
+								ng-href="countries"><span
+									class="icon16 minia-icon-arrow-right-3"></span>Countries</a></li>
+							<li ng-if="main.userRole==='ROLE_SUPER_ADMIN'"><a
+								ng-href="states"><span
+									class="icon16 minia-icon-arrow-right-3"></span>States</a></li>
+							<li ng-if="main.userRole==='ROLE_SUPER_ADMIN'"><a
+								ng-href="cities"><span
+									class="icon16 minia-icon-arrow-right-3"></span>Cities</a></li>
+
+							<!-- Organization Admin Menu Start Here !! -->
+							<li ng-if="main.userRole==='ROLE_ORGANIZATION_ADMIN'"><a
+								ng-href="factories"><span
+									class="icon16 icomoon-icon-factory"></span>Factories</a></li>
+							<li ng-if="main.userRole==='ROLE_ORGANIZATION_ADMIN'"><a
+								ng-href="factoryadmins"><span
+									class="icon16 icomoon-icon-user-3"></span>Factory Admins</a></li>
+							<!-- <li ng-if="main.userRole==='ROLE_ORGANIZATION_ADMIN'"><a ng-href="migrateproducts"><span class="icon16 icomoon-icon-tag"></span>Migrate Product</a></li>
+							<li ng-if="main.userRole==='ROLE_ORGANIZATION_ADMIN'"><a ng-href="migrateallproducts"><span class="icon16 icomoon-icon-tags"></span>Migrate All Product</a></li>
+							<li ng-if="main.userRole==='ROLE_ORGANIZATION_ADMIN'"><a ng-href="migrateusers"><span class="icon16 icomoon-icon-user"></span>Migrate User</a></li>
+							<li ng-if="main.userRole==='ROLE_ORGANIZATION_ADMIN'"><a ng-href="migrateallusers"><span class="icon16 icomoon-icon-users"></span>Migrate All User</a></li> -->
+							<li ng-if="main.userRole==='ROLE_ORGANIZATION_ADMIN'"><a
+								href="javascript:void(0);" class="hasUl hasSub"
+								onclick="onMainNavClick(this)"><span
+									class="icon16 icomoon-icon-stats"></span> Reports<span
+									class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<li><a ng-href="datewaisereports"><span
+											class="icon16 icomoon-icon-list-2"></span>{{main.environment.type
+											=== 'SE_PH' ? 'Inspection' : 'Date Wise'}} Reports</a></li>
+									<li><a ng-href="mypreprocessaudits/PROCESS_AUDIT"><span
+											class="icon16 icomoon-icon-spinner-3"></span>Completed
+											Process Audit</a></li>
+									<li><a ng-href="mypreprocessaudits/FIVE_S_AUDIT"><span
+											class="icon16 icomoon-icon-spinner-4"></span>Completed 5S
+											Audit</a></li>
+									<li><a ng-href="ctqparameters"><span
+											class="icon16 icomoon-icon-stats-up"></span>CTQ/SPC Reports</a></li>
+								</ul></li>
+							<li ng-if="main.userRole==='ROLE_ORGANIZATION_ADMIN'"><a
+								ng-href="dashboardlimits"><span
+									class="icon16 minia-icon-stats"></span>Dashboard Limits</a></li>
+							<li
+								ng-if="main.environment.type.includes('SE') && main.userRole==='ROLE_ORGANIZATION_ADMIN'"><a
+								href="javascript:void(0);" class="hasUl hasSub"
+								onclick="onMainNavClick(this)"><span
+									class="icon16 fa fa-dollar benefits-icon"></span> Benefits<span
+									class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub benefits-list">
+									<li><span
+										class="fa fa-caret-right benefits-list-icon-primary"></span>Inspection
+										Efficiency <br> <span
+										class="icomoon-icon-arrow-right-7 benefits-list-icon-secondary"></span>
+										@ 10% <span class="icomoon-icon-arrow-up-4"></span></li>
+									<li><span
+										class="fa fa-caret-right benefits-list-icon-primary"></span>PRR
+										Reduction <br> <span
+										class="icomoon-icon-arrow-right-7 benefits-list-icon-secondary"></span>
+										TBD</li>
+									<li><span
+										class="fa fa-caret-right benefits-list-icon-primary"></span>Paperless
+										QC <br> <span
+										class="icomoon-icon-arrow-right-7 benefits-list-icon-secondary"></span>@
+										10Lacs/Papers/Annum <br> <span
+										class="icomoon-icon-arrow-right-7 benefits-list-icon-secondary"></span>
+										Printing cost <span class="fa fa-dollar"></span>15k/Annum</li>
+								</ul></li>
+
+							<!--  Admin Menu Start Here !! -->
+							<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+								href="javascript:void(0);" class="hasUl hasSub"
+								onclick="onMainNavClick(this)"><span
+									class="icon16 iconic-icon-layers"></span>
+									{{main.environment.type === 'VND_TTN' || main.environment.type
+									=== 'VND_LMNS' ? 'Material Management' : 'Product Management'}}<span
+									class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<li><a ng-href="products"><span
+											class="icon16 brocco-icon-dribbble"></span>{{main.environment.type
+											=== 'VND_TTN' || main.environment.type === 'VND_LMNS' ?
+											'Materials' : 'Products'}}</a></li>
+									<li><a ng-href="revisions"><span
+											class="icon16 typ-icon-repeat"></span>Revisions</a></li>
+									<li><a ng-href="assemblies"><span
+											class="icon16 meteo-icon-lines"></span>Assemblies</a></li>
+									<li><a ng-href="stages"><span
+											class="icon16 icomoon-icon-database-2"></span>Stages</a></li>
+									<li class="hide"><a ng-href="stagecategories"><span
+											class="icon16 icomoon-icon-bookmark"></span>Stage Categories</a></li>
+									<li><a ng-href="questions"><span
+											class="icon16 typ-icon-question"></span>Questions</a></li>
+									<li><a ng-href="checklists"><span
+											class="icon16 minia-icon-list-4"></span>Check List</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_TTN' || main.environment.type === 'VND_LMNS') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="manufactures"><span
+											class="icon16 icomoon-icon-cog-3"></span>Vendors</a></li>
+									<li><a ng-href="defects"><span
+											class="icon16 icomoon-icon-drawer-2"></span>Defects</a></li>
+									<li><a ng-href="defectteams"><span
+											class="icon16 icomoon-icon-users"></span>Defect Team</a></li>
+									<!-- <li><a ng-href="workorders"><span class="icon16 icomoon-icon-drawer-2"></span>Work Orders</a></li> -->
+									<li ng-if="main.environment.type === 'VND_TTN'"><a
+										ng-href="samplingplans"><span
+											class="icon16 typ-icon-arrow-right"></span>Sampling Plans</a></li>
+								</ul></li>
+							<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+								href="javascript:void(0);" class="hasUl hasSub"
+								onclick="onMainNavClick(this)"><span
+									class="icon16 icomoon-icon-user-3"></span> Employment<span
+									class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<li><a ng-href="employee"><span
+											class="icon16 icomoon-icon-users"></span>Employees</a></li>
+									<li><a ng-href="disabledemployees"><span
+											class="icon16 icomoon-icon-user-block"></span>Inactive
+											Employees</a></li>
+									<!-- <li><a ng-href="clients"><span class="icon16 icomoon-icon-users"></span>Clients</a></li> -->
+								</ul></li>
+							<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+								href="javascript:void(0);" class="hasUl hasSub"
+								onclick="onMainNavClick(this)"><span
+									class="icon16 icomoon-icon-power-2"></span> Audit<span
+									class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<li><a ng-href="sectors"><span
+											class="icon16 icomoon-icon-bars-2 "></span>Sectors</a></li>
+									<li><a ng-href="auditareas/PROCESS_AUDIT"><span
+											class="icon16 icomoon-icon-bookmark-2"></span>Process Audit
+											Area</a></li>
+									<li><a ng-href="processauditcategories/PROCESS_AUDIT"><span
+											class="icon16 icomoon-icon-bookmark-3"></span>Process Audit
+											Categories</a></li>
+									<li
+										ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'"><a
+										ng-href="auditareas/FIVE_S_AUDIT"><span
+											class="icon16 icomoon-icon-bookmark"></span>5S Audit Area</a></li>
+									<li
+										ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'"><a
+										ng-href="processauditcategories/FIVE_S_AUDIT"><span
+											class="icon16 icomoon-icon-bookmarks"></span>5S Audit
+											Categories</a></li>
+									<li><a ng-href="auditquestions"><span
+											class="icon16 typ-icon-arrow-right"></span>Questions</a></li>
+									<li><a ng-href="auditchecklists"><span
+											class="icon16 typ-icon-arrow-right"></span>Checklist</a></li>
+									<li><a ng-href="departments"><span
+											class="icon16 icomoon-icon-spinner-4"></span>Departments</a></li>
+									<li><a ng-href="ncstages"><span
+											class="icon16 icomoon-icon-paste"></span>NC Stages</a></li>
+									<li><a ng-href="defectgroups"><span
+											class="icon16 icomoon-icon-spam"></span>NC Groups</a></li>
+									<li><a ng-href="nonconformanceteams"><span
+											class="icon16 icomoon-icon-users-2"></span>NC Teams</a></li>
+									<li><a ng-href="escalationconfigurations"><span
+											class="icon16 icomoon-icon-cogs"></span>Escalation
+											Configurations</a></li>
+									<li><a ng-href="escalationemailtemplates"><span
+											class="icon16 icomoon-icon-vcard "></span>Email Template</a></li>
+									<li><a ng-href="nonconformances"><span
+											class="icon16 icomoon-icon-hanger "></span>Overall NC</a></li>
+									<li><a ng-href="escalations"><span
+											class="icon16 icomoon-icon-history"></span>Escalations</a></li>
+									<li><a ng-href="mypreprocessaudits/PROCESS_AUDIT"><span
+											class="icon16 icomoon-icon-spinner-3"></span>Completed
+											Process Audit</a></li>
+									<li
+										ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'"><a
+										ng-href="mypreprocessaudits/FIVE_S_AUDIT"><span
+											class="icon16 icomoon-icon-spinner-4"></span>Completed 5S
+											Audit</a></li>
+									<li><a ng-href="shifts"><span
+											class="icon16 minia-icon-list"></span>Shift Details</a></li>
+									<!-- <li><a ng-href="holidays"><span class="icon16 icomoon-icon-spinner-3"></span>Holiday</a></li>  -->
+								</ul></li>
+							<!-- <li ng-if="main.userRole==='ROLE_ADMIN'"><a href="javascript:void(0);" class="hasUl hasSub" onclick="onMainNavClick(this)"><span class="icon16 icomoon-icon-stack"></span>
+									Goods<span class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<li><a ng-href="finishedinspections"><span class="icon16 minia-icon-close"></span>Finished Goods</a></li>
+									<li><a ng-href="rejectedinspections"><span class="icon16 brocco-icon-trashcan"></span>Rejected Goods</a></li>
+								</ul>
+							</li> -->
+							<!-- <li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a href="javascript:void(0);" class="hasUl hasSub" onclick="onMainNavClick(this)"><span class="icon16 icomoon-icon-stats"></span>
+									Reports<span class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<li><a ng-href="reports"><span class="icon16 icomoon-icon-stats-up"></span>Reports</a></li>
+									<li><a ng-href="inspectionreports"><span class="icon16 icomoon-icon-file-check"></span>Integration Report</a></li>
+									<li><a ng-href="inspectorreports"><span class="icon16 minia-icon-list-3"></span>Inspector Reports</a></li>
+									<li><a ng-href="defectreports"><span class="icon16 minia-icon-list-2"></span>Defect Reports</a></li>
+									<li><a ng-href="docnumbers"><span class="icon16 icomoon-icon-numbered-list"></span>Document Numbers</a></li>
+								</ul>
+							</li> -->
+							<!--  Admin Menu End Here !! -->
+
+							<!--  Supervisor Menu Start Here !! -->
+							<li
+								ng-if="main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS' && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+								href="javascript:void(0);" class="hasUl hasSub"
+								onclick="onMainNavClick(this)"><span
+									class="icon16 icomoon-icon-paper-plane"></span> Assign<span
+									class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<!-- <li ng-if="main.userRole==='ROLE_SUPERVISOR'" style="display: none;"><a href="javascript:void(0)"><span class="icon16 icomoon-icon-stats-up"></span>New Task</a></li> -->
+									<li><a ng-href="assignassemblies"><span
+											class="icon16 icomoon-icon-menu-2"></span>Assign Assembly</a></li>
+									<li><a ng-href="assignauditareas"><span
+											class="icon16 icomoon-icon-map"></span>Assign Audit Area</a></li>
+									<li><a ng-href="assignprocesstages"><span
+											class="icon16 icomoon-icon-map"></span>Assign CTQ Process</a></li>
+									<li
+										ng-if="main.environment.type === 'SE_ITBU' || main.environment.type === 'SE_VDD'"><a
+										ng-href="assignspotbuys"><span
+											class="icon16 icomoon-icon-map"></span>Assign Spot Buy</a></li>
+									<li
+										ng-if="main.environment.type !== 'SE_ITBU' && main.environment.type !== 'SE_VDD' && main.environment.type !== 'VND' && main.environment.type !== 'SE_PH'"><a
+										ng-href="assigniqcs"><span class="icon16 icomoon-icon-map"></span>Assign
+											IQC</a></li>
+									<li ng-if="main.environment.type === 'VND'"><a
+										ng-href="assignpdis"><span class="icon16 icomoon-icon-map"></span>Assign
+											PDI</a></li>
+								</ul></li>
+							<li ng-if="main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+								ng-href="nonconformances"><span
+									class="icon16 icomoon-icon-hanger "></span>Overall NC</a></li>
+							<li ng-if="main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+								ng-href="escalations"><span
+									class="icon16 icomoon-icon-history"></span>Escalations</a></li>
+							<!--  Supervisor Menu End Here !! -->
+
+							<!--  Inspector Menu Start Here !! -->
+							<li
+								ng-if="main.userRoles.indexOf('ROLE_INSPECTOR')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+								href="javascript:void(0);" class="hasUl hasSub"
+								onclick="onMainNavClick(this)"><span
+									class="icon16 minia-icon-arrow-right-3"></span>
+									{{main.environment.type === 'VND_TTN' || main.environment.type
+									=== 'VND_LMNS' ? 'QC' : 'Inspection'}} Module<span
+									class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<li ng-if="main.userRoles.indexOf('ROLE_INSPECTOR')!== -1"><a
+										ng-href="premytasks"><span
+											class="icon16 typ-icon-arrow-right"></span>New Inspection</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_INSPECTOR')!== -1"><a
+										ng-href="incompleteinspections"><span
+											class="icon16 typ-icon-arrow-right"></span>Inprogress
+											Inspection</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_INSPECTOR')!== -1"><a
+										ng-href="uncompletedinspections"><span
+											class="icon16 typ-icon-arrow-right"></span>My Incomplete
+											Inspection</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_INSPECTOR')!== -1"><a
+										ng-href="mycompletedinspections"><span
+											class="icon16 typ-icon-arrow-right"></span>My Completed
+											Inspection</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+										ng-href="inspections"><span
+											class="icon16 typ-icon-arrow-right"></span>Inspections</a></li>
+									<li><a ng-href="mydefects"><span
+											class="icon16 typ-icon-arrow-right"></span>My Defects</a></li>
+									<li><a ng-href="myresolveddefects"><span
+											class="icon16 typ-icon-arrow-right"></span>My Resolved
+											Defects</a></li>
+									<li ng-if="main.environment.type === 'VND_LEG'"><a
+										ng-href="cpcpkinspection"><span class="icon16 typ-icon-arrow-right"></span>Cp
+											Cpk Report</a></li>
+								</ul></li>
+							<li
+								ng-if="main.userRoles.indexOf('ROLE_INSPECTOR')!== -1 || main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+								ng-href="preprocessaudits/PROCESS_AUDIT"><span
+									class="icon16 icomoon-icon-spinner-7"></span>Process Audit</a></li>
+							<li
+								ng-if="main.userRoles.indexOf('ROLE_INSPECTOR')!== -1 || main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+								ng-href="mypreprocessaudits/PROCESS_AUDIT"><span
+									class="icon16 icomoon-icon-spinner-3"></span>Completed Process
+									Audit</a></li>
+							<li
+								ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG' && (main.userRoles.indexOf('ROLE_INSPECTOR')!== -1 || main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1)"><a
+								ng-href="preprocessaudits/FIVE_S_AUDIT"><span
+									class="icon16 icomoon-icon-clear-formatting"></span>5S Audit</a></li>
+							<li
+								ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'&& (main.userRoles.indexOf('ROLE_INSPECTOR')!== -1 || main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1)"><a
+								ng-href="mypreprocessaudits/FIVE_S_AUDIT"><span
+									class="icon16 icomoon-icon-spinner-4"></span>Completed 5S Audit</a></li>
+							<li ng-if="main.userRoles.indexOf('ROLE_INSPECTOR')!== -1"><a
+								ng-href="myqanonconformances"><span
+									class="icon16 icomoon-icon-hanger "></span>My NC</a></li>
+							<li
+								ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_INSPECTOR')!== -1"><a
+								href="javascript:void(0);" class="hasUl hasSub"
+								onclick="onMainNavClick(this)"><span
+									class="icon16 icomoon-icon-bars"></span> CTQ<span
+									class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+										ng-href="processstages"><span
+											class="icon16  icomoon-icon-certificate"></span>CTQ Process</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_INSPECTOR')!== -1"><a
+										ng-href="prectqparameters"><span
+											class="icon16 icomoon-icon-certificate"></span>CTQ/SPC</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+										ng-href="completedctqparameters"><span
+											class="icon16 icomoon-icon-stats-2"></span>Completed CTQ/SPC</a></li>
+									<li
+										ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_INSPECTOR')!== -1"><a
+										ng-href="ctqparameters"><span
+											class="icon16 icomoon-icon-stats-up"></span>CTQ/SPC Report</a></li>
+								</ul></li>
+							<li
+								ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_INSPECTOR')!== -1"><a
+								href="javascript:void(0);" class="hasUl hasSub"
+								onclick="onMainNavClick(this)"><span
+									class="icon16 icomoon-icon-stats"></span> Reports<span
+									class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<!-- <li><a ng-href="reports"><span class="icon16 iconic-icon-list"></span>Reports</a></li> -->
+									<!-- <li><a ng-href="inspectorreports"><span class="icon16 iconic-icon-list-nested"></span>Inspector Reports</a></li> -->
+									<li
+										ng-if="main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'"><a
+										ng-href="inspectionreports"><span
+											class="icon16 icomoon-icon-file-check"></span>Integration
+											Report</a></li>
+									<!-- <li><a ng-href="defectreports"><span class="icon16 minia-icon-list-2"></span>Defect Reports</a></li> -->
+									<li><a ng-href="datewaisereports"><span
+											class="icon16 icomoon-icon-list-2"></span>{{main.environment.type
+											=== 'SE_PH' ? 'Inspection' : 'Date Wise'}} Reports</a></li>
+								</ul></li>
+							<!--  Inspector Menu End Here !! -->
+
+							<!--  Support group User Menu Start Here !! -->
+							<li
+								ng-if="main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER')!== -1"><a
+								ng-href="myescalations"><span
+									class="icon16 icomoon-icon-history"></span>My Escalations</a></li>
+							<li
+								ng-if="main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER')!== -1"><a
+								ng-href="mynonconformances"><span
+									class="icon16 icomoon-icon-hanger "></span>Assigned NC</a></li>
+							<!--  Support group User Menu End Here !! -->
+
+							<!--  Spot Buy Module Menu Start Here !! -->
+							<li
+								ng-if="(main.environment.type === 'SE_ITBU' || main.environment.type === 'SE_VDD') && (main.userRoles.indexOf('ROLE_ADMIN')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_INSPECTOR')!== -1)"><a
+								href="javascript:void(0);" class="hasUl hasSub"
+								onclick="onMainNavClick(this)"><span
+									class="icon16 icomoon-icon-cart-2"></span> Spot Buy<span
+									class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<!-- <li><a ng-href="spotbuycategories"><span class="icon16 brocco-icon-star"></span>Categories</a></li> -->
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+										ng-href="spotbuysubcategories"><span
+											class="icon16 brocco-icon-star-2"></span>Categories</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+										ng-href="spotbuyquestions"><span
+											class="icon16 typ-icon-question"></span>Questions</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+										ng-href="spotbuychecklists"><span
+											class="icon16 minia-icon-list-4"></span>Checklist</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+										ng-href="spotbuydefects"><span
+											class="icon16 icomoon-icon-drawer-2"></span>Defects</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+										ng-href="partcategories"><span
+											class="icon16 icomoon-icon-archive"></span>Part Categories</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+										ng-href="commodities"><span
+											class="icon16 icomoon-icon-balloon"></span>Commodities</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+										ng-href="parts"><span class="icon16 icomoon-icon-cog"></span>Parts</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+										ng-href="manufactures"><span
+											class="icon16 icomoon-icon-cog-3"></span>Manufactures</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+										ng-href="manufacturingparts"><span
+											class="icon16 icomoon-icon-cogs"></span>Manufacturing Parts</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+										ng-href="distributors"><span
+											class="icon16 icomoon-icon-cube"></span>Distributors</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+										ng-href="spotbuyteams"><span
+											class="icon16 icomoon-icon-users-2"></span>Spot Buy Teams</a></li>
+									<li
+										ng-if="!(main.userRoles.indexOf('ROLE_ADMIN')!== -1 && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1) && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+										ng-href="level1spotbuys"><span
+											class="icon16 icomoon-icon-cart-5"></span>Level 1-IQC
+											Incharge</a></li>
+									<li
+										ng-if="!(main.userRoles.indexOf('ROLE_ADMIN')!== -1 && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1) && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+										ng-href="level2spotbuys"><span
+											class="icon16 icomoon-icon-cart-4"></span>Level 2-Quality HOD</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_INSPECTOR') !== -1"><a
+										ng-href="approvedspotbuyrequests"><span
+											class="icon16 icomoon-icon-cart-plus"></span>Approved SB
+											Requests</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_INSPECTOR') !== -1"><a
+										ng-href="incompletespotbuys"><span
+											class="icon16 icomoon-icon-cart-add"></span>Incomplete Spot
+											Buy</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_INSPECTOR') !== -1"><a
+										ng-href="completedspotbuys"><span
+											class="icon16 icomoon-icon-cart"></span>All Spot Buy</a></li>
+									<li
+										ng-if="!(main.userRoles.indexOf('ROLE_ADMIN')!== -1 && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1) && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+										ng-href="rejectedspotbuys"><span
+											class="icon16 icomoon-icon-cart-remove-2"></span>Rejected
+											Spot Buy</a></li>
+									<li
+										ng-if="!(main.userRoles.indexOf('ROLE_ADMIN')!== -1 && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1) && (main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_ADMIN')!== -1)"><a
+										ng-href="finalspotbuys"><span
+											class="icon16 icomoon-icon-cart-checkout"></span>Final Spot
+											Buy</a></li>
+									<li
+										ng-if="!(main.userRoles.indexOf('ROLE_ADMIN')!== -1 && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1) && (main.userRoles.indexOf('ROLE_ADMIN')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_INSPECTOR')!== -1)"><a
+										ng-href="spotbuyreports"><span
+											class="icon16 icomoon-icon-cart-remove"></span>Spot Buy
+											Reports</a></li>
+									<li
+										ng-if="!(main.userRoles.indexOf('ROLE_ADMIN')!== -1 && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1) && (main.userRoles.indexOf('ROLE_ADMIN')!== -1 || main.userRoles.indexOf('ROLE_INSPECTOR')!== -1)"><a
+										ng-href="spotbuyrequests"><span
+											class="icon16 icomoon-icon-cart-5"></span>All Spot Buy
+											Requests</a></li>
+								</ul></li>
+							<li
+								ng-if="(main.environment.type === 'SE_ITBU') && (main.userRoles.indexOf('ROLE_ADMIN')!== -1 && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1)"><a
+								href="javascript:void(0);" class="hasUl hasSub"
+								onclick="onMainNavClick(this)"><span
+									class="icon16 icomoon-icon-cart-remove"></span> Spot Buy Report<span
+									class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<li
+										ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1 && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+										ng-href="level1spotbuys"><span
+											class="icon16 icomoon-icon-cart-5"></span>Level 1-IQC
+											Incharge</a></li>
+									<li
+										ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1 && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+										ng-href="level2spotbuys"><span
+											class="icon16 icomoon-icon-cart-4"></span>Level 2-Quality HOD</a></li>
+									<li
+										ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1 && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+										ng-href="rejectedspotbuys"><span
+											class="icon16 icomoon-icon-cart-remove-2"></span>Rejected
+											Spot Buy</a></li>
+									<li
+										ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1 && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+										ng-href="finalspotbuys"><span
+											class="icon16 icomoon-icon-cart-checkout"></span>Final Spot
+											Buy</a></li>
+									<li
+										ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1 && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+										ng-href="spotbuyreports"><span
+											class="icon16 icomoon-icon-cart-remove"></span>Spot Buy
+											Reports</a></li>
+									<li
+										ng-if="main.userRoles.indexOf('ROLE_ADMIN')!== -1 && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+										ng-href="spotbuyrequests"><span
+											class="icon16 icomoon-icon-cart-5"></span>All Spot Buy
+											Requests</a></li>
+								</ul></li>
+							<li
+								ng-if="main.userRoles.indexOf('ROLE_SPOT_BUY_VIEWER')!== -1 || main.userRoles.indexOf('ROLE_SPOT_BUY_PLATFORM')!== -1"><a
+								ng-href="finalspotbuys"><span
+									class="icon16 icomoon-icon-cart-checkout"></span>Final Spot Buy</a></li>
+							<li ng-if="main.userRole === 'ROLE_SPOT_BUY_REQUESTER'"><a
+								ng-href="spotbuyrequest"><span
+									class="icon16 icomoon-icon-cart-plus"></span>New Spot Buy
+									Request</a></li>
+							<li ng-if="main.userRole === 'ROLE_SPOT_BUY_REQUESTER'"><a
+								ng-href="spotbuyrequests"><span
+									class="icon16 icomoon-icon-cart-5"></span>Spot Buy Request
+									Status</a></li>
+							<li
+								ng-if="(main.environment.type === 'SE_ITBU' || main.environment.type === 'SE_VDD') && main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1"><a
+								href="javascript:void(0);" class="hasUl hasSub"
+								onclick="onMainNavClick(this)"><span
+									class="icon16 icomoon-icon-cart-3"></span> Spot Buy Request<span
+									class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<li ng-if="main.supervisorLevels.indexOf('LEVEL_1')!== -1"><a
+										ng-href="levelspotbuyrequests/level1"><span
+											class="icon16 icomoon-icon-cart-minus"></span>Level
+											1-Purchase</a></li>
+									<li ng-if="main.supervisorLevels.indexOf('LEVEL_2')!== -1"><a
+										ng-href="levelspotbuyrequests/level2"><span
+											class="icon16 icomoon-icon-cart-5"></span>Level 2-Procurement
+											HOD</a></li>
+									<li ng-if="main.supervisorLevels.indexOf('LEVEL_3')!== -1"><a
+										ng-href="levelspotbuyrequests/level3"><span
+											class="icon16 icomoon-icon-cart-4"></span>Level 3-Supplier
+											Quality</a></li>
+									<li ng-if="main.supervisorLevels.indexOf('LEVEL_4')!== -1"><a
+										ng-href="levelspotbuyrequests/level4"><span
+											class="icon16 icomoon-icon-cart"></span>Level 4-Cluster Head</a></li>
+									<li><a ng-href="spotbuyrequests"><span
+											class="icon16 icomoon-icon-cart-5"></span>All Spot Buy
+											Requests</a></li>
+								</ul></li>
+							<!--  Spot Buy Module Menu End Here !! -->
+
+							<!--  PDI Module Menu Start Here !! -->
+							<li
+								ng-if="main.environment.type === 'VND_LMNS' || main.environment.type === 'VND' || ((main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' || main.environment.type === 'VND_LEG') && (main.userRoles.indexOf('ROLE_SUPERVISOR') !== -1 || main.userRoles.indexOf('ROLE_INSPECTOR') !== -1 || main.userRoles.indexOf('ROLE_SUPPLIER_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_SUPPLIER_INSPECTOR')!== -1))"><a
+								href="javascript:void(0);" class="hasUl hasSub"
+								onclick="onMainNavClick(this)"><span
+									class="icon16 minia-icon-arrow-right-3"></span> PDI<span
+									class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<li
+										ng-if="(main.environment.type === 'VND_LMNS' || main.environment.type === 'VND') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="pdisubcategories"><span
+											class="icon16 typ-icon-arrow-right"></span>{{main.environment.type
+											=== 'VND_LMNS' ? ' Materials' : main.environment.type ===
+											'VND' ? 'Parts' : 'Categories'}}</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_LMNS' || main.environment.type === 'VND') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="pdiquestions"><span
+											class="icon16 typ-icon-arrow-right"></span>Questions</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_LMNS' || main.environment.type === 'VND') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="pdichecklists"><span
+											class="icon16 typ-icon-arrow-right"></span>Checklist</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_LMNS' || main.environment.type === 'VND') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="pdidefects"><span
+											class="icon16 typ-icon-arrow-right"></span>Defects</a></li>
+									<li
+										ng-if="main.environment.type === 'VND_LMNS' && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="samplingplans"><span
+											class="icon16 typ-icon-arrow-right"></span>Sampling Plans</a></li>
+									<li
+										ng-if="main.environment.type === 'VND' && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="partcategories"><span
+											class="icon16 typ-icon-arrow-right"></span>Part Categories</a></li>
+									<li
+										ng-if="main.environment.type === 'VND' && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="distributors"><span
+											class="icon16 typ-icon-arrow-right"></span>Suppliers</a></li>
+									<li
+										ng-if="main.userRoles.indexOf('ROLE_INSPECTOR') !== -1 || main.userRoles.indexOf('ROLE_SUPPLIER_INSPECTOR')!== -1"><a
+										ng-href="prepdis"><span
+											class="icon16 typ-icon-arrow-right"></span>PDI</a></li>
+									<li
+										ng-if="main.userRoles.indexOf('ROLE_INSPECTOR') !== -1 || main.userRoles.indexOf('ROLE_SUPPLIER_INSPECTOR')!== -1"><a
+										ng-href="incompletepdis"><span
+											class="icon16 typ-icon-arrow-right"></span>My Incomplete PDI</a></li>
+									<li
+										ng-if="main.environment.type === 'VND_LMNS' || main.environment.type === 'VND' || main.userRoles.indexOf('ROLE_INSPECTOR') !== -1 || main.userRoles.indexOf('ROLE_SUPPLIER_INSPECTOR')!== -1"><a
+										ng-href="completedpdis"><span
+											class="icon16 typ-icon-arrow-right"></span>Completed PDIs</a></li>
+									<li
+										ng-if="main.environment.type === 'VND_LMNS' && main.environment.type !== 'VND' && main.userRoles.indexOf('ROLE_INSPECTOR') !== -1"><a
+										ng-href="mydefectpdis"><span
+											class="icon16 typ-icon-arrow-right"></span>My Defects</a></li>
+									<li
+										ng-if="main.environment.type === 'VND_LMNS' && main.environment.type !== 'VND' && main.userRoles.indexOf('ROLE_INSPECTOR') !== -1"><a
+										ng-href="myresolvedefectpdis"><span
+											class="icon16 typ-icon-arrow-right"></span>My Resolved
+											Defects</a></li>
+									<li
+										ng-if="main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND' && (main.userRoles.indexOf('ROLE_SUPERVISOR') !== -1 || main.userRoles.indexOf('ROLE_SUPPLIER_SUPERVISOR')!== -1)"><a
+										ng-href="level1pdis"><span
+											class="icon16 typ-icon-arrow-right"></span>Pending PDI</a></li>
+									<li
+										ng-if="main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND' && (main.userRoles.indexOf('ROLE_SUPERVISOR') !== -1 || main.userRoles.indexOf('ROLE_SUPPLIER_SUPERVISOR')!== -1)"><a
+										ng-href="rejectedpdis"><span
+											class="icon16 typ-icon-arrow-right"></span>Rejected PDI</a></li>
+									<li
+										ng-if="main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND' && (main.userRoles.indexOf('ROLE_ADMIN')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_SUPPLIER_SUPERVISOR')!== -1)"><a
+										ng-href="finalpdis"><span
+											class="icon16 typ-icon-arrow-right"></span>Final PDI</a></li>
+								</ul></li>
+							<!--  PDI Module Menu End Here !! -->
+
+							<!--  IQC Module Menu Start Here !! -->
+							<li
+								ng-if="(main.environment.type !== 'SE_ITBU' && main.environment.type !== 'SE_VDD'&& main.environment.type !== 'VND') && (main.userRoles.indexOf('ROLE_ADMIN') !== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR') !== -1 || main.userRoles.indexOf('ROLE_INSPECTOR') !== -1)"><a
+								href="javascript:void(0);" class="hasUl hasSub"
+								onclick="onMainNavClick(this)"><span
+									class="icon16 minia-icon-arrow-right-3"></span>
+									{{(main.environment.type === 'VND_VTV' || main.environment.type
+									=== 'SW_IND' || main.environment.type === 'TFC' ||
+									main.environment.type === 'VND_LEG') && main.userRole ===
+									'ROLE_ADMIN' ? 'IQC/PDI' : 'IQC'}}<span
+									class="hasDrop icon16 icomoon-icon-arrow-down-2"></span></a>
+								<ul class="sub">
+									<li
+										ng-if="(main.environment.type === 'VND_TTN' || main.environment.type === 'VND_LMNS') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="materialgroups"><span
+											class="icon16 typ-icon-arrow-right"></span>Material Groups</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_TTN') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="materials"><span
+											class="icon16 typ-icon-arrow-right"></span>Materials</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="iqcsubcategories"><span
+											class="icon16 typ-icon-arrow-right"></span>{{(main.environment.type
+											=== 'VND_VTV' || main.environment.type === 'SW_IND' ||
+											main.environment.type === 'TFC' || main.environment.type ===
+											'VND_LEG') ? 'Commodity Categories' : main.environment.type
+											=== 'VND_TTN' ? 'Stages' : main.environment.type ===
+											'VND_LMNS' ? ' Materials' : 'Categories'}}</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="iqcquestions"><span
+											class="icon16 typ-icon-question"></span>Questions</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="iqcchecklists"><span
+											class="icon16 minia-icon-list-4"></span>Checklist</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_TTN') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="iqccodegroup"><span
+											class="icon16 brocco-icon-star-2"></span>Code Groups</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_TTN') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="iqccode"><span class="icon16 brocco-icon-star-2"></span>Code</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="formfields"><span
+											class="icon16 typ-icon-arrow-right"></span>Form Fields</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="forms"><span class="icon16 typ-icon-arrow-right"></span>Forms</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="iqcdefects"><span
+											class="icon16 icomoon-icon-drawer-2"></span>Defects</a></li>
+									<li
+										ng-if="main.environment.type === 'VND_LMNS' && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="samplingplansiqc"><span
+											class="icon16 typ-icon-arrow-right"></span>Sampling Plans</a></li>
+									<li ng-if="main.environment.type === 'VND_LEG'"
+										&& main.userRoles.indexOf('ROLE_ADMIN') !==-1"><a
+										ng-href="samplingplans"><span
+											class="icon16 typ-icon-arrow-right"></span>Sampling Plans</a></li>
+									<li
+										ng-if="main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'VND_LEG' && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="iqcparts"><span class="icon16 icomoon-icon-cog"></span>Parts</a></li>
+									<li
+										ng-if="main.environment.type === 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG'&& main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="partcategories"><span
+											class="icon16 typ-icon-arrow-right"></span>{{main.environment.type
+											=== 'VND_VTV' || main.environment.type === 'SW_IND' ||
+											main.environment.type === 'TFC' ? 'Product Family' : 'Star
+											Categories'}}</a></li>
+									<li
+										ng-if="main.environment.type === 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG' && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="productratings"><span
+											class="icon16 typ-icon-arrow-right"></span>Product Ratings</a></li>
+									<li
+										ng-if="main.environment.type === 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG' && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="commodities"><span
+											class="icon16 typ-icon-arrow-right"></span>ERP Commodities</a></li>
+									<li
+										ng-if="main.environment.type === 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG' && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="productlines"><span
+											class="icon16 typ-icon-arrow-right"></span>Product Lines</a></li>
+									<li
+										ng-if="main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG' && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="manufactures"><span
+											class="icon16 icomoon-icon-cog-3"></span>{{(main.environment.type
+											=== 'VND_VTV' || main.environment.type === 'SW_IND' ||
+											main.environment.type === 'TFC' || main.environment.type ===
+											'VND_LEG') ? 'Manufacturers' : 'Vendors'}}</a></li>
+									<li
+										ng-if="main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG' && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="manufacturingparts"><span
+											class="icon16 icomoon-icon-cogs"></span>MPN</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' || main.environment.type === 'VND_LEG') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="items"><span class="icon16 typ-icon-arrow-right"></span>Items</a></li>
+									<li
+										ng-if="main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS' && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="distributors"><span
+											class="icon16 icomoon-icon-cube"></span>{{(main.environment.type
+											=== 'VND_VTV' || main.environment.type === 'SW_IND' ||
+											main.environment.type === 'TFC' || main.environment.type ===
+											'VND_LEG') ? 'Suppliers' : 'Distributors'}}</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_VTV' || main.environment.type === 'VND_LEG') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="faultintimationteams"><span
+											class="icon16 icomoon-icon-cog"></span>FIN Teams</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_TTN') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="sscrules"><span
+											class="icon16 typ-icon-arrow-right"></span>SSC Rules</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="samplingplans"><span
+											class="icon16 typ-icon-arrow-right"></span>Sampling Plans</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_VTV' && main.environment.type !== 'SW_IND' && main.environment.type !== 'TFC' && main.environment.type !== 'VND_LEG') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="importquantities"><span
+											class="icon16 typ-icon-arrow-right"></span>Import Quantities</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_TTN') && (main.userRoles.indexOf('ROLE_ADMIN') !== -1 || main.userRoles.indexOf('ROLE_INSPECTOR') !== -1)"><a
+										ng-href="saps"><span class="icon16 typ-icon-arrow-right"></span>SAP</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_TTN') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="allsapcodes"><span
+											class="icon16 typ-icon-arrow-right"></span>Download SAP Codes</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_TTN') && main.userRoles.indexOf('ROLE_ADMIN') !== -1"><a
+										ng-href="pendingsapcodes"><span
+											class="icon16 typ-icon-arrow-right"></span>Download Pending
+											SAP Codes</a></li>
+									<li
+										ng-if="main.environment.type !== 'VND_TTN' && main.userRoles.indexOf('ROLE_INSPECTOR') !== -1"><a
+										ng-href="preiqcs"><span
+											class="icon16 typ-icon-arrow-right"></span>IQC</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' || main.environment.type === 'VND_LEG') && main.userRoles.indexOf('ROLE_INSPECTOR') !== -1"><a
+										ng-href="pendingpdis"><span
+											class="icon16 typ-icon-arrow-right"></span>Pending PDI</a></li>
+									<li ng-if="main.userRoles.indexOf('ROLE_INSPECTOR') !== -1"><a
+										ng-href="incompleteiqcs"><span
+											class="icon16 typ-icon-arrow-right"></span>My Incomplete IQC</a></li>
+									<li
+										ng-if="main.environment.type === 'VND_TTN' && main.userRoles.indexOf('ROLE_INSPECTOR') !== -1"><a
+										ng-href="incompleteskippediqcs"><span
+											class="icon16 typ-icon-arrow-right"></span>Incomplete Skipped
+											IQC</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_TTN' || main.environment.type === 'VND_LMNS') || main.userRoles.indexOf('ROLE_INSPECTOR') !== -1"><a
+										ng-href="completediqcs"><span
+											class="icon16 typ-icon-arrow-right"></span>{{(main.environment.type
+											=== 'VND_VTV' || main.environment.type === 'SW_IND' ||
+											main.environment.type === 'TFC' || main.environment.type ===
+											'VND_LEG') ? 'My Completed IQCs' : 'All IQC'}}</a></li>
+									<li
+										ng-if="main.environment.type === 'VND_LMNS' && main.userRoles.indexOf('ROLE_INSPECTOR') !== -1"><a
+										ng-href="mydefectiqcs"><span
+											class="icon16 typ-icon-arrow-right"></span>My Defects</a></li>
+									<li
+										ng-if="main.environment.type === 'VND_LMNS' && main.userRoles.indexOf('ROLE_INSPECTOR') !== -1"><a
+										ng-href="myresolvedefectiqcs"><span
+											class="icon16 typ-icon-arrow-right"></span>My Resolved
+											Defects</a></li>
+									<li
+										ng-if="main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS' && main.userRoles.indexOf('ROLE_SUPERVISOR') !== -1"><a
+										ng-href="level1iqcs"><span
+											class="icon16 icomoon-icon-cart-5"></span>Pending IQC</a></li>
+									<li
+										ng-if="main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS' && main.userRoles.indexOf('ROLE_SUPERVISOR') !== -1"><a
+										ng-href="rejectediqcs"><span
+											class="icon16 icomoon-icon-cart-remove-2"></span>Rejected IQC</a></li>
+									<li
+										ng-if="(main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' || main.environment.type === 'VND_LEG') && main.userRoles.indexOf('ROLE_ADMIN')!== -1"><a
+										ng-href="finalpdis"><span
+											class="icon16 icomoon-icon-cart-checkout"></span>Final PDI</a></li>
+									<li
+										ng-if="main.environment.type !== 'VND_TTN' && main.environment.type !== 'VND_LMNS' && (main.userRoles.indexOf('ROLE_ADMIN')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1)"><a
+										ng-href="finaliqcs"><span
+											class="icon16 icomoon-icon-cart-checkout"></span>Final IQC</a></li>
+									<li ng-if="main.environment.type === 'VND_LMNS' || main.environment.type === 'VND_LEG'"><a
+										ng-href="cpcpk"><span class="icon16 typ-icon-arrow-right"></span>Cp
+											Cpk Report</a></li>
+								</ul></li>
+
+							<li
+								ng-if="(main.environment.type === 'VND_VTV' || main.environment.type === 'VND_LEG') && (main.userRoles.indexOf('ROLE_INSPECTOR')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER')!== -1)"><a
+								ng-href="faultintimation"><span
+									class="icon16 minia-icon-arrow-right-3"></span>Raise FIN</a></li>
+							<li
+								ng-if="(main.environment.type === 'VND_VTV' || main.environment.type === 'VND_LEG') && !(main.userRoles.indexOf('ROLE_INSPECTOR')!== -1 && main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER')!== -1) && (main.userRoles.indexOf('ROLE_ADMIN')!== -1 || main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_INSPECTOR')!== -1 || main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER')!== -1 || main.userRoles.indexOf('ROLE_SUPPLIER_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_SUPPLIER_INSPECTOR')!== -1)"><a
+								ng-href="faultintimations"><span
+									class="icon16 minia-icon-arrow-right-3"></span>{{(!(main.userRoles.indexOf('ROLE_SUPERVISOR'))
+									|| !(main.userRoles.indexOf('ROLE_SUPPLIER_SUPERVISOR')) ||
+									!(main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER'))) ?
+									'Assigned FINs' : (!(main.userRoles.indexOf('ROLE_INSPECTOR'))
+									|| !(main.userRoles.indexOf('ROLE_SUPPLIER_INSPECTOR'))) ? 'My
+									FINs' : 'FINs'}}</a></li>
+							<li
+								ng-if="(main.environment.type === 'VND_VTV' || main.environment.type === 'VND_LEG') && (main.userRoles.indexOf('ROLE_INSPECTOR')!== -1 && main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER')!== -1)"><a
+								ng-href="faultintimations"><span
+									class="icon16 minia-icon-arrow-right-3"></span>{{'Assigned
+									FINs'}}</a></li>
+							<li
+								ng-if="(main.environment.type === 'VND_VTV' || main.environment.type === 'VND_LEG') && (main.userRoles.indexOf('ROLE_SUPERVISOR')!== -1 || main.userRoles.indexOf('ROLE_SUPPORT_GROUP_USER')!== -1)"><a
+								ng-href="myfaultintimations"><span
+									class="icon16 minia-icon-arrow-right-3"></span>My FINs</a></li>
+							<li
+								ng-if="(main.environment.type === 'VND_LEG') && (main.userRoles.indexOf('ROLE_SUPPLIER_INSPECTOR') !== -1)"><a
+								ng-href="assignedfaultintimations"><span
+									class="icon16 minia-icon-arrow-right-3"></span>Assigned FINs</a></li>
+							<li
+								ng-if="(main.environment.type === 'VND_LEG') && (main.userRoles.indexOf('ROLE_SUPERVISOR') !== -1)"><a
+								ng-href="allfaultintimations"><span
+									class="icon16 minia-icon-arrow-right-3"></span>All FINs</a></li>
+							<!--  IQC Module Menu End Here !! -->
+
+							<li ng-if="main.mobileApp.id"><a class="cursor-pointer"
+								ng-click="main.downloadApp()"
+								title="{{main.mobileApp.releaseNote}}"><span
+									class="icon16 icomoon-icon-android"></span>Download App
+									(v{{main.mobileApp.version}}) <span
+									ng-if="main.mobileApp.updateAvailable"
+									class="hasDrop red icon16 icomoon-icon-new"></span></a></li>
+
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!--Body content-->
+		<div id="content" class="clearfix "
+			ng-class="main.isLoggedIn==null ? 'newtopbg' : ''">
+			<div class="contentwrapper">
+				<div ng-view=""></div>
+			</div>
+		</div>
+
+	</div>
+
+	<!-- <div class="container hideDiv" ng-class="main.isLoggedIn==null ? 'showDiv' : 'hideDiv'">
+        <div id="footer">
+            <div class="row">
+                <div class="navbar footer-nav">
+                    <div class="container">
+                    	<div class="collapse navbar-collapse navbar-ex1-collapse" style="display:block;">
+             	 <ul class="nav navbar-nav">
+                    <li>
+                    	Copyright 2017, Gladminds Technologies Pvt Ltd. All Right Reserved.
+                    </li>
+                </ul>
+                <ul class="nav navbar-nav">
+                    <li class="">
+                    	Version 1.0
+                    </li>
+                </ul>
+                <ul class="nav navbar-right usernav usernav2">
+                    <li class="dropdown">
+                        Supporting Browsers :-
+                    </li>
+                    <li><img class="browser-support" src="assets/images/main-desktop.png" /></li>
+                </ul>
+            </div>
+                        <a class="navbar-brand" href="javascript:void(0)"><img src="assets/images/logo.png" /></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>  -->
+
+	<!-- <script src="vendor/jquery/jquery.min.js"></script>
+	<script src="assets/js/angular.js"></script> -->
+	<script src="vendor/head.load.min.js"></script>
+	<script src="assets/js/boot.js"></script>
+	<script src="assets/js/boot.js"></script>
+
+	<script src="vendor/jquery/jquery.min.js"></script>
+	<script src="assets/js/angular.js"></script>
+	<script src="assets/js/bootstrap/bootstrap.js"></script>
+	<script src="assets/js/jquery.mousewheel.js"></script>
+	<script src="assets/js/libs/jRespond.min.js"></script>
+	<script src="assets/js/main.js"></script>
+	<script src="assets/js/webcam.js"></script>
+	<script src="assets/js/cropper.js"></script>
+	<script src="assets/plugins/misc/qtip/jquery.qtip.min.js"></script>
+	<script src="assets/js/jquery-ui.min.js"></script>
+	<script src="assets/plugins/misc/totop/jquery.ui.totop.min.js"></script>
+	<script src="assets/plugins/misc/search/tipuesearch_set.js"></script>
+	<script src="assets/plugins/misc/search/tipuesearch_data.js"></script>
+	<script src="assets/plugins/misc/search/tipuesearch.js"></script>
+	<script src="assets/plugins/forms/uniform/jquery.uniform.min.js"></script>
+	<script src="assets/js/lodash.min.js"></script>
+	<script src="assets/js/firebase.js"></script>
+
+	<script src="vendor/datatables/media/js/jquery.dataTables.min.js"></script>
+	<script src="vendor/bootstrap-directives/ui-bootstrap-tpls-2.0.1.js"></script>
+	<script src="vendor/angular-route/angular-route.min.js"></script>
+	<script src="vendor/ng-storage/ngStorage.min.js"></script>
+	<script src="vendor/loding/loadingoverlay_progress.min.js"></script>
+	<script src="vendor/loding/loadingoverlay.min.js"></script>
+	<script src="vendor/ng-dialog/js/ngDialog.js"></script>
+	<script src="vendor/angular-ui-select/dist/select.js"></script>
+	<script src="assets/js/angular-sanitize.min.js"></script>
+	<script src="assets/js/angular-animate.js"></script>
+	<script src="assets/js/angular.dcb-img-fallback.min.js"></script>
+
+	<script src="vendor/datatables/src/angular-datatables.js"></script>
+	<script src="vendor/datatables/src/angular-datatables.directive.js"></script>
+	<script src="vendor/datatables/src/angular-datatables.factory.js"></script>
+	<script src="vendor/datatables/src/angular-datatables.instances.js"></script>
+	<script src="vendor/datatables/src/angular-datatables.options.js"></script>
+	<script src="vendor/datatables/src/angular-datatables.renderer.js"></script>
+	<script src="vendor/datatables/src/angular-datatables.util.js"></script>
+	<script
+		src="vendor/datatables/src/plugins/bootstrap/angular-datatables.bootstrap.js"></script>
+	<script
+		src="vendor/datatables/src/plugins/bootstrap/angular-datatables.bootstrap.options.js"></script>
+	<script
+		src="vendor/datatables/src/plugins/bootstrap/angular-datatables.bootstrap.tabletools.js"></script>
+	<script
+		src="vendor/datatables/src/plugins/bootstrap/angular-datatables.bootstrap.colvis.js"></script>
+	<script src="vendor/tinycolor2/dist/tinycolor-min.js"></script>
+	<script
+		src="vendor/angularjs-color-picker/dist/angularjs-color-picker.min.js"></script>
+	<script src="vendor/angularjs-slider-master/dist/rzslider.min.js"></script>
+
+	<script src="assets/js/moment.min.js"></script>
+	<script src="assets/js/locales.min.js"></script>
+	<script src="assets/js/humanize-duration.js"></script>
+	<script src="assets/js/angular-clock.js"></script>
+	<script src="assets/js/angular-timer.js"></script>
+
+	<!-- <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.16/jquery-ui.min.js"></script> -->
+
+	<script src="assets/js/isteven-multi-select.js"></script>
+	<script src="assets/js/highlight.pack.js"></script>
+
+	<script src="assets/plugins/bootbox/bootbox.min.js"></script>
+	<script src="assets/plugins/bootbox/ngBootbox.min.js"></script>
+
+	<script src="assets/plugins/tree-table/jquery.treetable.js"></script>
+	<script src="assets/plugins/tree-table/angular-treetable.js"></script>
+
+	<script src="assets/plugins/angular-datepicker/ngDatepicker.js"></script>
+	<script src="assets/js/moment.min.js"></script>
+	<script
+		src="assets/plugins/angular-bootstrap-lightbox/angular-bootstrap-lightbox.js"></script>
+	<script src="assets/plugins/tc-angular-chartjs-master/dist/Chart.js"></script>
+	<script
+		src="assets/plugins/tc-angular-chartjs-master/dist/angular-chart.js"></script>
+	<script
+		src="assets/plugins/tc-angular-chartjs-master/dist/tc-angular-chartjs.js"></script>
+	<script
+		src="assets/plugins/tc-angular-chartjs-master/dist/chartjs-plugin-labels.js"></script>
+	<script src="assets/plugins/angular-datepicker/daterangepicker.js"></script>
+	<script
+		src="assets/plugins/angular-datepicker/angular-daterangepicker.js"></script>
+	<script
+		src="assets/plugins/dotansimha-angularjs-dropdown-multiselect/dist/angularjs-dropdown-multiselect.min.js"></script>
+	<script src="assets/plugins/angular-uuid/angular-uuid.js"></script>
+
+	<script src="assets/js/pdfmake.min.js"></script>
+	<script src="assets/js/vfs_fonts.js"></script>
+	<script src="assets/js/jquery.taggd.js"></script>
+
+
+	<script src="src/solidus/app/App.js"></script>
+	<script src="src/solidus/app/controllers/MainController.js?v=1.3"></script>
+	<script src="src/solidus/app/services/UtilsService.js?v=1.3"></script>
+	<script src="src/solidus/app/services/RestApiService.js"></script>
+	<script src="src/solidus/app/services/DatatableConfig.js"></script>
+	<script src="src/solidus/app/services/DatatableService.js"></script>
+	<script src="src/solidus/app/services/LoginService.js"></script>
+	<script src="src/solidus/login/Login.js"></script>
+	<script src="src/solidus/login/controllers/LoginController.js?v=1.5"></script>
+	<script
+		src="src/solidus/login/controllers/FirstLoginController.js?v=1.2"></script>
+	<script
+		src="src/solidus/login/controllers/PasswordResetController.js?v=1.2"></script>
+	<script
+		src="src/solidus/login/controllers/SelectShiftController.js?v=1.1"></script>
+	<script
+		src="src/solidus/login/controllers/SelectFactoryController.js?v=1.2"></script>
+	<script src="src/solidus/organization-admin/OrganizationAdmin.js"></script>
+	<script
+		src="src/solidus/organization-admin/controllers/OrganizationAdminController.js?v=1.1"></script>
+	<script
+		src="src/solidus/organization-admin/controllers/ReportDefectListController.js"></script>
+	<script
+		src="src/solidus/organization-admin/controllers/ReportNonConformanceListController.js"></script>
+	<script src="src/solidus/admin/Admin.js"></script>
+	<script
+		src="src/solidus/admin/controllers/BulkUploadController.js?v=1.5"></script>
+	<script src="src/solidus/assembly/Assembly.js"></script>
+	<script src="src/solidus/assembly/controllers/ListController.js?v=1.3"></script>
+	<script src="src/solidus/assembly/controllers/FormController.js"></script>
+	<script
+		src="src/solidus/assembly/controllers/AssignRevisionFormController.js"></script>
+	<script
+		src="src/solidus/assembly/controllers/StageAsembleIntegrationController.js"></script>
+	<script src="src/solidus/assembly-tree/Assembly.js"></script>
+	<script src="src/solidus/assembly-tree/controllers/ListController.js"></script>
+	<script src="src/solidus/assembly-tree/controllers/FormController.js"></script>
+	<script src="src/solidus/assign-assembly/AssignAssembly.js"></script>
+	<script
+		src="src/solidus/assign-assembly/controllers/ListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/assign-assembly/controllers/FormController.js?v=1.1"></script>
+	<script src="src/solidus/assign-audit-area/AssignAuditArea.js"></script>
+	<script
+		src="src/solidus/assign-audit-area/controllers/ListController.js"></script>
+	<script
+		src="src/solidus/assign-audit-area/controllers/FormController.js"></script>
+	<script src="src/solidus/inspection/Inspection.js"></script>
+	<script
+		src="src/solidus/inspection/controllers/ListController.js?v=1.1"></script>
+	<script src="src/solidus/inspection/controllers/SavedListController.js"></script>
+	<script
+		src="src/solidus/inspection/controllers/SubmittedListController.js?v=1.2"></script>
+	<script
+		src="src/solidus/inspection/controllers/IncompleteListController.js?v=1.5"></script>
+	<script
+		src="src/solidus/inspection/controllers/UncompletedListController.js?v=1.3"></script>
+	<script
+		src="src/solidus/inspection/controllers/PendingReviewListController.js"></script>
+	<script
+		src="src/solidus/inspection/controllers/FinishedListController.js"></script>
+	<script
+		src="src/solidus/inspection/controllers/RejectedListController.js"></script>
+	<script src="src/solidus/inspection/controllers/ReviewController.js"></script>
+	<script
+		src="src/solidus/inspection/controllers/ReportController.js?v=1.4"></script>
+	<script
+		src="src/solidus/inspection/controllers/ReportUncompletedController.js?v=1.1"></script>
+	<script
+		src="src/solidus/inspection/controllers/AssignedListController.js"></script>
+	<script
+		src="src/solidus/inspection/controllers/DefectDetailController.js?v=1.1"></script>
+	<script
+		src="src/solidus/inspection/controllers/ResolveDefectController.js?v=1.2"></script>
+	<script
+		src="src/solidus/inspection/controllers/AcknowledgementFormController.js?v=1.1"></script>
+	<script
+		src="src/solidus/inspection/controllers/AnswerReportController.js?v=1.3"></script>
+	<script src="src/solidus/batch/Batch.js"></script>
+	<script src="src/solidus/batch/controllers/ListController.js"></script>
+	<script src="src/solidus/batch/controllers/FormController.js"></script>
+	<script src="src/solidus/batch/controllers/AssignBatchController.js"></script>
+	<script
+		src="src/solidus/batch/controllers/AssignBatchInspectionRoundController.js"></script>
+	<script src="src/solidus/my-task/Mytask.js"></script>
+	<script
+		src="src/solidus/my-task/controllers/UploadDefectImageController.js?v=1.1"></script>
+	<script
+		src="src/solidus/my-task/controllers/UploadAnswerImageController.js"></script>
+	<script src="src/solidus/my-task/controllers/FormController.js?v=1.11"></script>
+	<script
+		src="src/solidus/my-task/controllers/PreFormController.js?v=1.7"></script>
+	<script
+		src="src/solidus/my-task/controllers/SubAssemblyIntegartionFormController.js"></script>
+	<script src="src/solidus/my-task/controllers/DetailController.js?v=1.4"></script>
+	<script
+		src="src/solidus/my-task/controllers/SummaryFormController.js?v=1.1"></script>
+	<script
+		src="src/solidus/my-task/controllers/CurrentCheckListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/my-task/controllers/AllDefectListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/my-task/controllers/QuestionDefectListController.js"></script>
+	<script
+		src="src/solidus/my-task/controllers/PreInspectionChoiceController.js?v=1.1"></script>
+	<script
+		src="src/solidus/my-task/controllers/WorkInstructionController.js"></script>
+	<script
+		src="src/solidus/my-task/controllers/MyDefectListController.js?v=1.2"></script>
+	<script
+		src="src/solidus/my-task/controllers/MyResolvedDefectListController.js?v=1.2"></script>
+	<script
+		src="src/solidus/my-task/controllers/DoubleInspectionFormController.js"></script>
+	<script
+		src="src/solidus/my-task/controllers/UploadObservationController.js"></script>
+	<script src="src/solidus/process-audit/ProcessAudit.js"></script>
+	<script
+		src="src/solidus/process-audit/controllers/UploadDefectImageController.js"></script>
+	<script src="src/solidus/process-audit/controllers/FormController.js"></script>
+	<script
+		src="src/solidus/process-audit/controllers/PreFormController.js?v=1.1"></script>
+	<script src="src/solidus/process-audit/controllers/DetailController.js"></script>
+	<script
+		src="src/solidus/process-audit/controllers/CurrentCheckListController.js"></script>
+	<script
+		src="src/solidus/process-audit/controllers/AllDefectListController.js"></script>
+	<script
+		src="src/solidus/process-audit/controllers/QuestionDefectListController.js"></script>
+	<script
+		src="src/solidus/process-audit/controllers/MyListController.js?v=1.1"></script>
+	<script src="src/solidus/process-audit/controllers/ReportController.js"></script>
+	<script
+		src="src/solidus/process-audit/controllers/DefectDetailController.js"></script>
+	<script src="src/solidus/client/Client.js"></script>
+	<script src="src/solidus/client/controllers/ListController.js"></script>
+	<script src="src/solidus/client/controllers/FormController.js"></script>
+	<script src="src/solidus/organization/Organization.js"></script>
+	<script
+		src="src/solidus/organization/controllers/ListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/organization/controllers/FormController.js?v=1.4"></script>
+	<script
+		src="src/solidus/organization/controllers/ViewPasswordFormController.js"></script>
+	<script src="src/solidus/organization/controllers/DetailController.js"></script>
+	<script
+		src="src/solidus/organization/controllers/AdminListController.js"></script>
+	<script
+		src="src/solidus/organization/controllers/AdminFormController.js"></script>
+	<script src="src/solidus/factory/Factory.js"></script>
+	<script src="src/solidus/factory/controllers/ListController.js"></script>
+	<script src="src/solidus/factory/controllers/FormController.js?v=1.2"></script>
+	<script src="src/solidus/factory/controllers/DetailController.js"></script>
+	<script src="src/solidus/employee/Employee.js"></script>
+	<script src="src/solidus/employee/controllers/ListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/employee/controllers/DisabledEmployeesListController.js"></script>
+	<script src="src/solidus/employee/controllers/FormController.js?v=1.1"></script>
+	<script
+		src="src/solidus/employee/controllers/ViewPasswordFormController.js"></script>
+	<script src="src/solidus/factory-admin/FactoryAdmin.js"></script>
+	<script src="src/solidus/factory-admin/controllers/ListController.js"></script>
+	<script src="src/solidus/factory-admin/controllers/FormController.js"></script>
+	<script src="src/solidus/dashboard-limit/DashboardLimit.js"></script>
+	<script src="src/solidus/dashboard-limit/controllers/ListController.js"></script>
+	<script src="src/solidus/dashboard-limit/controllers/FormController.js"></script>
+	<script
+		src="src/solidus/dashboard-limit/controllers/DetailController.js"></script>
+	<script src="src/solidus/shifts/Shifts.js"></script>
+	<script src="src/solidus/shifts/controllers/ListController.js"></script>
+	<script src="src/solidus/shifts/controllers/FormController.js"></script>
+	<script src="src/solidus/product/Product.js"></script>
+	<script src="src/solidus/product/controllers/ListController.js?v=1.3"></script>
+	<script src="src/solidus/product/controllers/FormController.js"></script>
+	<script src="src/solidus/revision/Revision.js"></script>
+	<script src="src/solidus/revision/controllers/ListController.js?v=1.1"></script>
+	<script src="src/solidus/revision/controllers/FormController.js"></script>
+	<script src="src/solidus/question/Question.js"></script>
+	<script src="src/solidus/question/controllers/ListController.js?v=1.2"></script>
+	<script src="src/solidus/question/controllers/FormController.js?v=1.3"></script>
+	<script src="src/solidus/question/controllers/UploadImageController.js"></script>
+	<script src="src/solidus/audit-question/AuditQuestion.js"></script>
+	<script src="src/solidus/audit-question/controllers/ListController.js"></script>
+	<script src="src/solidus/report/Report.js"></script>
+	<script src="src/solidus/report/controllers/ReportController.js"></script>
+	<script
+		src="src/solidus/report/controllers/InspectorReportController.js"></script>
+	<script
+		src="src/solidus/report/controllers/DefectReportController.js?v=1.2"></script>
+	<script
+		src="src/solidus/report/controllers/DateWaiseReportController.js?v=1.5"></script>
+	<script
+		src="src/solidus/report/controllers/MyDateWaiseReportController.js?v=1.1"></script>
+	<script
+		src="src/solidus/report/controllers/FactoryProductReportController.js"></script>
+	<script
+		src="src/solidus/report/controllers/FactoryInspectorReportController.js"></script>
+	<script
+		src="src/solidus/report/controllers/ProductDefectReportController.js"></script>
+	<script
+		src="src/solidus/report/controllers/StageDefectReportController.js"></script>
+	<script src="src/solidus/doc-number/DocNumbers.js"></script>
+	<script src="src/solidus/doc-number/controllers/ListController.js"></script>
+	<script src="src/solidus/doc-number/controllers/FormController.js"></script>
+	<script src="src/solidus/work-order/WorkOrders.js"></script>
+	<script src="src/solidus/work-order/controllers/ListController.js"></script>
+	<script src="src/solidus/work-order/controllers/FormController.js"></script>
+	<script src="src/solidus/checklist/CheckList.js"></script>
+	<script src="src/solidus/checklist/controllers/ListController.js?v=1.2"></script>
+	<script src="src/solidus/checklist/controllers/FormController.js?v=1.1"></script>
+	<script src="src/solidus/checklist/controllers/Form2Controller.js"></script>
+	<script
+		src="src/solidus/checklist/controllers/CheckListDetailController.js?v=1.1"></script>
+	<script
+		src="src/solidus/checklist/controllers/CheckListRevisionHistoryController.js"></script>
+	<script
+		src="src/solidus/checklist/controllers/CopyCheckListFormController.js"></script>
+	<script src="src/solidus/audit-checklist/AuditChecklist.js"></script>
+	<script src="src/solidus/audit-checklist/controllers/ListController.js"></script>
+	<script
+		src="src/solidus/checklist/controllers/WorkInstructionsFormController.js"></script>
+	<script src="src/solidus/notification/Notification.js"></script>
+	<script src="src/solidus/notification/controllers/ListController.js"></script>
+	<script
+		src="src/solidus/notification/controllers/SettingDetailsController.js"></script>
+	<script
+		src="src/solidus/notification/controllers/SettingFormController.js"></script>
+	<script
+		src="src/solidus/notification/controllers/NotificationAlertController.js"></script>
+	<script src="src/solidus/stage/Stage.js"></script>
+	<script src="src/solidus/stage/controllers/ListController.js?v=1.2"></script>
+	<script src="src/solidus/stage/controllers/FormController.js?v=1.2"></script>
+	<script src="src/solidus/stage/controllers/StageCategory.js"></script>
+	<script src="src/solidus/stage-category/StageCategory.js"></script>
+	<script src="src/solidus/stage-category/controllers/ListController.js"></script>
+	<script src="src/solidus/stage-category/controllers/FormController.js"></script>
+	<script src="src/solidus/country/Country.js"></script>
+	<script src="src/solidus/country/controllers/ListController.js"></script>
+	<script src="src/solidus/country/controllers/FormController.js"></script>
+	<script src="src/solidus/state/State.js"></script>
+	<script src="src/solidus/state/controllers/ListController.js"></script>
+	<script src="src/solidus/state/controllers/FormController.js"></script>
+	<script src="src/solidus/city/City.js"></script>
+	<script src="src/solidus/city/controllers/ListController.js?v=1.1"></script>
+	<script src="src/solidus/city/controllers/FormController.js?v=1.1"></script>
+	<script src="src/solidus/sector/Sector.js"></script>
+	<script src="src/solidus/sector/controllers/ListController.js"></script>
+	<script src="src/solidus/sector/controllers/FormController.js"></script>
+	<script src="src/solidus/department/Department.js"></script>
+	<script src="src/solidus/department/controllers/ListController.js"></script>
+	<script src="src/solidus/department/controllers/FormController.js"></script>
+	<script src="src/solidus/audit-area/AuditArea.js"></script>
+	<script src="src/solidus/audit-area/controllers/ListController.js"></script>
+	<script src="src/solidus/audit-area/controllers/FormController.js"></script>
+	<script src="src/solidus/integration-report/IntegrationReport.js"></script>
+	<script
+		src="src/solidus/integration-report/controllers/IntegrationReportController.js"></script>
+	<script
+		src="src/solidus/escalation-configuration/EscalationConfiguration.js"></script>
+	<script
+		src="src/solidus/escalation-configuration/controllers/ListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/escalation-configuration/controllers/FormController.js?v=1.1"></script>
+	<script
+		src="src/solidus/escalation-email-template/EscalationEmailTemplate.js"></script>
+	<script
+		src="src/solidus/escalation-email-template/controllers/ListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/escalation-email-template/controllers/FormController.js?v=1.2"></script>
+	<script
+		src="src/solidus/non-conformance-team/EscalationEmailTemplate.js"></script>
+	<script
+		src="src/solidus/non-conformance-team/controllers/ListController.js"></script>
+	<script
+		src="src/solidus/non-conformance-team/controllers/FormController.js?v=1.1"></script>
+	<script src="src/solidus/non-conformance/NonConformance.js"></script>
+	<script
+		src="src/solidus/non-conformance/controllers/ListController.js?v=1.2"></script>
+	<script
+		src="src/solidus/non-conformance/controllers/MyListController.js?v=1.2"></script>
+	<script
+		src="src/solidus/non-conformance/controllers/MyQAListController.js?v=1.2"></script>
+	<script
+		src="src/solidus/non-conformance/controllers/ResolveFormController.js"></script>
+	<script
+		src="src/solidus/non-conformance/controllers/CloseFormController.js"></script>
+	<script
+		src="src/solidus/non-conformance/controllers/DetailController.js"></script>
+	<script src="src/solidus/escalation/Escalation.js"></script>
+	<script
+		src="src/solidus/escalation/controllers/ListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/escalation/controllers/MyListController.js?v=1.1"></script>
+	<script src="src/solidus/process-stage/ProcessStage.js"></script>
+	<script src="src/solidus/process-stage/controllers/ListController.js"></script>
+	<script src="src/solidus/process-stage/controllers/FormController.js"></script>
+	<script src="src/solidus/assign-process-stage/AssignProcessStage.js"></script>
+	<script
+		src="src/solidus/assign-process-stage/controllers/ListController.js"></script>
+	<script
+		src="src/solidus/assign-process-stage/controllers/FormController.js"></script>
+	<script src="src/solidus/ctq-parameter/CTQParamenter.js"></script>
+	<script
+		src="src/solidus/ctq-parameter/controllers/PreFormController.js"></script>
+	<script
+		src="src/solidus/ctq-parameter/controllers/SampleFormController.js"></script>
+	<script src="src/solidus/ctq-parameter/controllers/FormController.js"></script>
+	<script
+		src="src/solidus/ctq-parameter/controllers/ListController.js?v=1.1"></script>
+	<script src="src/solidus/ctq-parameter/controllers/DetailController.js"></script>
+	<script
+		src="src/solidus/ctq-parameter/controllers/CompletedListController.js?v=1.1"></script>
+	<script src="src/solidus/ctq-parameter/controllers/Report.js"></script>
+	<script
+		src="src/solidus/ctq-parameter/controllers/ReportDownloadController.js"></script>
+	<script src="src/solidus/ctq-parameter/controllers/CpCpkController.js"></script>
+	<script src="src/solidus/ctq-parameter/controllers/CpCpkInspectionController.js"></script>
+	<script src="src/solidus/nc-stage/NcStage.js"></script>
+	<script src="src/solidus/nc-stage/controllers/ListController.js"></script>
+	<script src="src/solidus/nc-stage/controllers/FormController.js"></script>
+	<script
+		src="src/solidus/process-audit-category/ProcessAuditCategory.js"></script>
+	<script
+		src="src/solidus/process-audit-category/controllers/ListController.js"></script>
+	<script
+		src="src/solidus/process-audit-category/controllers/FormController.js"></script>
+	<script src="src/solidus/defect/Defect.js"></script>
+	<script src="src/solidus/defect/controllers/ListController.js"></script>
+	<script src="src/solidus/defect/controllers/FormController.js"></script>
+	<script src="src/solidus/defect-group/DefectGroup.js"></script>
+	<script src="src/solidus/defect-group/controllers/ListController.js"></script>
+	<script src="src/solidus/defect-group/controllers/FormController.js"></script>
+	<script src="src/solidus/holiday/Holiday.js"></script>
+	<script src="src/solidus/holiday/controllers/ListController.js"></script>
+	<script src="src/solidus/holiday/controllers/FormController.js"></script>
+	<script src="src/solidus/defect-team/DefectTeam.js"></script>
+	<script src="src/solidus/defect-team/controllers/ListController.js"></script>
+	<script
+		src="src/solidus/defect-team/controllers/FormController.js?v=1.1"></script>
+
+	<script src="src/solidus/spot-buy-category/SpotBuyCategory.js"></script>
+	<script
+		src="src/solidus/spot-buy-category/controllers/ListController.js"></script>
+	<script
+		src="src/solidus/spot-buy-category/controllers/FormController.js"></script>
+	<script src="src/solidus/spot-buy-sub-category/SpotBuySubCategory.js"></script>
+	<script
+		src="src/solidus/spot-buy-sub-category/controllers/ListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/spot-buy-sub-category/controllers/FormController.js?v=1.1"></script>
+	<script src="src/solidus/spot-buy-question/SpotBuyQuestion.js"></script>
+	<script
+		src="src/solidus/spot-buy-question/controllers/ListController.js?v=1.3"></script>
+	<script
+		src="src/solidus/spot-buy-question/controllers/FormController.js?v=1.3"></script>
+	<script src="src/solidus/spot-buy-checklist/SpotBuyChecklist.js"></script>
+	<script
+		src="src/solidus/spot-buy-checklist/controllers/ListController.js?v=1.2"></script>
+	<script
+		src="src/solidus/spot-buy-checklist/controllers/FormController.js?v=1.3"></script>
+	<script
+		src="src/solidus/spot-buy-checklist/controllers/ChecklistDetailController.js?v=1.1"></script>
+	<script
+		src="src/solidus/spot-buy-checklist/controllers/CopyCheckListFormController.js?v=1.12"></script>
+	<script
+		src="src/solidus/spot-buy-checklist/controllers/UploadDrawingController.js"></script>
+	<script src="src/solidus/spot-buy-defect/SpotBuyDefect.js"></script>
+	<script
+		src="src/solidus/spot-buy-defect/controllers/ListController.js?v=1.2"></script>
+	<script
+		src="src/solidus/spot-buy-defect/controllers/FormController.js?v=1.2"></script>
+	<script src="src/solidus/assign-spot-buy/AssignSpotBuy.js"></script>
+	<script
+		src="src/solidus/assign-spot-buy/controllers/ListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/assign-spot-buy/controllers/FormController.js?v=1.1"></script>
+	<script src="src/solidus/spot-buy/SpotBuy.js"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/PreFormController.js?v=1.2"></script>
+	<script src="src/solidus/spot-buy/controllers/FormController.js?v=1.2"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/UploadDefectImageController.js?v=1.1"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/UploadObservationImageController.js"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/UploadGoldenImageController.js"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/QuestionDefectListController.js"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/AllDefectListController.js"></script>
+	<script src="src/solidus/spot-buy/controllers/DetailController.js"></script>
+	<script src="src/solidus/spot-buy/controllers/AnswerFormController.js"></script>
+	<script src="src/solidus/spot-buy/controllers/DetailFormController.js"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/ObservationListController.js"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/DefectDetailController.js"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/RejectedListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/Level1ListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/Level2ListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/FinalListController.js?v=1.2"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/IncompleteListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/CompletedListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/ReportController.js?v=1.2"></script>
+	<script src="src/solidus/spot-buy/controllers/ApproveFormController.js"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/RejectFormController.js?v=1.1"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/ResubmitFormController.js"></script>
+	<script
+		src="src/solidus/spot-buy/controllers/NotesListController.js?v=1.1"></script>
+	<script src="src/solidus/part-category/PartCategory.js"></script>
+	<script src="src/solidus/part-category/controllers/ListController.js"></script>
+	<script src="src/solidus/part-category/controllers/FormController.js"></script>
+	<script src="src/solidus/commodity/Commodity.js"></script>
+	<script src="src/solidus/commodity/controllers/ListController.js?v=1.1"></script>
+	<script src="src/solidus/commodity/controllers/FormController.js"></script>
+	<script src="src/solidus/part/Part.js"></script>
+	<script src="src/solidus/part/controllers/ListController.js?v=1.1"></script>
+	<script src="src/solidus/part/controllers/FormController.js?v=1.1"></script>
+	<script src="src/solidus/manufacture/Manufacture.js"></script>
+	<script src="src/solidus/manufacture/controllers/ListController.js"></script>
+	<script src="src/solidus/manufacture/controllers/FormController.js"></script>
+	<script src="src/solidus/manufacturing-part/ManufacturingPart.js"></script>
+	<script
+		src="src/solidus/manufacturing-part/controllers/ListController.js"></script>
+	<script
+		src="src/solidus/manufacturing-part/controllers/FormController.js"></script>
+	<script src="src/solidus/distributor/Distributor.js"></script>
+	<script
+		src="src/solidus/distributor/controllers/ListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/distributor/controllers/FormController.js?v=1.1"></script>
+	<script src="src/solidus/spot-buy-team/SpotBuyTeam.js"></script>
+	<script src="src/solidus/spot-buy-team/controllers/ListController.js"></script>
+	<script
+		src="src/solidus/spot-buy-team/controllers/FormController.js?v=1.2"></script>
+	<script src="src/solidus/spot-buy-report/SpotBuyReport.js"></script>
+	<script src="src/solidus/spot-buy-report/controllers/ListController.js"></script>
+	<script src="src/solidus/spot-buy-report/controllers/FormController.js"></script>
+
+	<script src="src/solidus/dashboard/Dashboard.js"></script>
+	<script src="src/solidus/dashboard/controllers/DashboardController.js"></script>
+	<script
+		src="src/solidus/dashboard/controllers/LmnsDashboardController.js"></script>
+
+	<script src="src/solidus/spot-buy-request/SpotBuyRequest.js"></script>
+	<script
+		src="src/solidus/spot-buy-request/controllers/FormController.js?v=1.4"></script>
+	<script
+		src="src/solidus/spot-buy-request/controllers/ListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/spot-buy-request/controllers/LevelListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/spot-buy-request/controllers/ApprovedListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/spot-buy-request/controllers/DetailController.js?v=1.1"></script>
+	<script
+		src="src/solidus/spot-buy-request/controllers/ApproveFormController.js"></script>
+	<script
+		src="src/solidus/spot-buy-request/controllers/RejectFormController.js"></script>
+
+	<script src="src/solidus/authentication/Authentication.js"></script>
+	<script
+		src="src/solidus/authentication/controllers/AuthRedirectController.js"></script>
+	<script
+		src="src/solidus/authentication/controllers/AuthenticationController.js?v=1.1"></script>
+
+	<script src="src/solidus/redirect-sso/RedirectSSO.js"></script>
+	<script
+		src="src/solidus/redirect-sso/controllers/RedirectSSOController.js"></script>
+
+	<script src="src/solidus/migrate-data/MigrateData.js"></script>
+	<script
+		src="src/solidus/migrate-data/controllers/ProductFormController.js"></script>
+	<script
+		src="src/solidus/migrate-data/controllers/ProductAllFormController.js"></script>
+	<script
+		src="src/solidus/migrate-data/controllers/UserFormController.js"></script>
+	<script
+		src="src/solidus/migrate-data/controllers/UserAllFormController.js"></script>
+
+	<script src="src/solidus/open-dashboard/OpenDashboard.js"></script>
+	<script
+		src="src/solidus/open-dashboard/controllers/DashboardController.js"></script>
+
+	<script src="src/solidus/iqc/IQC.js"></script>
+	<script src="src/solidus/iqc/controllers/PreFormController.js?v=1.3"></script>
+	<script src="src/solidus/iqc/controllers/FormController.js?v=1.4"></script>
+	<script src="src/solidus/iqc/controllers/DetailController.js?v=1.6"></script>
+	<script src="src/solidus/iqc/controllers/DetailFormController.js?v=1.2"></script>
+	<script
+		src="src/solidus/iqc/controllers/RejectedListController.js?v=1.3"></script>
+	<script src="src/solidus/iqc/controllers/Level1ListController.js?v=1.5"></script>
+	<script src="src/solidus/iqc/controllers/FinalListController.js?v=1.3"></script>
+	<script
+		src="src/solidus/iqc/controllers/IncompleteListController.js?v=1.4"></script>
+	<script
+		src="src/solidus/iqc/controllers/CompletedListController.js?v=1.4"></script>
+	<script src="src/solidus/iqc/controllers/PendingListController.js"></script>
+	<script src="src/solidus/iqc/controllers/ReportController.js?v=1.2"></script>
+	<script src="src/solidus/iqc/controllers/ApproveFormController.js"></script>
+	<script
+		src="src/solidus/iqc/controllers/ApproveDeviationFormController.js"></script>
+	<script src="src/solidus/iqc/controllers/RejectFormController.js"></script>
+	<script src="src/solidus/iqc/controllers/SummaryFormController.js"></script>
+	<script src="src/solidus/iqc/controllers/ChecklistSpcController.js"></script>
+	<script src="src/solidus/iqc/controllers/FillFormController.js?v=1.1"></script>
+	<script
+		src="src/solidus/iqc/controllers/FaultIntimationFormController.js?v=1.1"></script>
+	<script src="src/solidus/iqc/controllers/AllDefectListController.js"></script>
+	<script src="src/solidus/iqc/controllers/PreIQCChoiceController.js"></script>
+	<script src="src/solidus/iqc/controllers/SAPCodeListController.js"></script>
+	<script src="src/solidus/iqc/controllers/AllSAPCodeListController.js"></script>
+	<script src="src/solidus/iqc/controllers/MyDefectListController.js"></script>
+	<script src="src/solidus/iqc/controllers/ResolveDefectController.js"></script>
+	<script
+		src="src/solidus/iqc/controllers/MyResolvedDefectListController.js"></script>
+	<script src="src/solidus/iqc/controllers/DefectDetailController.js"></script>
+	<script
+		src="src/solidus/iqc/controllers/FaultIntimationDefectListController.js"></script>
+	<script
+		src="src/solidus/iqc/controllers/FaultIntimationAttachmentListController.js"></script>
+	<script
+		src="src/solidus/iqc/controllers/AttachmentListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/iqc/controllers/AcknowledgementFormController.js"></script>
+	<script
+		src="src/solidus/iqc/controllers/IncompleteSkippedListController.js"></script>
+	<script
+		src="src/solidus/iqc/controllers/MultipleSAPCodeFormController.js"></script>
+
+	<script src="src/solidus/material-group/MaterialGroup.js"></script>
+	<script src="src/solidus/material-group/controllers/ListController.js"></script>
+	<script src="src/solidus/material-group/controllers/FormController.js"></script>
+	<script src="src/solidus/material/Material.js"></script>
+	<script src="src/solidus/material/controllers/ListController.js"></script>
+	<script src="src/solidus/material/controllers/FormController.js"></script>
+	<script src="src/solidus/code-group/CodeGroup.js"></script>
+	<script src="src/solidus/code-group/controllers/ListController.js"></script>
+	<script src="src/solidus/code-group/controllers/FormController.js"></script>
+	<script src="src/solidus/code/Code.js"></script>
+	<script src="src/solidus/code/controllers/ListController.js"></script>
+	<script src="src/solidus/code/controllers/FormController.js"></script>
+	<script src="src/solidus/fault-intimation-team/FaultIntimationTeam.js"></script>
+	<script
+		src="src/solidus/fault-intimation-team/controllers/ListController.js"></script>
+	<script
+		src="src/solidus/fault-intimation-team/controllers/FormController.js"></script>
+
+	<script src="src/solidus/product-rating/ProductRating.js"></script>
+	<script src="src/solidus/product-rating/controllers/ListController.js"></script>
+	<script src="src/solidus/product-rating/controllers/FormController.js"></script>
+	<script src="src/solidus/product-line/ProductLine.js"></script>
+	<script src="src/solidus/product-line/controllers/ListController.js"></script>
+	<script src="src/solidus/product-line/controllers/FormController.js"></script>
+	<script src="src/solidus/item/Item.js"></script>
+	<script src="src/solidus/item/controllers/ListController.js"></script>
+	<script src="src/solidus/item/controllers/FormController.js"></script>
+
+	<script src="src/solidus/logistic-form-field/LogisticFormField.js"></script>
+	<script
+		src="src/solidus/logistic-form-field/controllers/ListController.js?v=1.1"></script>
+	<script
+		src="src/solidus/logistic-form-field/controllers/FormController.js"></script>
+	<script src="src/solidus/logistic-form/LogisticForm.js"></script>
+	<script
+		src="src/solidus/logistic-form/controllers/ListController.js?v=1.1"></script>
+	<script src="src/solidus/logistic-form/controllers/FormController.js"></script>
+	<script src="src/solidus/logistic-form/controllers/DetailController.js"></script>
+	<script
+		src="src/solidus/logistic-form/controllers/RevisionHistoryController.js"></script>
+
+	<script src="src/solidus/fault-intimation/FaultIntimation.js"></script>
+	<script
+		src="src/solidus/fault-intimation/controllers/ListController.js"></script>
+	<script
+		src="src/solidus/fault-intimation/controllers/MyListController.js"></script>
+	<script
+		src="src/solidus/fault-intimation/controllers/CloseFormController.js?v=1.1"></script>
+	<script
+		src="src/solidus/fault-intimation/controllers/ResolveFormController.js"></script>
+	<script
+		src="src/solidus/fault-intimation/controllers/DecisionFormController.js"></script>
+	<script
+		src="src/solidus/fault-intimation/controllers/DetailController.js?v=1.1"></script>
+	<script
+		src="src/solidus/fault-intimation/controllers/FormController.js"></script>
+	<script
+		src="src/solidus/fault-intimation/controllers/UploadImageController.js"></script>
+
+	<script src="src/solidus/sampling-plan/SamplingPlan.js"></script>
+	<script src="src/solidus/sampling-plan/controllers/ListController.js"></script>
+	<script src="src/solidus/sampling-plan/controllers/FormController.js"></script>
+
+	<script src="src/solidus/sampling-plan-iqc/SamplingPlanIQC.js"></script>
+	<script
+		src="src/solidus/sampling-plan-iqc/controllers/ListController.js"></script>
+	<script
+		src="src/solidus/sampling-plan-iqc/controllers/FormController.js"></script>
+
+	<script src="src/solidus/sap/SAP.js"></script>
+	<script src="src/solidus/sap/controllers/ListController.js?v=1.0"></script>
+	<script src="src/solidus/sap/controllers/FormController.js"></script>
+	<script src="src/solidus/sap/controllers/DetailController.js"></script>
+
+	<script src="src/solidus/ssc-rule/SSCRule.js"></script>
+	<script src="src/solidus/ssc-rule/controllers/ListController.js"></script>
+	<script src="src/solidus/ssc-rule/controllers/FormController.js"></script>
+
+	<script src="src/solidus/mobile-app/MobileApp.js"></script>
+	<script src="src/solidus/mobile-app/controllers/ListController.js"></script>
+	<script src="src/solidus/mobile-app/controllers/FormController.js"></script>
+
+	<script src="src/solidus/import-quantity/ImportQuantity.js"></script>
+	<script src="src/solidus/import-quantity/controllers/ListController.js"></script>
+
+	<script src="src/solidus/Solidus.js?v=1.10"></script>
+
+</body>
+</html>

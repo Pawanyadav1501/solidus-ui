@@ -1,0 +1,94 @@
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <h4 class="clearfix">
+      <span class="left">Non Conformance List</span>
+      <form class="panel-form right">
+        <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+      </form>
+    </h4>
+  </div>
+  <div class="panel-body">
+    <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='reportNonConformanceList' && errors.length ? 'showDiv' : 'hideDiv'">
+      <ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul>
+    </div>
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="table-responsive">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Nc No</th>
+                <th>Factory</th>
+                <th>Shift</th>
+                <th>Sector</th>
+                <th>Model</th>
+                <th>Stage</th>
+                <th>Category</th>
+                <th>NG Group</th>
+				<th>Description</th>
+				<th>Containment Action</th>
+				<th>Root Cause</th>
+				<th>Corrective Action</th>
+				<th>Preventive Action</th>
+                <th>Resp Dept</th>
+                <th>Resp Person</th>
+                <th>Target Date</th>
+                <th>Status</th>
+                <th>Raised By</th>
+                <th>NC Type</th>
+                <th>Closure Date</th>
+                <th>Closed By</th>
+                <th>Cycle Time</th>
+                <th>Week</th>
+                <th>NC Info</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-if="reportNonConformanceList.nonConformanceReports.length == 0">
+                <td colspan="25" class="text-center">{{reportNonConformanceList.displayMessage}}</td>
+              </tr>
+              <tr ng-repeat="nonConformance in reportNonConformanceList.nonConformanceReports track by $index">
+                <td>{{nonConformance.createdOn | date:'dd-MM-yyyy' }}</td>
+                <td>{{nonConformance.id}}</td>
+                <td>{{nonConformance.factoryName}}</td>
+                <td>{{nonConformance.shiftName}}</td>
+                <td>{{nonConformance.sectorName}}</td>
+                <td>{{nonConformance.modelNumber}}</td>
+                <td>{{nonConformance.stageName}}</td>
+                <td>{{nonConformance.categoryName}}</td>
+                <td>{{nonConformance.ncGroupName}}</td>
+                <td>{{nonConformance.description}}</td>
+                <td>{{nonConformance.containmentAction}}</td>
+                <td>{{nonConformance.rootCause}}</td>
+                <td>{{nonConformance.correctiveAction}}</td>
+                <td>{{nonConformance.preventiveAction}}</td>
+                <td>{{nonConformance.departmentName}}</td>
+                <td>{{nonConformance.responsiblePerson}}</td>
+                <td>{{nonConformance.targetDate | date:'dd-MM-yyyy' }}</td>
+                <td>{{nonConformance.status}}</td>
+                <td>{{nonConformance.raisedBy}}</td>
+                <td>{{nonConformance.type}}</td>
+                <td>{{nonConformance.closedDate | date:'dd-MM-yyyy' }}</td>
+                <td>{{nonConformance.closedByName}}</td>
+                <td>{{nonConformance.cycleTime}}</td>
+                <td>WK-{{nonConformance.week}}</td>
+                <td>
+                  <a class="cursor-pointer" ng-click="reportNonConformanceList.viewNCDetail(nonConformance.id)">Report</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="clear"></div>
+    <div class="row modal-footer">
+      <div class="form-group">
+        <div class="col-lg-12 text-right">
+          <button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

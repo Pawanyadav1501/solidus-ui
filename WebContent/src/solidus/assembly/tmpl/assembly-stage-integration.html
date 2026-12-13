@@ -1,0 +1,68 @@
+	<div class="panel panel-default">
+	   <div class="panel-heading">
+         <h4 class="clearfix">
+          	   <span class="left">Stage Assembly Integration</span>
+               <form class="panel-form right">
+                  <button type="button" class="close" ng-click="closeThisDialog()">&times;</button>
+               </form>
+        </h4>
+       </div>
+ 		 <div class="panel-body">
+ 		 <form name="stageAsembleIntegration.form" ng-model="stageAsembleIntegration.form" ng-submit="stageAsembleIntegration.submit()">
+ 		 <div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='stageAsembleIntegration' && errors.length ? 'showDiv' : 'hideDiv'" ><ul class="list-unstyled"><li ng-repeat="error in errors">{{error}}</li></ul></div>
+ 		 <div class="row">
+ 		  <div class="col-sm-6">
+			   <ul class="list-unstyled">
+				<li><h4>Assembly Name: <strong class="blue">{{stageAsembleIntegration.integration.name}}</strong></h4></li>
+				<li><h4>{{main.environment.type === 'VND_TTN' ? 'Material Group' : 'Product Name'}}: <strong class="blue">{{stageAsembleIntegration.integration.product.name}}</strong></h4></li>
+			  </ul>
+			 </div>
+			<div class="col-sm-6">
+			   <ul class="list-unstyled">
+				<li><h4>{{main.environment.type === 'VND' ? 'Part Number' : main.environment.type === 'VND_VTV' ? 'Part Code' : main.environment.type === 'VND_TTN' ? 'Material Number' : 'Model Number'}}: <strong class="blue">{{stageAsembleIntegration.integration.drawingNumber}}</strong></h4></li>
+				<li><h4>Revision: <strong class="blue">{{stageAsembleIntegration.integration.revisionNumber}}</strong></h4></li>
+			  </ul>
+			</div>
+ 		 </div>
+ 		 <div class="clear"></div>
+ 		 <div class="scroll-reviwdiv2">
+ 		  <div class="row">
+	 		 	<div class="col-lg-8 col-sm-8">
+		 		 	<div class="form-group ">
+						<label for="recipient-name" class="control-label">Stage<span class="red">*</span></label>
+					</div>
+				</div>
+				<div class="col-lg-4 col-sm-4">
+		 		 	<div class="form-group ">
+						<label for="recipient-name" class="control-label">Sub Assemblies<span class="red">*</span></label>
+					</div>
+				</div>
+			</div>
+ 		 <div ng-repeat="stageAsembleInt in stageAsembleIntegration.stageAsembleIntegrations track by $index">
+	 		 <div class="row">
+	 		 	<div class="col-lg-8 col-sm-8">
+	 		 	<div class="form-group ">
+					<input type="text" maxlength="100" readonly="readonly" placeholder="Stage Name" ng-model="stageAsembleIntegration.stageAsembleIntegrations[$index].stage.stageName" class="form-control">
+				</div>
+	 		    </div>
+	 		    <div class="col-lg-4 col-sm-4" >
+	 		 	  <div class="form-group ">
+					 <div class="" ng-click="" ng-dropdown-multiselect="" options="stageAsembleIntegration.subAssemblieDatas" selected-model="stageAsembleIntegration.stageAsembleIntegrations[$index].assemblies" extra-settings="stageAsembleIntegration.subassemblysettings"></div>
+				  </div>
+			    </div>
+	 		 </div>
+ 		 </div>
+ 		 
+ 		 <div class="clear"></div>
+ 		 </div>
+ 		  <div class="row modal-footer">
+       	 	<div class="form-group">
+		   		 <div class="col-lg-offset-8 col-lg-4">
+					<button class="btn btn-info"  type="submit">Submit</button>
+					<button class="btn btn-default" type="button" ng-click="closeThisDialog()">Cancel</button>
+				</div>
+		 	</div>
+	   	 </div>
+        </form>
+	</div>
+</div>

@@ -1,0 +1,144 @@
+<div class="heading">
+	<h3>Configure Checklist</h3>
+	<ul class="breadcrumb">
+		<li>You are here:</li>
+		<li>
+			<a href="javascript:void(0)" class="tip" title="back to dashboard"><span class="icon16 icomoon-icon-screen-2"></span></a>
+			<span class="divider"><span class="icon16 icomoon-icon-arrow-right-3"></span></span>
+		</li>
+		<li class="active">Configure Checklist</li>
+	</ul>
+</div>
+<div class="row">
+	<div class="col-lg-12">
+		<div class="alert alert-danger hideDiv" ng-class="errorContainer.name=='spotBuyChecklistForm' && errors.length ? 'showDiv' : 'hideDiv'">
+			<ul class="list-unstyled">
+				<li ng-repeat="error in errors">{{error}}</li>
+			</ul>
+		</div>
+		<div class="panel panel-default gradient">
+			<div class="panel-heading">
+				<h4><span>Configure Checklist</span></h4>
+			</div>
+			<div class="panel-body clearfix">
+				<div class="row">
+					<div class="col-md-3">
+						<div class="panel panel-default nwpanel">
+							<div class="panel panel-default gradient">
+								<div class="panel-heading">
+									<h4><span>Choose {{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Commodity Category' : main.environment.type === 'VND_TTN' ? 'Stage' : main.environment.type === 'VND_LMNS' ? 'Material' : 'Category'}}</span></h4>
+								</div>
+								<div class="panel-body clearfix">
+									<div class="row">
+										<div ng-if="main.environment.type === 'VND_TTN' || (spotBuyType === 'IQC' && main.environment.type === 'VND_LMNS')" class="col-lg-12 col-sm-12">
+											<div class="form-group ">
+												<label class="control-label required" >Material Group</label>
+												<select ng-model="spotBuyChecklistForm.materialGroup.id" class="form-control" ng-disabled="spotBuyChecklistForm.isUpdate"
+													ng-change="spotBuyChecklistForm.onMaterialGroupChange()" ng-options="option.id as option.name for option in spotBuyChecklistForm.materialGroups" >
+											</select>
+											</div>
+										</div>
+										<div ng-if="main.environment.type === 'VND_TTN'" class="col-lg-12 col-sm-12">
+											<div class="form-group ">
+												<label class="control-label required" >Material</label>
+												<select ng-model="spotBuyChecklistForm.material.id" class="form-control" ng-disabled="spotBuyChecklistForm.isUpdate"
+													ng-change="spotBuyChecklistForm.onMaterialChange()" ng-options="option.id as option.number for option in spotBuyChecklistForm.materials" >
+											</select>
+											</div>
+										</div>
+										<div class="col-lg-12 col-sm-12">
+											<div class="form-group">
+												<label for="recipient-name" class="control-label required">{{main.environment.type === 'VND_VTV' || main.environment.type === 'SW_IND' || main.environment.type === 'TFC' ? 'Commodity Category' : main.environment.type === 'VND_TTN' ? 'Stage' : main.environment.type === 'VND_LMNS' ? 'Material' : main.environment.type === 'VND' ? 'Part' : 'Category'}}</label>
+												<div isteven-multi-select class="max-control-height" input-model="spotBuyChecklistForm.spotBuySubCategories" output-model="spotBuyChecklistForm.selectedSpotBuySubCategories"
+												button-label="name" item-label="name" max-height="200px" max-labels="1" output-properties="id" tick-property="ticked"
+												on-item-click="spotBuyChecklistForm.spotBuySubCategoryClick(data)" on-reset="spotBuyChecklistForm.spotBuySubCategoryReset()" selection-mode="single" is-disabled="spotBuyChecklistForm.isUpdate">
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-9 stagecont">
+						<div class="panel panel-default gradient marginB10">
+							<div class="panel-heading">
+								<h4><span>Checklist Question</span></h4>
+							</div>
+							<div class="panel-body covbody">
+								<div class="clear"></div>
+								<div id="image-holder"></div>
+								<div class="row" ng-show="spotBuyChecklistForm.isAddMore">
+									<div class="col-lg-3 col-sm-3">
+										<div class="form-group ">
+											<label for="recipient-name" class="control-label required">Title</label>
+											<input type="text" maxlength="100" ng-model="spotBuyChecklistForm.checklist.title" class="form-control">
+										</div>
+									</div>
+									<div class="col-lg-3 col-sm-3">
+										<div class="form-group ">
+											<label for="recipient-name" class="control-label required">Checklist Number</label>
+											<input type="text" maxlength="100" ng-model="spotBuyChecklistForm.checklist.number" class="form-control">
+										</div>
+									</div>
+									<div class="col-lg-3 col-sm-3">
+										<div class="form-group ">
+											<label for="recipient-name" class="control-label required">Revision Date</label>
+											<input date-range-picker name="daterange6" readonly="readonly" placeholder="Revision Date" max="spotBuyChecklistForm.maxDate"
+											 class="form-control date-picker" type="text" ng-model="spotBuyChecklistForm.checklist.checkListRevision.revisionDate"
+											 options="{singleDatePicker: true,locale: {format: 'DD-MM-YYYY'}}" required>
+										</div>
+									</div>
+									<div class="col-lg-3 col-sm-3">
+										<div class="form-group ">
+											<label for="recipient-name" class="control-label required">Revision reason</label>
+											<input type="text" maxlength="500" ng-model="spotBuyChecklistForm.checklist.checkListRevision.history" placeholder="Revision reason"
+											 class="form-control">
+										</div>
+									</div>
+								</div>
+								<div class="row" ng-show="spotBuyChecklistForm.isAddMore">
+									<div class="col-lg-12">
+										<hr class="marginT0 marginB10">
+									</div>
+								</div>
+								<div ng-repeat="checklistQuestion in spotBuyChecklistForm.checklist.checkListQuestions track by $index">
+									<div class="row">
+										<div class="col-sm-3">
+											<div class="form-group ">
+												<label for="recipient-name" class="control-label required">Question Number</label>
+												<input type="text" maxlength="10" placeholder="Question Number" ng-model="spotBuyChecklistForm.checklist.checkListQuestions[$index].questionNumber"
+													 class="form-control">
+											</div>
+										</div>
+										<div class="col-sm-9">
+											<div class="form-group ">
+												<label for="recipient-name" class="control-label required">Question</label>
+												<select ng-model="spotBuyChecklistForm.checklist.checkListQuestions[$index].question.id" ng-options="questionDat.id as questionDat.questionText  for questionDat in spotBuyChecklistForm.questtionData"
+												 	class="form-control uploader-full-with-delete">
+												</select>
+												<span ng-if="spotBuyChecklistForm.checklist.checkListQuestions.length > 1" class="icomoon-icon-remove-3 btn-image-delete"
+													ng-click="spotBuyChecklistForm.deleteChecklistQuestion($index)" aria-hidden="true"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="row" ng-show="spotBuyChecklistForm.isAddMore" >
+									<div class="col-lg-12 right">
+										<div class="form-group ">
+											<button class="btn btn-success btn-xs pull-right" ng-click="spotBuyChecklistForm.addChecklistQuestion()">Add More</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-12 center" ng-show="spotBuyChecklistForm.isAddMore">
+							<a class="btn btn-info" ng-click="spotBuyChecklistForm.save()">Submit</a>
+							<button class="btn btn-default marginL5" type="button" ng-click="spotBuyChecklistForm.cancel()">Cancel</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
