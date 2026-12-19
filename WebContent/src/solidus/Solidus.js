@@ -1380,4 +1380,4 @@ myModule.constant('USER_ROLE', {
 // myModule.constant('BASE_URL', 'https://qdisc.gladminds.co/platform/')
 // myModule.constant('BASE_URL',
 // 'https://qdisctest.gladminds.co/itbu-platform/')
-myModule.constant('BASE_URL', 'http://localhost:8080/web/')
+myModule.constant('BASE_URL', 'http://localhost:8080/platform/')
